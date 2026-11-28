@@ -98,7 +98,7 @@ export default function Dashboard({
 
   return (
     <div>
-      {/* SaudaÃ§Ã£o */}
+      {/* Saudação */}
       <div className="mb-8">
         <p className={`text-sm font-medium ${colors.muted}`}>
           Olá, {userName || 'Usuário'}
@@ -229,8 +229,8 @@ export default function Dashboard({
             aria-modal="true"
             aria-labelledby="feedback-modal-title"
             className={`w-full max-w-md overflow-hidden rounded-2xl border shadow-2xl ${isDark
-                ? 'border-slate-700 bg-[#0b1727] text-slate-100'
-                : 'border-slate-200 bg-white text-slate-800'
+              ? 'border-slate-700 bg-[#0b1727] text-slate-100'
+              : 'border-slate-200 bg-white text-slate-800'
               }`}
             onClick={(event) => event.stopPropagation()}
           >
@@ -266,8 +266,8 @@ export default function Dashboard({
                   onClick={closeFeedback}
                   aria-label="Fechar modal"
                   className={`rounded-lg p-1.5 transition ${isDark
-                      ? 'text-slate-400 hover:bg-slate-800 hover:text-white'
-                      : 'text-slate-500 hover:bg-slate-100 hover:text-slate-900'
+                    ? 'text-slate-400 hover:bg-slate-800 hover:text-white'
+                    : 'text-slate-500 hover:bg-slate-100 hover:text-slate-900'
                     }`}
                 >
                   <span className="text-xl leading-none">×</span>
@@ -276,8 +276,8 @@ export default function Dashboard({
 
               <div
                 className={`mb-5 grid grid-cols-2 rounded-xl border p-1 ${isDark
-                    ? 'border-slate-700 bg-slate-900'
-                    : 'border-slate-200 bg-slate-50'
+                  ? 'border-slate-700 bg-slate-900'
+                  : 'border-slate-200 bg-slate-50'
                   }`}
               >
                 <button
@@ -287,10 +287,10 @@ export default function Dashboard({
                     setFeedbackMessage('');
                   }}
                   className={`rounded-lg px-2 py-2.5 text-xs font-semibold transition ${feedbackType === 'falha'
-                      ? 'border border-amber-300 bg-amber-100 text-amber-800'
-                      : isDark
-                        ? 'text-slate-400 hover:text-slate-200'
-                        : 'text-slate-500 hover:text-slate-800'
+                    ? 'border border-amber-300 bg-amber-100 text-amber-800'
+                    : isDark
+                      ? 'text-slate-400 hover:text-slate-200'
+                      : 'text-slate-500 hover:text-slate-800'
                     }`}
                 >
                   Reportar Problema
@@ -303,10 +303,10 @@ export default function Dashboard({
                     setFeedbackMessage('');
                   }}
                   className={`rounded-lg px-2 py-2.5 text-xs font-semibold transition ${feedbackType === 'sugestao'
-                      ? 'border border-teal-300 bg-teal-100 text-teal-800'
-                      : isDark
-                        ? 'text-slate-400 hover:text-slate-200'
-                        : 'text-slate-500 hover:text-slate-800'
+                    ? 'border border-teal-300 bg-teal-100 text-teal-800'
+                    : isDark
+                      ? 'text-slate-400 hover:text-slate-200'
+                      : 'text-slate-500 hover:text-slate-800'
                     }`}
                 >
                   Sugerir Ideia
@@ -342,12 +342,12 @@ export default function Dashboard({
                   rows={4}
                   placeholder={
                     feedbackType === 'falha'
-                      ? 'Descreva a instabilidade, botÃ£o que nÃ£o respondeu ou erro visual...'
+                      ? 'Descreva a instabilidade, botão que não respondeu ou erro visual...'
                       : 'Conte sua ideia e como ela poderia melhorar o STI...'
                   }
                   className={`w-full resize-y rounded-xl border px-3 py-3 text-sm outline-none transition focus:ring-2 focus:ring-teal-500/30 ${isDark
-                      ? 'border-slate-700 bg-[#101e30] text-slate-100 placeholder:text-slate-500 focus:border-teal-400'
-                      : 'border-slate-200 bg-white text-slate-800 placeholder:text-slate-400 focus:border-teal-500'
+                    ? 'border-slate-700 bg-[#101e30] text-slate-100 placeholder:text-slate-500 focus:border-teal-400'
+                    : 'border-slate-200 bg-white text-slate-800 placeholder:text-slate-400 focus:border-teal-500'
                     }`}
                 />
 
@@ -371,8 +371,8 @@ export default function Dashboard({
                       type="button"
                       onClick={closeFeedback}
                       className={`rounded-lg px-3 py-2 text-sm font-medium ${isDark
-                          ? 'text-slate-400 hover:bg-slate-800'
-                          : 'text-slate-500 hover:bg-slate-100'
+                        ? 'text-slate-400 hover:bg-slate-800'
+                        : 'text-slate-500 hover:bg-slate-100'
                         }`}
                     >
                       Cancelar
@@ -415,7 +415,7 @@ export default function Dashboard({
             className={`rounded-xl border py-12 text-center ${colors.card}`}
           >
             <p className={`text-sm ${colors.muted}`}>
-              VocÃª ainda nÃ£o abriu nenhum chamado.
+              Você ainda não abriu nenhum chamado.
             </p>
           </div>
         ) : (
@@ -443,7 +443,7 @@ export default function Dashboard({
                   </p>
 
                   <p className={`mt-0.5 text-xs ${colors.muted}`}>
-                    {ticket.protocol} Â· atualizado{' '}
+                    {ticket.protocol} · atualizado{' '}
                     {formatRelative(ticket.updatedAt)}
                   </p>
                 </div>

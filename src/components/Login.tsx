@@ -531,7 +531,7 @@ export default function Login({
                       type="email"
                       required
                       autoComplete="username"
-                      placeholder="seu.nome@sti.chamados.com"
+                      placeholder="Digite seu e-mail"
                       value={email}
                       onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
                         setEmail(e.target.value)
@@ -711,7 +711,7 @@ export default function Login({
                       type="text"
                       value={forgotInput}
                       onChange={(e) => setForgotInput(e.target.value)}
-                      placeholder="Ex: seu.nome@sti.chamados.com"
+                      placeholder="Informe o e-mail da sua conta"
                       className={modalInputClassName}
                     />
                   </div>
