@@ -274,7 +274,6 @@ export default function OpenTicket({
       case 'reset_senha':
         novoTitulo = 'Reset de senha do computador — Domínio TOCANTINS';
         novaDescricao = `Bom dia,
-
 Solicito a redefinição da senha de acesso ao computador no domínio TOCANTINS.
 
 Atenciosamente,
@@ -771,45 +770,34 @@ ${nome}`;
                         key={modelo.id}
                         type="button"
                         onClick={() => selecionarModelo(modelo.id)}
-                        className="group flex min-h-48 flex-col rounded-2xl border border-slate-200 bg-white p-5 text-left shadow-sm transition duration-200 hover:-translate-y-1 hover:border-teal-400 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-offset-2 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-teal-500 dark:focus:ring-offset-slate-950"
+                        className="group flex h-auto w-full flex-col items-start rounded-2xl border border-slate-200 bg-white px-4 pt-4 pb-2 text-left shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-teal-500 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-offset-2 sm:px-5 sm:pt-5 sm:pb-3 dark:border-slate-800 dark:bg-slate-900 dark:focus:ring-offset-slate-950"
                       >
                         <span
-                          className={`mb-4 flex h-12 w-12 items-center justify-center rounded-xl transition ${modelo.categoria === 'acesso'
+                          className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl transition-colors ${modelo.categoria === 'acesso'
                             ? 'bg-blue-50 text-blue-700 group-hover:bg-blue-100 dark:bg-blue-950 dark:text-blue-300 dark:group-hover:bg-blue-900'
                             : modelo.categoria === 'impressora'
                               ? 'bg-purple-50 text-purple-700 group-hover:bg-purple-100 dark:bg-purple-950 dark:text-purple-300 dark:group-hover:bg-purple-900'
                               : 'bg-orange-50 text-orange-700 group-hover:bg-orange-100 dark:bg-orange-950 dark:text-orange-300 dark:group-hover:bg-orange-900'
                             }`}
                         >
-                          <Icone size={24} />
+                          <Icone size={22} />
                         </span>
 
-                        <span
-                          className={`mb-2 w-fit rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider ${modelo.categoria === 'acesso'
-                            ? 'bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300'
-                            : modelo.categoria === 'impressora'
-                              ? 'bg-purple-100 text-purple-700 dark:bg-purple-950 dark:text-purple-300'
-                              : 'bg-orange-100 text-orange-700 dark:bg-orange-950 dark:text-orange-300'
-                            }`}
-                        >
-                          {modelo.categoria === 'acesso'
-                            ? 'Acesso'
-                            : modelo.categoria === 'impressora'
-                              ? 'Equipamento'
-                              : 'Geral'}
-                        </span>
 
-                        <span className="text-base font-semibold leading-6 text-slate-900 dark:text-white">
+                        <span className="mt-2 line-clamp-3 text-base font-bold leading-snug text-slate-900 dark:text-white">
                           {modelo.titulo}
                         </span>
 
-                        <span className="mt-2 flex-1 text-sm leading-6 text-slate-600 dark:text-slate-400">
+                        <span className="mt-2 line-clamp-3 text-sm leading-5 text-slate-600 dark:text-slate-400">
                           {modelo.descricao}
                         </span>
 
-                        <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-teal-700 dark:text-teal-300">
-                          Selecionar solicitação
-                          <ChevronRight size={16} className="transition group-hover:translate-x-1" />
+                        <span className="mt-2 flex w-full items-center justify-between rounded-lg bg-teal-50 px-3 py-2.5 text-sm font-semibold text-teal-700 transition-colors group-hover:bg-teal-100 dark:bg-teal-950/60 dark:text-teal-300 dark:group-hover:bg-teal-900/70">
+                          Abrir solicitação
+                          <ChevronRight
+                            size={18}
+                            className="transition-transform duration-200 group-hover:translate-x-1"
+                          />
                         </span>
                       </button>
                     );
@@ -1091,6 +1079,18 @@ ${nome}`;
   return (
     <div className="open-ticket mx-auto max-w-5xl space-y-6">
       <header>
+        <button
+          type="button"
+          onClick={() => {
+            setRecipientType(null);
+            setShowRecipientChoice(true);
+          }}
+          className="mb-3 inline-flex items-center gap-2 text-sm font-medium text-slate-600 transition hover:text-teal-700 dark:text-slate-300 dark:hover:text-teal-300"
+        >
+          <ChevronLeft size={16} />
+          Voltar à escolha do destinatário
+        </button>
+
         <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">
           Abertura de Chamado
         </h1>
