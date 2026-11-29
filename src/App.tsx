@@ -1,4 +1,4 @@
-﻿import { AuditCompliancePanel } from './components/tech/AuditCompliancePanel';
+import { AuditCompliancePanel } from './components/tech/AuditCompliancePanel';
 
 import GestorAuditTable from '@/components/gestor/GestorAuditTable';
 
@@ -150,6 +150,7 @@ function detectRoleFromEmail(email: string, backendUser?: Partial<User>): { role
         email: normalizedEmail,
         department: backendUser?.department || account.user.department,
         role: backendUser?.role || account.user.role,
+        roles: account.user.roles,
       },
     };
   }
@@ -341,6 +342,7 @@ function mapChamadoApiToTicket(chamado: any, existing?: Ticket): Ticket {
 
 export default function App() {
   const [authScreen, setAuthScreen] = useState<AuthScreen>('login');
+  const [sidebarHidden, setSidebarHidden] = useState(false);
 
   const [authed, setAuthed] = useState(() => {
     return sessionStorage.getItem('sti_authed') === 'true';
@@ -1410,9 +1412,11 @@ export default function App() {
           tickets={tickets}
           activeUser={activeUser}
           onSwitchRole={handleSwitchRole}
+          sidebarHidden={sidebarHidden}
+          onToggleSidebar={() => setSidebarHidden((hidden) => !hidden)}
         />
 
-        <PageContainer>
+        <PageContainer sidebarHidden={sidebarHidden} onToggleSidebar={() => setSidebarHidden((hidden) => !hidden)}>
           {userView.page === 'inicio' && (
             <Dashboard
               tickets={tickets}
@@ -1485,9 +1489,11 @@ export default function App() {
           activeUser={activeUser}
           onSwitchRole={handleSwitchRole}
           tickets={tickets}
+          sidebarHidden={sidebarHidden}
+          onToggleSidebar={() => setSidebarHidden((hidden) => !hidden)}
         />
 
-        <TechPageContainer>
+        <TechPageContainer sidebarHidden={sidebarHidden} onToggleSidebar={() => setSidebarHidden((hidden) => !hidden)}>
           {techView.page === 'tech-inicio' && (
             techView.page === ('auditoria' as any) ? (
               <AuditCompliancePanel />
@@ -1572,9 +1578,11 @@ export default function App() {
           onLogout={handleLogout}
           activeUser={activeUser}
           onSwitchRole={handleSwitchRole}
+          sidebarHidden={sidebarHidden}
+          onToggleSidebar={() => setSidebarHidden((hidden) => !hidden)}
         />
 
-        <GestorPageContainer>
+        <GestorPageContainer sidebarHidden={sidebarHidden} onToggleSidebar={() => setSidebarHidden((hidden) => !hidden)}>
           {gestorView === 'gestor-perfil' && (
             <Profile user={activeUser} onSave={handleSaveProfile} />
           )}

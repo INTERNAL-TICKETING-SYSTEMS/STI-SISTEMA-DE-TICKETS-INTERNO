@@ -1,4 +1,4 @@
-﻿import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ArrowLeft, CheckCircle2, Search } from 'lucide-react';
 import Button from './ui/Button';
 import { Field } from './ui/Field';
@@ -454,15 +454,15 @@ export default function Register({ onBackToLogin }: RegisterProps) {
             <button
               type="button"
               onClick={onBackToLogin}
-              className="mb-5 inline-flex min-h-9 items-center gap-2 rounded-lg text-xs font-medium text-slate-500 transition hover:text-teal-700"
+              className="mb-5 inline-flex min-h-9 items-center gap-2 rounded-lg text-xs font-medium text-slate-500 dark:text-slate-300 transition hover:text-teal-400"
             >
               <ArrowLeft className="h-4 w-4" />
               Voltar para o login
             </button>
-            <h2 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+            <h2 className="text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100 sm:text-2xl">
               Cadastro de Primeiro Acesso
             </h2>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-300">
               Informe seu e-mail pessoal (para recuperação/contato). O sistema criará seu e-mail de acesso institucional @sti.chamados.com para entrar.
             </p>
           </header>
@@ -474,7 +474,7 @@ export default function Register({ onBackToLogin }: RegisterProps) {
           )}
 
           <form onSubmit={handleSubmit} className="space-y-7">
-            <Field label="Nome Completo" labelClassName="!text-slate-700">
+            <Field label="Nome Completo" labelClassName="!text-slate-700 dark:!text-slate-200">
               <input
                 placeholder="Ex.: João da Silva"
                 value={name}
@@ -485,7 +485,7 @@ export default function Register({ onBackToLogin }: RegisterProps) {
             </Field>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <Field label="CPF" labelClassName="!text-slate-700">
+              <Field label="CPF" labelClassName="!text-slate-700 dark:!text-slate-200">
                 <input
                   placeholder="000.000.000-00"
                   value={cpf}
@@ -495,7 +495,7 @@ export default function Register({ onBackToLogin }: RegisterProps) {
                   className={inputClass}
                 />
               </Field>
-              <Field label="Data de Nascimento" labelClassName="!text-slate-700">
+              <Field label="Data de Nascimento" labelClassName="!text-slate-700 dark:!text-slate-200">
                 <input
                   type="text"
                   placeholder="dd/mm/aaaa"
@@ -508,7 +508,7 @@ export default function Register({ onBackToLogin }: RegisterProps) {
               </Field>
             </div>
 
-            <Field label="Gênero" labelClassName="!text-slate-700">
+            <Field label="Gênero" labelClassName="!text-slate-700 dark:!text-slate-200">
               <select
                 value={gender}
                 onChange={(e) => setGender(e.target.value)}
@@ -524,7 +524,7 @@ export default function Register({ onBackToLogin }: RegisterProps) {
               </select>
             </Field>
 
-            <Field label="Setor de Lotação (DETRAN)" labelClassName="!text-slate-700">
+            <Field label="Setor de Lotação (DETRAN)" labelClassName="!text-slate-700 dark:!text-slate-200">
               <div className="relative">
                 <Search className="pointer-events-none absolute left-3.5 top-1/2 z-10 h-4 w-4 -translate-y-1/2 text-slate-400" />
                 <input
@@ -590,7 +590,7 @@ export default function Register({ onBackToLogin }: RegisterProps) {
             </Field>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <Field label="E-mail" labelClassName="!text-slate-700">
+              <Field label="E-mail" labelClassName="!text-slate-700 dark:!text-slate-200">
                 <input
                   type="email"
                   placeholder="seu.email@exemplo.com"
@@ -600,7 +600,7 @@ export default function Register({ onBackToLogin }: RegisterProps) {
                   className={inputClass}
                 />
               </Field>
-              <Field label="Telefone / WhatsApp" labelClassName="!text-slate-700">
+              <Field label="Telefone / WhatsApp" labelClassName="!text-slate-700 dark:!text-slate-200">
                 <input
                   type="tel"
                   placeholder="(63) 99999-9999"
@@ -614,7 +614,7 @@ export default function Register({ onBackToLogin }: RegisterProps) {
             </div>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <Field label="Senha de Acesso" labelClassName="!text-slate-700">
+              <Field label="Senha de Acesso" labelClassName="!text-slate-700 dark:!text-slate-200">
                 <input
                   type="password"
                   placeholder="Mínimo 8 caracteres"
@@ -625,7 +625,7 @@ export default function Register({ onBackToLogin }: RegisterProps) {
                   className={inputClass}
                 />
               </Field>
-              <Field label="Confirmar Senha" labelClassName="!text-slate-700">
+              <Field label="Confirmar Senha" labelClassName="!text-slate-700 dark:!text-slate-200">
                 <input
                   type="password"
                   placeholder="Repita sua senha"

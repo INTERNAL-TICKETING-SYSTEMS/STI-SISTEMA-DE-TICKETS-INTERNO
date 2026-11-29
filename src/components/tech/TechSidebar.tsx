@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { useTechTheme } from './techTheme';
 
 import {
@@ -11,6 +11,8 @@ import {
   Moon,
   Sun,
   ChevronRight,
+  PanelLeftClose,
+  PanelLeftOpen,
 } from 'lucide-react';
 
 import {
@@ -38,24 +40,43 @@ interface TechSidebarProps {
   tickets?: Ticket[];
   activeUser?: UserType;
   onSwitchRole?: (newRole: UserRole) => void;
+  sidebarHidden?: boolean;
+  onToggleSidebar?: () => void;
 }
 
 export function TechPageContainer({
   children,
+  sidebarHidden = false,
+  onToggleSidebar,
 }: {
   children: React.ReactNode;
+  sidebarHidden?: boolean;
+  onToggleSidebar?: () => void;
 }) {
   const { isDark } = useTechTheme();
 
   return (
     <main
       className={[
-        'ml-64 min-h-screen flex-1 overflow-y-auto p-6 lg:p-8',
+        sidebarHidden
+          ? 'ml-0 min-h-screen flex-1 overflow-y-auto p-6 lg:p-8 transition-[margin] duration-300'
+          : 'ml-64 min-h-screen flex-1 overflow-y-auto p-6 lg:p-8 transition-[margin] duration-300',
         isDark
           ? 'bg-[#070e17] text-slate-100'
           : 'bg-slate-50 text-slate-900',
       ].join(' ')}
     >
+      {sidebarHidden && onToggleSidebar && (
+        <button
+          type="button"
+          onClick={onToggleSidebar}
+          aria-label="Abrir menu lateral"
+          title="Abrir menu lateral"
+          className="fixed left-4 top-4 z-50 rounded-xl border border-slate-300 bg-white p-3 text-slate-700 shadow-lg transition hover:scale-105 dark:border-white/10 dark:bg-[#0b1624] dark:text-slate-100"
+        >
+          <PanelLeftOpen className="h-5 w-5" />
+        </button>
+      )}
       <div className="mx-auto max-w-7xl space-y-6">
         {children}
       </div>
@@ -71,6 +92,8 @@ export default function TechSidebar({
   tickets = [],
   activeUser,
   onSwitchRole,
+  sidebarHidden = false,
+  onToggleSidebar,
 }: TechSidebarProps) {
   const { isDark, toggleTheme } = useTechTheme();
   const [equipe, setEquipe] = React.useState(mockTechnicians);
@@ -156,8 +179,8 @@ export default function TechSidebar({
   return (
     <aside
       className={[
-        'fixed left-0 top-0 z-30 flex h-screen w-64 flex-col border-r',
-        'transition-colors duration-300',
+        'fixed left-0 top-0 z-30 flex h-screen w-64 flex-col border-r transition-[transform,colors] duration-300',
+        sidebarHidden ? '-translate-x-full' : 'translate-x-0',
         isDark
           ? 'border-white/10 bg-[#0b1624] text-slate-200'
           : 'border-slate-200 bg-white text-slate-700',
@@ -171,6 +194,15 @@ export default function TechSidebar({
         ].join(' ')}
       >
         <Logo variant="dashboard" light={isDark} />
+        <button
+          type="button"
+          onClick={onToggleSidebar}
+          aria-label="Recolher menu lateral"
+          title="Recolher menu lateral"
+          className="rounded-lg p-2 transition hover:bg-slate-500/10"
+        >
+          <PanelLeftClose className="h-5 w-5" />
+        </button>
       </div>
 
       {/* ACESSO EXECUTIVO */}

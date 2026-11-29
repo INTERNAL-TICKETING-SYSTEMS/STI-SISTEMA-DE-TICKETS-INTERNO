@@ -1,4 +1,4 @@
-﻿import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   BarChart3,
   ShieldCheck,
@@ -10,6 +10,8 @@ import {
   Sun,
   Moon,
   MessageSquareHeart,
+  PanelLeftClose,
+  PanelLeftOpen,
 } from 'lucide-react';
 import { User as UserType, UserRole } from '@/types';
 import Logo from '../Logo';
@@ -29,6 +31,8 @@ interface GestorSidebarProps {
   onLogout: () => void;
   activeUser: UserType;
   onSwitchRole?: (newRole: UserRole) => void;
+  sidebarHidden?: boolean;
+  onToggleSidebar?: () => void;
 }
 
 /* =========================================================
@@ -119,18 +123,33 @@ export function useGestorTheme() {
 
 export function GestorPageContainer({
   children,
+  sidebarHidden = false,
+  onToggleSidebar,
 }: {
   children: React.ReactNode;
+  sidebarHidden?: boolean;
+  onToggleSidebar?: () => void;
 }) {
   const { isDark } = useGestorTheme();
 
   return (
     <main
-      className={`ml-64 min-h-screen flex-1 overflow-y-auto p-6 lg:p-8 ${isDark
+      className={`${sidebarHidden ? "ml-0" : "ml-64"} min-h-screen flex-1 overflow-y-auto p-6 lg:p-8 transition-[margin] duration-300 ${isDark
           ? 'bg-[#070e17] text-slate-100'
           : 'bg-slate-50 text-slate-900'
         }`}
     >
+      {sidebarHidden && onToggleSidebar && (
+        <button
+          type="button"
+          onClick={onToggleSidebar}
+          aria-label="Abrir menu lateral"
+          title="Abrir menu lateral"
+          className="fixed left-4 top-4 z-50 rounded-xl border border-slate-300 bg-white p-3 text-slate-700 shadow-lg transition hover:scale-105 dark:border-white/10 dark:bg-[#0b1624] dark:text-slate-100"
+        >
+          <PanelLeftOpen className="h-5 w-5" />
+        </button>
+      )}
       <div className="mx-auto max-w-7xl space-y-6">
         {children}
       </div>
@@ -148,6 +167,8 @@ export default function GestorSidebar({
   onLogout,
   activeUser,
   onSwitchRole,
+  sidebarHidden = false,
+  onToggleSidebar,
 }: GestorSidebarProps) {
   const { isDark, toggleTheme } = useGestorTheme();
 
@@ -201,7 +222,7 @@ export default function GestorSidebar({
 
   return (
     <aside
-      className={`fixed left-0 top-0 z-30 flex h-screen w-64 flex-col border-r ${colors.sidebar} ${colors.text}`}
+      className={`fixed left-0 top-0 z-30 flex h-screen w-64 flex-col border-r transition-[transform,colors] duration-300 ${sidebarHidden ? "-translate-x-full" : "translate-x-0"} ${colors.sidebar} ${colors.text}`}
     >
       {/* Topo / Marca */}
       <div
@@ -211,6 +232,15 @@ export default function GestorSidebar({
           variant="dashboard"
           light={isDark}
         />
+        <button
+          type="button"
+          onClick={onToggleSidebar}
+          aria-label="Recolher menu lateral"
+          title="Recolher menu lateral"
+          className="rounded-lg p-2 transition hover:bg-slate-500/10"
+        >
+          <PanelLeftClose className="h-5 w-5" />
+        </button>
       </div>
 
       {/* Switcher de Perfil */}

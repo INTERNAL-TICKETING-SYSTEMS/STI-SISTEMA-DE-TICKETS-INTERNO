@@ -1,4 +1,4 @@
-﻿import React, { useEffect, useState, useRef } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import { User } from '@/types';
 import Button from '@/components/ui/Button';
 import RichTextEditor from './RichTextEditor';
@@ -1013,7 +1013,7 @@ ${nome}`;
           </div>
 
           <div className="space-y-3">
-            <label className="flex cursor-pointer items-start gap-3 text-sm">
+            <label className="same-department-checkbox flex w-full cursor-pointer items-center gap-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4 text-sm transition-colors hover:border-teal-300 hover:bg-teal-50/50 dark:border-slate-700 dark:bg-slate-900/50 dark:hover:border-teal-700 dark:hover:bg-teal-950/20">
               <input
                 type="checkbox"
                 checked={sameDepartment}
@@ -1026,12 +1026,12 @@ ${nome}`;
                     setBeneficiaryDepartment('');
                   }
                 }}
-                className="mt-1"
+                className="h-4 w-4 shrink-0 cursor-pointer rounded border-slate-300 accent-teal-600 focus:ring-2 focus:ring-teal-500 focus:ring-offset-2 dark:border-slate-600 dark:accent-teal-400 dark:focus:ring-offset-slate-900"
               />
-              <span>
-                <span className="block font-medium">Utilizar o mesmo setor do solicitante</span>
-                <span className="text-muted-foreground">
-                  {user?.department?.trim() || 'O setor do solicitante não está informado.'}
+              <span className="inline-flex min-w-0 items-center gap-2 whitespace-nowrap">
+                <span className="font-medium">Utilizar o mesmo setor do solicitante</span>
+                <span className="text-muted-foreground text-xs">
+                  — {user?.department?.trim() || 'Sem setor definido'}
                 </span>
               </span>
             </label>
@@ -1052,7 +1052,7 @@ ${nome}`;
                   !SETORES_DETRAN.some((setor) => setor.nome === beneficiaryDepartment) && (
                     <option value={beneficiaryDepartment}>{beneficiaryDepartment}</option>
                   )}
-                {SETORES_DETRAN.map((setor) => (
+                {[...SETORES_DETRAN].sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR', { sensitivity: 'base' })).map((setor) => (
                   <option key={setor.sigla} value={setor.nome}>
                     {setor.sigla} - {setor.nome}
                   </option>

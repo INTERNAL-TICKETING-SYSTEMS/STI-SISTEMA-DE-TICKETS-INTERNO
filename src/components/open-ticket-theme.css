@@ -1,4 +1,4 @@
-﻿/* Estilos específicos da tela de abertura de chamados. */
+/* Estilos específicos da tela de abertura de chamados. */
 
 .open-ticket input:not([type="file"]),
 .open-ticket textarea,
@@ -338,4 +338,411 @@ html[data-theme="light"] .open-ticket textarea::placeholder {
 html[data-theme="dark"] .open-ticket .ticket-rich-editor {
   color: #f1f5f9;
   background-color: #0f172a;
+}
+/* =========================================================
+   STI — Redesign visual da abertura de chamado
+   Somente apresentação; não altera lógica ou comportamento.
+   ========================================================= */
+
+.open-ticket {
+  --ticket-accent: #0f766e;
+  --ticket-accent-dark: #115e59;
+}
+
+/* Cabeçalho */
+.open-ticket > header {
+  position: relative;
+  overflow: hidden;
+  padding: 1.5rem 1.75rem;
+  border: 1px solid #dbe7e5;
+  border-radius: 1.25rem;
+  background: linear-gradient(135deg, #ffffff 0%, #f0fdfa 100%);
+  box-shadow: 0 8px 24px rgb(15 118 110 / 5%);
+}
+
+.open-ticket > header h1 {
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+
+.open-ticket > header p {
+  max-width: 42rem;
+  line-height: 1.65;
+}
+
+/* Cartão de identificação do solicitante */
+.open-ticket > div.overflow-hidden.rounded-xl.border-blue-200 {
+  border-radius: 1rem;
+  box-shadow: 0 5px 18px rgb(15 23 42 / 4%);
+}
+
+.open-ticket > div.overflow-hidden.rounded-xl.border-blue-200 > div {
+  padding: 1.1rem 1.25rem;
+}
+
+/* Espaçamento e legibilidade dos campos */
+.open-ticket label {
+  display: inline-block;
+  margin-bottom: 0.35rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.open-ticket input:not([type="file"]),
+.open-ticket select {
+  min-height: 2.85rem;
+  border-radius: 0.75rem;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    background-color 160ms ease;
+}
+
+.open-ticket input:not([type="file"]):focus,
+.open-ticket select:focus {
+  border-color: #0d9488;
+  box-shadow: 0 0 0 3px rgb(13 148 136 / 13%);
+}
+
+/* Orientações: painel discreto e fácil de localizar */
+.open-ticket details {
+  border-radius: 0.9rem;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.open-ticket details > summary {
+  padding: 1rem 1.1rem;
+  line-height: 1.5;
+}
+
+.open-ticket details[open] > summary {
+  border-bottom: 1px solid rgb(148 163 184 / 20%);
+}
+
+.open-ticket details > summary:focus-visible {
+  outline: 2px solid #0d9488;
+  outline-offset: 3px;
+}
+
+/* Editor de descrição */
+.open-ticket .ticket-rich-editor {
+  min-height: 15rem;
+  padding: 1rem 1.1rem;
+  border-radius: 0.75rem;
+  line-height: 1.75;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.open-ticket .ticket-rich-editor:focus {
+  border-color: #0d9488;
+  box-shadow: 0 0 0 3px rgb(13 148 136 / 12%);
+}
+
+/* Área de anexos e cartões de imagem */
+.open-ticket .ticket-rich-editor img {
+  max-width: 100%;
+}
+
+.open-ticket button {
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+.open-ticket button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.open-ticket button:focus-visible {
+  outline: 2px solid #0d9488;
+  outline-offset: 2px;
+}
+
+/* Rodapé de ações */
+.open-ticket > div.flex.flex-col-reverse.justify-between {
+  margin-top: 0.5rem;
+  padding-top: 1.25rem;
+}
+
+/* Tema escuro */
+html[data-theme="dark"] .open-ticket > header {
+  border-color: #294743;
+  background: linear-gradient(135deg, #172a2a 0%, #142e2b 100%);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 12%);
+}
+
+html[data-theme="dark"] .open-ticket input:not([type="file"]):focus,
+html[data-theme="dark"] .open-ticket select:focus,
+html[data-theme="dark"] .open-ticket .ticket-rich-editor:focus {
+  border-color: #2dd4bf;
+  box-shadow: 0 0 0 3px rgb(45 212 191 / 12%);
+}
+
+/* Ajuste para telas pequenas */
+@media (max-width: 640px) {
+  .open-ticket > header {
+    padding: 1.15rem;
+    border-radius: 1rem;
+  }
+
+  .open-ticket .ticket-rich-editor {
+    min-height: 12rem;
+    padding: 0.85rem;
+  }
+
+  .open-ticket > div.flex.flex-col-reverse.justify-between {
+    gap: 0.75rem;
+  }
+}
+
+/* =========================================================
+   STI — Refinamento visual complementar
+   Escopo exclusivo: tela de abertura de chamado
+   ========================================================= */
+
+/* Transição suave ao entrar nas etapas */
+.open-ticket {
+  animation: open-ticket-enter 260ms ease-out both;
+}
+
+@keyframes open-ticket-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Cartões e áreas principais */
+.open-ticket .rounded-2xl,
+.open-ticket .rounded-3xl {
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    background-color 180ms ease;
+}
+
+/* Campos com aparência mais consistente */
+.open-ticket input:not([type="file"]),
+.open-ticket select,
+.open-ticket textarea {
+  border-width: 1px;
+  font-size: 0.925rem;
+}
+
+.open-ticket input:not([type="file"]):hover,
+.open-ticket select:hover,
+.open-ticket textarea:hover {
+  border-color: #94a3b8;
+}
+
+/* Área de descrição */
+.open-ticket .ticket-rich-editor {
+  border: 1px solid #cbd5e1;
+  background-image: linear-gradient(
+    to bottom,
+    #ffffff,
+    #fcfefe
+  );
+}
+
+/* Botões: acabamento mais consistente */
+.open-ticket button:not(:disabled) {
+  cursor: pointer;
+}
+
+.open-ticket button:disabled {
+  cursor: not-allowed;
+}
+
+/* Cartões de escolha e seleção */
+.open-ticket .group {
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.open-ticket .group:hover {
+  box-shadow: 0 8px 22px rgb(15 23 42 / 6%);
+}
+
+/* Tema escuro */
+html[data-theme="dark"] .open-ticket input:not([type="file"]):hover,
+html[data-theme="dark"] .open-ticket select:hover,
+html[data-theme="dark"] .open-ticket textarea:hover {
+  border-color: #64748b;
+}
+
+html[data-theme="dark"] .open-ticket .ticket-rich-editor {
+  border-color: #475569;
+  background-image: linear-gradient(
+    to bottom,
+    #0f172a,
+    #111c2b
+  );
+}
+
+html[data-theme="dark"] .open-ticket .group:hover {
+  box-shadow: 0 8px 22px rgb(0 0 0 / 16%);
+}
+
+/* Respeita usuários que preferem menos movimento */
+@media (prefers-reduced-motion: reduce) {
+  .open-ticket,
+  .open-ticket .group,
+  .open-ticket button {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Telas pequenas */
+@media (max-width: 640px) {
+  .open-ticket {
+    padding-bottom: 1.25rem;
+  }
+
+  .open-ticket label {
+    line-height: 1.5;
+  }
+
+  .open-ticket .ticket-rich-editor {
+    font-size: 0.9rem;
+  }
+}
+
+/* Correção do fundo principal no tema escuro */
+html[data-theme="dark"] .open-ticket {
+  background-color: #0b1220 !important;
+  background-image: linear-gradient(
+    145deg,
+    #0b1220 0%,
+    #0e1a2b 55%,
+    #0b1724 100%
+  );
+  color: #e2e8f0;
+}
+
+/* Mantém o fundo consistente nas etapas de abertura */
+html[data-theme="dark"] .open-ticket.min-h-screen,
+html[data-theme="dark"] .open-ticket.max-w-3xl,
+html[data-theme="dark"] .open-ticket.max-w-5xl {
+  background-color: #0b1220 !important;
+}
+
+
+/* CORREÇÃO DEFINITIVA — FUNDO DA CENTRAL DE SOLICITAÇÕES */
+/* O contêiner desta etapa não possui a classe .open-ticket. */
+
+html[data-theme="dark"] div.min-h-screen.bg-slate-50[class~="dark:bg-slate-950"] {
+  background-color: #172536 !important;
+  background-image: linear-gradient(
+    145deg,
+    #172536 0%,
+    #1b2b3d 50%,
+    #142333 100%
+  ) !important;
+}
+
+/* Mantém a área central com o mesmo fundo, sem interferir nos cartões. */
+html[data-theme="dark"] div.min-h-screen.bg-slate-50[class~="dark:bg-slate-950"] > div {
+  background-color: transparent;
+}
+
+
+/* =========================================================
+   STI — PALETA HARMONIZADA DA CENTRAL DE SOLICITAÇÕES
+   Apenas visual; não altera comportamento.
+   ========================================================= */
+
+/* Fundo principal: próximo da barra lateral */
+html[data-theme="dark"] div.min-h-screen.bg-slate-50[class~="dark:bg-slate-950"] {
+  background-color: #0e1927 !important;
+  background-image: linear-gradient(
+    145deg,
+    #101d2b 0%,
+    #0e1927 52%,
+    #0b1623 100%
+  ) !important;
+}
+
+/* Cartões de solicitação: superfície azul-ardósia */
+html[data-theme="dark"] div.min-h-screen.bg-slate-50[class~="dark:bg-slate-950"] button.group[class~="dark:bg-slate-900"] {
+  background-color: #152438 !important;
+  border-color: #293b50 !important;
+  box-shadow: 0 5px 16px rgb(0 0 0 / 12%);
+}
+
+/* Cartões ao passar o mouse */
+html[data-theme="dark"] div.min-h-screen.bg-slate-50[class~="dark:bg-slate-950"] button.group[class~="dark:bg-slate-900"]:hover {
+  background-color: #1b2e43 !important;
+  border-color: #328d88 !important;
+  box-shadow: 0 10px 24px rgb(0 0 0 / 18%);
+}
+
+/* Pesquisa: integrada à paleta */
+html[data-theme="dark"] #pesquisa-modelo {
+  background-color: #111c2b !important;
+  border-color: #293b50 !important;
+  color: #f1f5f9 !important;
+}
+
+html[data-theme="dark"] #pesquisa-modelo:focus {
+  border-color: #14b8a6 !important;
+  box-shadow: 0 0 0 3px rgb(20 184 166 / 14%) !important;
+}
+
+/* Painel informativo inferior */
+html[data-theme="dark"] div.min-h-screen.bg-slate-50[class~="dark:bg-slate-950"] .mt-8.rounded-xl[class~="dark:bg-slate-900"] {
+  background-color: #152438 !important;
+  border-color: #293b50 !important;
+}
+
+/* Ícones: tons mais suaves e coordenados */
+html[data-theme="dark"] div.min-h-screen.bg-slate-50[class~="dark:bg-slate-950"] span[class~="dark:bg-blue-950"] {
+  background-color: #203653 !important;
+}
+
+html[data-theme="dark"] div.min-h-screen.bg-slate-50[class~="dark:bg-slate-950"] span[class~="dark:bg-purple-950"] {
+  background-color: #302b4a !important;
+}
+
+html[data-theme="dark"] div.min-h-screen.bg-slate-50[class~="dark:bg-orange-950"] {
+  background-color: #493323 !important;
+}
+
+/* Bordas dos cartões sem excesso de contraste */
+html[data-theme="dark"] div.min-h-screen.bg-slate-50[class~="dark:bg-slate-950"] button.group:focus-visible {
+  outline-color: #2dd4bf;
+}
+
+/* Mantém os textos confortáveis para leitura */
+html[data-theme="dark"] div.min-h-screen.bg-slate-50[class~="dark:bg-slate-950"] button.group span[class~="dark:text-slate-400"] {
+  color: #a8b8cc !important;
+}
+
+
+/* Alinhamento horizontal do checkbox de setor */
+.open-ticket label.same-department-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.open-ticket label.same-department-checkbox > input[type="checkbox"] {
+  flex-shrink: 0;
+}
+
+.open-ticket label.same-department-checkbox > span {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  white-space: nowrap;
 }
