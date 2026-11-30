@@ -29,14 +29,16 @@ const statusConfig: Record<TicketStatus, { label: string; classes: string; dot: 
 };
 
 export function statusLabel(s: TicketStatus): string {
-  return statusConfig[s].label;
+  return statusConfig[s]?.label ?? String(s);
 }
 
 export default function StatusBadge({ status }: { status: TicketStatus }) {
-  const cfg = statusConfig[status];
+  const cfg = statusConfig[status] ?? statusConfig.aberto;
   return (
-    <span className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium ${cfg.classes}`}>
-      <span className={`h-1.5 w-1.5 rounded-full ${cfg.dot}`} />
+    <span
+      className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-1 text-[11px] font-medium leading-none sm:text-xs ${cfg.classes}`}
+    >
+      <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${cfg.dot}`} />
       {cfg.label}
     </span>
   );

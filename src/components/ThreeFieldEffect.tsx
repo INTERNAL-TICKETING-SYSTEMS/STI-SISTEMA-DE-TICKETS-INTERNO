@@ -1,11 +1,46 @@
-﻿
-import { useEffect, useRef, useState } from 'react';
+﻿import { useEffect, useRef, useState } from 'react';
 import type { FocusEvent, ReactNode } from 'react';
 import * as THREE from 'three';
 
 interface ThreeFieldEffectProps {
   isDark: boolean;
   children: ReactNode;
+}
+
+function createRoundedBorderGeometry(
+  width: number,
+  height: number,
+): THREE.BufferGeometry {
+  const shape = new THREE.Shape();
+  const inset = 3;
+  const radius = Math.min(13, Math.max(4, Math.min(width, height) / 4));
+  const w = Math.max(10, width - inset * 2);
+  const h = Math.max(10, height - inset * 2);
+
+  shape.moveTo(inset + radius, inset);
+  shape.lineTo(inset + w - radius, inset);
+  shape.quadraticCurveTo(inset + w, inset, inset + w, inset + radius);
+  shape.lineTo(inset + w, inset + h - radius);
+  shape.quadraticCurveTo(
+    inset + w,
+    inset + h,
+    inset + w - radius,
+    inset + h,
+  );
+  shape.lineTo(inset + radius, inset + h);
+  shape.quadraticCurveTo(
+    inset,
+    inset + h,
+    inset,
+    inset + h - radius,
+  );
+  shape.lineTo(inset, inset + radius);
+  shape.quadraticCurveTo(inset, inset, inset + radius, inset);
+
+  const points = shape.getPoints(80);
+  points.push(points[0].clone());
+
+  return new THREE.BufferGeometry().setFromPoints(points);
 }
 
 export default function ThreeFieldEffect({
@@ -44,7 +79,15 @@ export default function ThreeFieldEffect({
       return;
     }
 
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+    const getPixelRatio = (width: number) => {
+      const dpr = window.devicePixelRatio || 1;
+      return width < 640 ? Math.min(dpr, 1.25) : Math.min(dpr, 1.5);
+    };
+
+    const initialWidth = container.clientWidth || 300;
+    const initialHeight = container.clientHeight || 50;
+
+    renderer.setPixelRatio(getPixelRatio(initialWidth));
     renderer.setClearColor(0x000000, 0);
     // Canvas sobreposto ao campo, sem alterar o layout.
     renderer.domElement.style.position = 'absolute';
@@ -59,13 +102,10 @@ export default function ThreeFieldEffect({
 
     const scene = new THREE.Scene();
 
-    const width = container.clientWidth || 300;
-    const height = container.clientHeight || 50;
-
     const camera = new THREE.OrthographicCamera(
       0,
-      width,
-      height,
+      initialWidth,
+      initialHeight,
       0,
       -10,
       10,
@@ -73,36 +113,7 @@ export default function ThreeFieldEffect({
 
     camera.position.z = 5;
 
-    const shape = new THREE.Shape();
-    const inset = 3;
-    const radius = 13;
-    const w = width - inset * 2;
-    const h = height - inset * 2;
-
-    shape.moveTo(inset + radius, inset);
-    shape.lineTo(inset + w - radius, inset);
-    shape.quadraticCurveTo(inset + w, inset, inset + w, inset + radius);
-    shape.lineTo(inset + w, inset + h - radius);
-    shape.quadraticCurveTo(
-      inset + w,
-      inset + h,
-      inset + w - radius,
-      inset + h,
-    );
-    shape.lineTo(inset + radius, inset + h);
-    shape.quadraticCurveTo(
-      inset,
-      inset + h,
-      inset,
-      inset + h - radius,
-    );
-    shape.lineTo(inset, inset + radius);
-    shape.quadraticCurveTo(inset, inset, inset + radius, inset);
-
-    const points = shape.getPoints(80);
-    points.push(points[0].clone());
-
-    const geometry = new THREE.BufferGeometry().setFromPoints(points);
+    let geometry = createRoundedBorderGeometry(initialWidth, initialHeight);
 
     const lineMaterial = new THREE.LineDashedMaterial({
       color: isDark ? 0x67e8f9 : 0x0891b2,
@@ -133,6 +144,7 @@ export default function ThreeFieldEffect({
 
     const animate = () => {
       if (!reducedMotion && focused) {
+        // Mantém renderização ativa enquanto focado sem alterar a geometria.
       }
 
       lineMaterial.opacity = focused ? 0.95 : 0.12;
@@ -148,6 +160,7 @@ export default function ThreeFieldEffect({
 
       if (!newWidth || !newHeight) return;
 
+      renderer.setPixelRatio(getPixelRatio(newWidth));
       renderer.setSize(newWidth, newHeight);
 
       camera.left = 0;
@@ -155,11 +168,19 @@ export default function ThreeFieldEffect({
       camera.top = newHeight;
       camera.bottom = 0;
       camera.updateProjectionMatrix();
+
+      const nextGeometry = createRoundedBorderGeometry(newWidth, newHeight);
+      borderLine.geometry = nextGeometry;
+      glowLine.geometry = nextGeometry;
+      borderLine.computeLineDistances();
+
+      geometry.dispose();
+      geometry = nextGeometry;
     });
 
     resizeObserver.observe(container);
 
-    renderer.setSize(width, height);
+    renderer.setSize(initialWidth, initialHeight);
     animate();
 
     return () => {
@@ -180,7 +201,7 @@ export default function ThreeFieldEffect({
       ref={containerRef}
       onFocusCapture={() => setFocused(true)}
       onBlurCapture={handleBlur}
-      className={`relative rounded-xl transition-shadow duration-300 ${
+      className={`relative w-full min-w-0 rounded-xl transition-shadow duration-300 ${
         focused
           ? isDark
             ? 'shadow-[0_0_0_1px_rgba(34,211,238,0.55),0_0_24px_rgba(6,182,212,0.16)]'
@@ -192,11 +213,9 @@ export default function ThreeFieldEffect({
         <div className="absolute inset-0" />
       </div>
 
-      <div className="relative z-20">
+      <div className="relative z-20 min-w-0">
         {children}
       </div>
     </div>
   );
 }
-
-

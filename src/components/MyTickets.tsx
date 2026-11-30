@@ -1,4 +1,3 @@
-
 import { useMemo, useState } from 'react';
 import { Ticket, TicketStatus, User } from '@/types';
 import StatusBadge from '@/components/ui/StatusBadge';
@@ -48,7 +47,6 @@ export default function MyTickets({
   const myTickets = useMemo(
     () => tickets.filter((ticket) => belongsToUser(ticket, activeUser)),
     [tickets, activeUser],
-
   );
 
   const colors = {
@@ -147,7 +145,7 @@ export default function MyTickets({
   };
 
   return (
-    <div className="space-y-7">
+    <div className="space-y-6 sm:space-y-7">
       {/* Cabeçalho */}
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
@@ -167,14 +165,17 @@ export default function MyTickets({
           </p>
         </div>
 
-        <Button onClick={() => onNavigate('abrir-chamado')}>
+        <Button
+          className="min-h-[44px] w-full sm:w-auto"
+          onClick={() => onNavigate('abrir-chamado')}
+        >
           <PlusCircle className="mr-2 h-4 w-4" />
           Abrir chamado
         </Button>
       </div>
 
       {/* Indicadores */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         {cards.map((card) => {
           const Icon = card.icon;
           const active = filter === card.id;
@@ -185,35 +186,35 @@ export default function MyTickets({
               type="button"
               onClick={() => setFilter(card.id)}
               aria-pressed={active}
-              className={`group rounded-2xl border p-5 text-left shadow-sti transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sti-md ${active ? card.activeStyle : colors.card
+              className={`group flex flex-col justify-between rounded-2xl border p-4 text-left shadow-sti transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sti-md sm:p-5 ${active ? card.activeStyle : colors.card
                 }`}
             >
-              <div className="flex items-start justify-between gap-3">
-                <div>
-                  <p className={`text-sm font-medium ${colors.muted}`}>
+              <div className="flex items-start justify-between gap-2 sm:gap-3">
+                <div className="min-w-0">
+                  <p className={`text-xs font-medium sm:text-sm ${colors.muted}`}>
                     {card.label}
                   </p>
 
-                  <p className={`mt-3 text-3xl font-bold tabular-nums ${colors.heading}`}>
+                  <p className={`mt-2 text-2xl font-bold tabular-nums sm:mt-3 sm:text-3xl ${colors.heading}`}>
                     {card.value}
                   </p>
                 </div>
 
-                <div className={`flex h-11 w-11 items-center justify-center rounded-xl ${card.iconStyle}`}>
-                  <Icon className="h-5 w-5" />
+                <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl sm:h-11 sm:w-11 ${card.iconStyle}`}>
+                  <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
                 </div>
               </div>
 
-              <p className={`mt-3 text-xs ${colors.muted}`}>
+              <p className={`mt-2.5 line-clamp-2 text-[11px] sm:mt-3 sm:text-xs ${colors.muted}`}>
                 {card.description}
               </p>
 
-              <div className="mt-4 flex items-center justify-between">
-                <span className={`text-xs font-semibold ${active ? 'text-sti-teal-500' : colors.muted}`}>
-                  {active ? 'Filtro selecionado' : 'Ver chamados'}
+              <div className="mt-3 flex items-center justify-between sm:mt-4">
+                <span className={`text-[11px] font-semibold sm:text-xs ${active ? 'text-sti-teal-500' : colors.muted}`}>
+                  {active ? 'Selecionado' : 'Ver chamados'}
                 </span>
 
-                <ArrowRight className={`h-4 w-4 transition-transform group-hover:translate-x-1 ${colors.muted}`} />
+                <ArrowRight className={`h-3.5 w-3.5 transition-transform group-hover:translate-x-1 sm:h-4 sm:w-4 ${colors.muted}`} />
               </div>
             </button>
           );
@@ -245,7 +246,7 @@ export default function MyTickets({
             onChange={(event) => setSearch(event.target.value)}
             placeholder="Digite o protocolo, título ou categoria..."
             aria-label="Buscar chamados por protocolo, título ou categoria"
-            className={`w-full rounded-xl border py-3 pl-11 pr-11 text-sm transition-all focus:border-sti-teal-400 focus:outline-none focus:ring-2 focus:ring-sti-teal-400/20 ${colors.input}`}
+            className={`min-h-[44px] w-full rounded-xl border py-3 pl-11 pr-11 text-base transition-all focus:border-sti-teal-400 focus:outline-none focus:ring-2 focus:ring-sti-teal-400/20 sm:text-sm ${colors.input}`}
           />
 
           {search && (
@@ -253,7 +254,7 @@ export default function MyTickets({
               type="button"
               onClick={() => setSearch('')}
               aria-label="Limpar pesquisa"
-              className={`absolute right-3 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-lg transition-colors ${isDark
+              className={`absolute right-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg transition-colors ${isDark
                 ? 'text-slate-400 hover:bg-slate-800 hover:text-white'
                 : 'text-slate-400 hover:bg-slate-100 hover:text-slate-700'
                 }`}
@@ -263,7 +264,7 @@ export default function MyTickets({
           )}
         </div>
 
-        <div className="mt-4 flex flex-wrap gap-2">
+        <div className="-mx-1 mt-4 flex flex-nowrap gap-2 overflow-x-auto px-1 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
           {filters.map((item) => {
             const active = filter === item.id;
             const count =
@@ -277,7 +278,7 @@ export default function MyTickets({
                 type="button"
                 onClick={() => setFilter(item.id)}
                 aria-pressed={active}
-                className={`inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-xs font-semibold transition-all ${active
+                className={`inline-flex min-h-[40px] shrink-0 items-center gap-2 whitespace-nowrap rounded-lg border px-3 py-2 text-xs font-semibold transition-all ${active
                   ? 'border-sti-navy-800 bg-sti-navy-800 text-white shadow-sm'
                   : colors.inactiveFilter
                   }`}
@@ -310,7 +311,7 @@ export default function MyTickets({
             <button
               type="button"
               onClick={clearFilters}
-              className="inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold text-sti-teal-500 transition-colors hover:text-sti-teal-600"
+              className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 text-xs font-semibold text-sti-teal-500 transition-colors hover:text-sti-teal-600"
             >
               <X className="h-3.5 w-3.5" />
               Limpar filtros
@@ -340,13 +341,16 @@ export default function MyTickets({
               <button
                 type="button"
                 onClick={clearFilters}
-                className="mt-5 text-sm font-semibold text-sti-teal-500 hover:text-sti-teal-600"
+                className="mt-5 min-h-[44px] px-3 text-sm font-semibold text-sti-teal-500 hover:text-sti-teal-600"
               >
                 Limpar pesquisa e filtros
               </button>
             ) : (
               <div className="mt-5">
-                <Button onClick={() => onNavigate('abrir-chamado')}>
+                <Button
+                  className="min-h-[44px]"
+                  onClick={() => onNavigate('abrir-chamado')}
+                >
                   <PlusCircle className="mr-2 h-4 w-4" />
                   Abrir primeiro chamado
                 </Button>
@@ -360,36 +364,38 @@ export default function MyTickets({
                 key={ticket.id}
                 type="button"
                 onClick={() => onOpenTicket(ticket.id)}
-                className={`group flex w-full items-center gap-3 px-4 py-4 text-left transition-colors sm:gap-4 sm:px-5 ${colors.hover} ${index > 0 ? `border-t ${colors.divider}` : ''
+                className={`group flex w-full flex-col gap-3 px-4 py-4 text-left transition-colors sm:flex-row sm:items-center sm:gap-4 sm:px-5 ${colors.hover} ${index > 0 ? `border-t ${colors.divider}` : ''
                   }`}
               >
-                <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl transition-colors ${isDark
-                  ? 'bg-slate-800 text-slate-300 group-hover:bg-slate-700'
-                  : 'bg-slate-100 text-slate-500 group-hover:bg-sti-teal-50 group-hover:text-sti-teal-600'
-                  }`}>
-                  <MessagesSquare className="h-5 w-5" />
+                <div className="flex min-w-0 flex-1 items-start gap-3 sm:items-center sm:gap-4">
+                  <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-colors sm:h-11 sm:w-11 ${isDark
+                    ? 'bg-slate-800 text-slate-300 group-hover:bg-slate-700'
+                    : 'bg-slate-100 text-slate-500 group-hover:bg-sti-teal-50 group-hover:text-sti-teal-600'
+                    }`}>
+                    <MessagesSquare className="h-5 w-5" />
+                  </div>
+
+                  <div className="min-w-0 flex-1">
+                    <p className={`line-clamp-2 text-sm font-semibold sm:truncate ${colors.heading}`}>
+                      {ticket.title}
+                    </p>
+
+                    <p className={`mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs ${colors.muted}`}>
+                      <span className="font-mono font-medium">{ticket.protocol}</span>
+                      <span>·</span>
+                      <span className="break-words">{ticket.category}</span>
+                    </p>
+
+                    <p className={`mt-1 text-[11px] ${colors.muted}`}>
+                      Atualizado {formatRelative(ticket.updatedAt)}
+                    </p>
+                  </div>
                 </div>
 
-                <div className="min-w-0 flex-1">
-                  <p className={`truncate text-sm font-semibold ${colors.heading}`}>
-                    {ticket.title}
-                  </p>
-
-                  <p className={`mt-1 truncate text-xs ${colors.muted}`}>
-                    <span className="font-medium">{ticket.protocol}</span>
-                    <span className="mx-1.5">·</span>
-                    {ticket.category}
-                  </p>
-
-                  <p className={`mt-1 text-[11px] ${colors.muted}`}>
-                    Atualizado {formatRelative(ticket.updatedAt)}
-                  </p>
-                </div>
-
-                <div className="flex shrink-0 items-center gap-2">
+                <div className="flex shrink-0 items-center justify-between gap-2 pl-[52px] sm:justify-end sm:pl-0">
                   <StatusBadge status={ticket.status} />
 
-                  <ArrowRight className={`hidden h-4 w-4 transition-transform group-hover:translate-x-1 sm:block ${colors.muted}`} />
+                  <ArrowRight className={`h-4 w-4 transition-transform group-hover:translate-x-1 ${colors.muted}`} />
                 </div>
               </button>
             ))}

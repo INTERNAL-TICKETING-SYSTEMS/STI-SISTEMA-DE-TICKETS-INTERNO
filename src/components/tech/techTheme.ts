@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from 'react';
 
 export type TechTheme = 'dark' | 'light';
@@ -10,7 +9,10 @@ const THEME_EVENT = 'sti-theme-change';
 
 function readTheme(): TechTheme {
   try {
-    const saved = localStorage.getItem(THEME_STORAGE_KEY);
+    if (typeof window === 'undefined' || typeof window.localStorage === 'undefined') {
+      return 'dark';
+    }
+    const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
     if (saved === 'dark' || saved === 'light') return saved;
   } catch {
     // Usa o tema padrão se o armazenamento não estiver disponível.
@@ -22,16 +24,21 @@ function readTheme(): TechTheme {
 function applyTheme(theme: TechTheme) {
   if (typeof document === 'undefined') return;
 
+  const isDark = theme === 'dark';
+
   document.documentElement.dataset.theme = theme;
-  document.documentElement.classList.toggle('dark', theme === 'dark');
+  document.documentElement.classList.toggle('dark', isDark);
 
   try {
-    document.body.dataset.theme = theme;
-    document.body.style.backgroundColor =
-      theme === 'dark' ? '#070e17' : '#f8fafc';
-    document.body.style.color =
-      theme === 'dark' ? '#f1f5f9' : '#0f172a';
-    localStorage.setItem(THEME_STORAGE_KEY, theme);
+    document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+    if (document.body) {
+      document.body.dataset.theme = theme;
+      document.body.style.backgroundColor = isDark ? '#070e17' : '#f8fafc';
+      document.body.style.color = isDark ? '#f1f5f9' : '#0f172a';
+    }
+    if (typeof window !== 'undefined' && typeof window.localStorage !== 'undefined') {
+      window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+    }
   } catch {
     // O tema continua funcionando mesmo se não puder ser salvo.
   }
@@ -39,6 +46,10 @@ function applyTheme(theme: TechTheme) {
 
 let currentTheme: TechTheme =
   typeof document !== 'undefined' ? readTheme() : 'dark';
+
+if (typeof document !== 'undefined') {
+  applyTheme(currentTheme);
+}
 
 const listeners = new Set<(theme: TechTheme) => void>();
 
@@ -66,6 +77,7 @@ export function useTechTheme() {
       const nextTheme = (event as CustomEvent<TechTheme>).detail;
       if (nextTheme === 'dark' || nextTheme === 'light') {
         currentTheme = nextTheme;
+        applyTheme(nextTheme);
         setTheme(nextTheme);
       }
     };

@@ -223,13 +223,13 @@ export default function GestorFeedbacks({
   const valueClass = isDark ? 'text-slate-300' : 'text-slate-700';
 
   return (
-    <div className={`w-full ${isDark ? 'text-slate-100' : 'text-slate-900'}`}>
-      <div className="mx-auto w-full max-w-[1400px] space-y-6">
-        <section className={`rounded-2xl border p-5 shadow-sm ${panelClass}`}>
+    <div className={`w-full min-w-0 overflow-x-hidden ${isDark ? 'text-slate-100' : 'text-slate-900'}`}>
+      <div className="mx-auto w-full max-w-[1400px] min-w-0 space-y-5 sm:space-y-6">
+        <section className={`min-w-0 rounded-2xl border p-4 shadow-sm sm:p-5 ${panelClass}`}>
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-            <div className="flex items-start gap-4">
+            <div className="flex min-w-0 items-start gap-3.5 sm:gap-4">
               <div
-                className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${
+                className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl sm:h-12 sm:w-12 ${
                   isDark
                     ? 'bg-teal-500/10 text-teal-300'
                     : 'bg-teal-50 text-teal-600'
@@ -238,14 +238,25 @@ export default function GestorFeedbacks({
                 <MessageSquareIcon />
               </div>
 
-              <div>
-                <h1 className={`text-2xl font-bold tracking-tight ${titleClass}`}>
-                  Central de Feedbacks &amp; Demandas
-                </h1>
-                <p className={`mt-1 text-sm ${mutedClass}`}>
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h1 className={`text-xl font-bold tracking-tight sm:text-2xl ${titleClass}`}>
+                    Central de Feedbacks &amp; Demandas
+                  </h1>
+                  <span
+                    className={`rounded-lg border px-2.5 py-1 text-xs font-bold tabular-nums lg:hidden ${
+                      isDark
+                        ? 'border-white/10 bg-white/[0.03] text-slate-200'
+                        : 'border-slate-200 bg-slate-50 text-slate-700'
+                    }`}
+                  >
+                    {records.length} ativos
+                  </span>
+                </div>
+                <p className={`mt-1 text-xs font-medium sm:text-sm ${mutedClass}`}>
                   Console Técnico
                 </p>
-                <p className={`mt-1 text-sm ${mutedClass}`}>
+                <p className={`mt-1 text-xs leading-relaxed sm:text-sm ${mutedClass}`}>
                   Acompanhe problemas, sugestões de aprimoramento e solicitações
                   de relatórios em um único lugar.
                 </p>
@@ -253,7 +264,7 @@ export default function GestorFeedbacks({
             </div>
 
             <div
-              className={`hidden rounded-xl border px-4 py-3 text-right lg:block ${
+              className={`hidden shrink-0 rounded-xl border px-4 py-3 text-right lg:block ${
                 isDark
                   ? 'border-white/10 bg-white/[0.03]'
                   : 'border-slate-200 bg-slate-50'
@@ -262,14 +273,14 @@ export default function GestorFeedbacks({
               <p className={`text-[10px] font-bold uppercase tracking-wider ${labelClass}`}>
                 Registros ativos
               </p>
-              <p className={`mt-1 text-2xl font-bold ${titleClass}`}>
+              <p className={`mt-1 text-2xl font-bold tabular-nums ${titleClass}`}>
                 {records.length}
               </p>
             </div>
           </div>
         </section>
 
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 sm:gap-4 md:grid-cols-3">
           <SummaryCard
             icon={AlertCircle}
             title="Falha"
@@ -301,17 +312,17 @@ export default function GestorFeedbacks({
           />
         </div>
 
-        <section className={`rounded-2xl border p-4 ${panelClass}`}>
-          <div className="flex flex-col gap-4">
+        <section className={`min-w-0 rounded-2xl border p-4 ${panelClass}`}>
+          <div className="flex flex-col gap-3.5 sm:gap-4">
             <div className="flex items-center gap-2">
-              <Filter className={`h-4 w-4 ${mutedClass}`} />
+              <Filter className={`h-4 w-4 shrink-0 ${mutedClass}`} />
               <span className={`text-sm font-semibold ${isDark ? 'text-slate-200' : 'text-slate-700'}`}>
                 Filtrar registros
               </span>
             </div>
 
             <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-              <div className="flex flex-wrap gap-2">
+              <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
                 {[
                   { key: 'todos' as const, label: `Todos (${records.length})` },
                   { key: 'falha' as const, label: 'Falha' },
@@ -326,7 +337,7 @@ export default function GestorFeedbacks({
                       type="button"
                       onClick={() => setSelectedType(filter.key)}
                       className={[
-                        'rounded-lg border px-3 py-2 text-xs font-semibold',
+                        'min-h-[44px] rounded-lg border px-3 py-2 text-xs font-semibold transition-colors sm:min-h-[38px]',
                         active
                           ? 'border-teal-500 bg-teal-500 text-white shadow-sm'
                           : isDark
@@ -334,7 +345,7 @@ export default function GestorFeedbacks({
                             : 'border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900',
                       ].join(' ')}
                     >
-                      {filter.label}
+                      <span className="truncate">{filter.label}</span>
                     </button>
                   );
                 })}
@@ -348,7 +359,7 @@ export default function GestorFeedbacks({
                   onChange={(event) => setSearch(event.target.value)}
                   placeholder="Buscar registro..."
                   className={[
-                    'h-10 w-full rounded-lg border pl-9 pr-3 text-sm outline-none focus:ring-2 focus:ring-teal-500/30',
+                    'min-h-[44px] w-full rounded-lg border pl-9 pr-3 text-base outline-none focus:ring-2 focus:ring-teal-500/30 sm:h-10 sm:min-h-0 sm:text-sm',
                     isDark
                       ? 'border-white/10 bg-white/[0.03] text-white placeholder:text-slate-500 focus:border-teal-500/50'
                       : 'border-slate-200 bg-slate-50 text-slate-900 placeholder:text-slate-400 focus:border-teal-500',
@@ -359,9 +370,9 @@ export default function GestorFeedbacks({
           </div>
         </section>
 
-        <section className={`overflow-hidden rounded-2xl border ${panelClass}`}>
-          <div className={`flex items-center justify-between border-b px-5 py-4 ${isDark ? 'border-white/10' : 'border-slate-200'}`}>
-            <div>
+        <section className={`min-w-0 overflow-hidden rounded-2xl border ${panelClass}`}>
+          <div className={`flex items-center justify-between border-b px-4 py-3.5 sm:px-5 sm:py-4 ${isDark ? 'border-white/10' : 'border-slate-200'}`}>
+            <div className="min-w-0">
               <h2 className={`text-base font-bold ${titleClass}`}>Registros</h2>
               <p className={`mt-0.5 text-xs ${labelClass}`}>
                 {filteredRecords.length}{' '}
@@ -373,7 +384,7 @@ export default function GestorFeedbacks({
           </div>
 
           {filteredRecords.length === 0 ? (
-            <div className="flex flex-col items-center justify-center px-5 py-16 text-center">
+            <div className="flex flex-col items-center justify-center px-5 py-14 text-center sm:py-16">
               <div className={`flex h-14 w-14 items-center justify-center rounded-full ${isDark ? 'bg-slate-500/10 text-slate-400' : 'bg-slate-100 text-slate-400'}`}>
                 <Search className="h-6 w-6" />
               </div>
@@ -392,16 +403,16 @@ export default function GestorFeedbacks({
                 return (
                   <article
                     key={record.id}
-                    className={`p-5 ${isDark ? 'hover:bg-white/[0.02]' : 'hover:bg-slate-50'}`}
+                    className={`min-w-0 p-4 sm:p-5 ${isDark ? 'hover:bg-white/[0.02]' : 'hover:bg-slate-50'}`}
                   >
-                    <div className="flex flex-col gap-5">
-                      <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
+                    <div className="flex min-w-0 flex-col gap-4 sm:gap-5">
+                      <div className="flex min-w-0 flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
                         <div className="flex min-w-0 items-start gap-3">
                           <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${getTypeClasses(record.type)}`}>
                             <TypeIcon className="h-5 w-5" />
                           </div>
 
-                          <div className="min-w-0">
+                          <div className="min-w-0 flex-1">
                             <div className="flex flex-wrap items-center gap-2">
                               <span className={`rounded-md border px-2 py-1 text-[10px] font-bold uppercase tracking-wide ${getTypeClasses(record.type)}`}>
                                 {typeConfig[record.type].label}
@@ -414,10 +425,10 @@ export default function GestorFeedbacks({
                               </span>
                             </div>
 
-                            <h3 className={`mt-3 text-base font-bold ${titleClass}`}>
+                            <h3 className={`mt-3 break-words text-base font-bold ${titleClass}`}>
                               {record.title}
                             </h3>
-                            <p className={`mt-2 max-w-4xl text-sm leading-6 ${mutedClass}`}>
+                            <p className={`mt-2 max-w-4xl break-words text-sm leading-6 ${mutedClass}`}>
                               {record.description}
                             </p>
                           </div>
@@ -428,7 +439,7 @@ export default function GestorFeedbacks({
                           onChange={(event) =>
                             updateStatus(record.id, event.target.value as FeedbackStatus)
                           }
-                          className={`rounded-lg border px-3 py-2 text-xs font-semibold outline-none focus:ring-2 focus:ring-teal-500/30 ${getStatusClasses(record.status)} ${isDark ? 'bg-[#0b1624]' : 'bg-white'}`}
+                          className={`min-h-[44px] w-full rounded-lg border px-3 py-2 text-sm font-semibold outline-none focus:ring-2 focus:ring-teal-500/30 sm:min-h-0 sm:w-auto sm:text-xs ${getStatusClasses(record.status)} ${isDark ? 'bg-[#0b1624]' : 'bg-white'}`}
                           aria-label={`Status do registro ${record.id}`}
                         >
                           {statuses.map((status) => (
@@ -440,7 +451,7 @@ export default function GestorFeedbacks({
                       </div>
 
                       <div className={`flex flex-col gap-4 border-t pt-4 lg:flex-row lg:items-center lg:justify-between ${isDark ? 'border-white/10' : 'border-slate-200'}`}>
-                        <div className="flex flex-wrap gap-x-8 gap-y-3">
+                        <div className="grid grid-cols-1 gap-3 sm:flex sm:flex-wrap sm:gap-x-8 sm:gap-y-3">
                           <InfoItem
                             icon={User}
                             label="Solicitante"
@@ -479,10 +490,10 @@ export default function GestorFeedbacks({
                               `${record.id} — ${record.title}\n\n${record.description}\n\nStatus: ${record.status}`
                             )
                           }
-                          className={`inline-flex items-center gap-2 self-start rounded-lg px-3 py-2 text-xs font-semibold ${
+                          className={`inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors sm:min-h-0 sm:w-auto sm:self-start sm:border-transparent sm:px-3 ${
                             isDark
-                              ? 'text-teal-300 hover:bg-teal-500/10'
-                              : 'text-teal-600 hover:bg-teal-50'
+                              ? 'border-white/10 text-teal-300 hover:bg-teal-500/10'
+                              : 'border-slate-200 text-teal-600 hover:bg-teal-50'
                           }`}
                         >
                           Ver detalhes
@@ -544,32 +555,32 @@ function SummaryCard({
       type="button"
       onClick={onClick}
       className={[
-        'group flex min-h-[130px] items-center justify-between rounded-2xl border p-5 text-left shadow-sm',
+        'group flex min-h-[108px] w-full min-w-0 items-center justify-between gap-3 rounded-2xl border p-4 text-left shadow-sm transition-all sm:min-h-[130px] sm:p-5',
         isDark
           ? 'border-white/10 bg-[#0b1624] hover:border-teal-500/30 hover:bg-[#102033]'
           : 'border-slate-200 bg-white hover:border-teal-300 hover:bg-slate-50',
         'hover:-translate-y-1 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-teal-500/40',
       ].join(' ')}
     >
-      <div className="flex items-center gap-4">
-        <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${iconClass}`}>
-          <Icon className="h-6 w-6" />
+      <div className="flex min-w-0 items-center gap-3.5 sm:gap-4">
+        <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl sm:h-12 sm:w-12 ${iconClass}`}>
+          <Icon className="h-5 w-5 sm:h-6 sm:w-6" />
         </div>
 
-        <div>
-          <p className={`text-3xl font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>
+        <div className="min-w-0">
+          <p className={`text-2xl font-bold tabular-nums sm:text-3xl ${isDark ? 'text-white' : 'text-slate-900'}`}>
             {count}
           </p>
-          <p className={`mt-1 text-sm font-bold ${isDark ? 'text-slate-200' : 'text-slate-700'}`}>
+          <p className={`mt-0.5 truncate text-sm font-bold ${isDark ? 'text-slate-200' : 'text-slate-700'}`}>
             {title}
           </p>
-          <p className={`mt-0.5 text-xs ${isDark ? 'text-slate-500' : 'text-slate-500'}`}>
+          <p className={`mt-0.5 truncate text-xs ${isDark ? 'text-slate-500' : 'text-slate-500'}`}>
             {description}
           </p>
         </div>
       </div>
 
-      <span className={`flex h-9 w-9 items-center justify-center rounded-lg ${isDark ? 'bg-white/5 text-slate-400 group-hover:bg-teal-500/10 group-hover:text-teal-300' : 'bg-slate-50 text-slate-400 group-hover:bg-teal-50 group-hover:text-teal-600'}`}>
+      <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${isDark ? 'bg-white/5 text-slate-400 group-hover:bg-teal-500/10 group-hover:text-teal-300' : 'bg-slate-50 text-slate-400 group-hover:bg-teal-50 group-hover:text-teal-600'}`}>
         <ArrowRight className="h-4 w-4" />
       </span>
     </button>
@@ -592,13 +603,13 @@ function InfoItem({
   valueClass,
 }: InfoItemProps) {
   return (
-    <div className="flex items-center gap-2">
-      <Icon className="h-4 w-4 text-slate-500" />
-      <div>
+    <div className="flex min-w-0 items-start gap-2 sm:items-center">
+      <Icon className="mt-0.5 h-4 w-4 shrink-0 text-slate-500 sm:mt-0" />
+      <div className="min-w-0">
         <p className={`text-[10px] font-bold uppercase tracking-wide ${labelClass}`}>
           {label}
         </p>
-        <p className={`text-xs font-semibold ${valueClass}`}>
+        <p className={`break-all text-xs font-semibold sm:break-words ${valueClass}`}>
           {value}
         </p>
       </div>

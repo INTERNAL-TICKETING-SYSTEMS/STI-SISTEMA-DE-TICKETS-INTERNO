@@ -215,6 +215,7 @@ export default function Profile({
   ].join(' ');
 
   const editableInputClass = [
+    'min-h-[44px] text-base sm:text-sm',
     'focus:!border-[#14b8a6]',
     'focus:!ring-[#14b8a6]/20',
     isDark
@@ -233,6 +234,7 @@ export default function Profile({
   ].join(' ');
 
   const lockedInputClass = [
+    'min-h-[44px] text-base sm:text-sm',
     'cursor-not-allowed',
     'disabled:opacity-100',
     isDark
@@ -263,7 +265,7 @@ export default function Profile({
   return (
     <div
       className={[
-        'min-h-screen w-full max-w-5xl space-y-6 pb-8',
+        'min-h-dvh w-full max-w-5xl space-y-5 overflow-x-hidden pb-8 sm:space-y-6',
         pageText,
         pageBackground,
         isDark
@@ -271,11 +273,11 @@ export default function Profile({
           : '[color-scheme:light]',
       ].join(' ')}
     >
-      <div>
+      <div className="min-w-0">
         <div className="flex flex-wrap items-center gap-2">
           <h1
             className={[
-              'text-2xl font-bold',
+              'text-xl font-bold sm:text-2xl',
               headingText,
             ].join(' ')}
           >
@@ -318,7 +320,7 @@ export default function Profile({
       >
         <div
           className={[
-            'relative overflow-hidden px-6 py-7',
+            'relative overflow-hidden px-4 py-5 sm:px-6 sm:py-7',
             isDark
               ? 'bg-gradient-to-br from-[#07111d] via-[#0b1624] to-[#102033]'
               : 'bg-gradient-to-br from-white via-slate-50 to-teal-50/50',
@@ -334,31 +336,32 @@ export default function Profile({
             ].join(' ')}
           />
 
-          <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex items-center gap-4">
+          <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between sm:gap-5">
+            <div className="flex min-w-0 items-start gap-3.5 sm:items-center sm:gap-4">
               <div
                 className="
-                  flex h-20 w-20 shrink-0
+                  flex h-16 w-16 shrink-0
                   items-center justify-center
                   rounded-2xl
                   border border-[#2dd4bf]/30
                   bg-gradient-to-br
                   from-[#14b8a6]
                   to-[#0f766e]
-                  text-xl font-bold
+                  text-lg font-bold
                   text-white
                   shadow-lg
                   shadow-[#06b6b6]/10
+                  sm:h-20 sm:w-20 sm:text-xl
                 "
               >
                 {initials}
               </div>
 
-              <div className="min-w-0">
+              <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2">
                   <h2
                     className={[
-                      'text-xl font-bold',
+                      'break-words text-lg font-bold sm:text-xl',
                       headingText,
                     ].join(' ')}
                   >
@@ -375,14 +378,14 @@ export default function Profile({
                         : 'border-emerald-200 bg-emerald-50 text-emerald-700',
                     ].join(' ')}
                   >
-                    <ShieldCheck className="h-3.5 w-3.5" />
+                    <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
                     Conta ativa
                   </span>
                 </div>
 
                 <p
                   className={[
-                    'mt-1 text-sm font-medium',
+                    'mt-1 break-words text-sm font-medium',
                     isDark
                       ? 'text-slate-200'
                       : 'text-slate-700',
@@ -393,18 +396,18 @@ export default function Profile({
 
                 <div
                   className={[
-                    'mt-2 flex items-center gap-1.5 text-sm',
+                    'mt-2 flex items-start gap-1.5 text-sm',
                     secondaryText,
                   ].join(' ')}
                 >
                   <Building2
                     className={[
-                      'h-4 w-4',
+                      'mt-0.5 h-4 w-4 shrink-0',
                       accentIconColor,
                     ].join(' ')}
                   />
 
-                  <span>
+                  <span className="min-w-0 break-words">
                     {form.department}
                   </span>
                 </div>
@@ -413,7 +416,7 @@ export default function Profile({
 
             <div
               className={[
-                'rounded-xl border px-4 py-3',
+                'min-w-0 rounded-xl border px-4 py-3 sm:shrink-0',
                 isDark
                   ? 'border-[#06b6b4]/20 bg-[#06b6b4]/5'
                   : 'border-teal-200 bg-teal-50/70',
@@ -430,7 +433,7 @@ export default function Profile({
 
               <p
                 className={[
-                  'mt-1 text-sm font-semibold capitalize',
+                  'mt-1 break-words text-sm font-semibold capitalize',
                   isDark
                     ? 'text-[#5eead4]'
                     : 'text-[#0f766e]',
@@ -444,7 +447,7 @@ export default function Profile({
 
         <div
           className={[
-            'grid gap-4 border-t p-6 sm:grid-cols-3',
+            'grid gap-3 border-t p-4 sm:grid-cols-3 sm:gap-4 sm:p-6',
             sectionDivider,
             isDark
               ? 'bg-[#08121f]'
@@ -453,7 +456,7 @@ export default function Profile({
         >
           <div
             className={[
-              'rounded-xl border p-4',
+              'min-w-0 rounded-xl border p-4',
               isDark
                 ? 'border-[#2dd4bf]/20 bg-[#0f766e]/10 hover:border-[#2dd4bf]/40'
                 : 'border-teal-200 bg-teal-50/60 hover:border-teal-300',
@@ -468,13 +471,13 @@ export default function Profile({
                   : 'text-[#0f766e]',
               ].join(' ')}
             >
-              <Briefcase className="h-4 w-4" />
+              <Briefcase className="h-4 w-4 shrink-0" />
               Função
             </div>
 
             <p
               className={[
-                'mt-2 text-sm font-semibold',
+                'mt-2 break-words text-sm font-semibold',
                 isDark ? 'text-slate-100' : 'text-slate-800',
               ].join(' ')}
             >
@@ -484,7 +487,7 @@ export default function Profile({
 
           <div
             className={[
-              'rounded-xl border p-4',
+              'min-w-0 rounded-xl border p-4',
               isDark
                 ? 'border-[#2dd4bf]/20 bg-[#0f766e]/10 hover:border-[#2dd4bf]/40'
                 : 'border-teal-200 bg-teal-50/60 hover:border-teal-300',
@@ -499,13 +502,13 @@ export default function Profile({
                   : 'text-[#0f766e]',
               ].join(' ')}
             >
-              <Building2 className="h-4 w-4" />
+              <Building2 className="h-4 w-4 shrink-0" />
               Setor
             </div>
 
             <p
               className={[
-                'mt-2 text-sm font-semibold',
+                'mt-2 break-words text-sm font-semibold',
                 isDark ? 'text-slate-100' : 'text-slate-800',
               ].join(' ')}
             >
@@ -515,7 +518,7 @@ export default function Profile({
 
           <div
             className={[
-              'rounded-xl border p-4',
+              'min-w-0 rounded-xl border p-4',
               isDark
                 ? 'border-[#2dd4bf]/20 bg-[#0f766e]/10 hover:border-[#2dd4bf]/40'
                 : 'border-teal-200 bg-teal-50/60 hover:border-teal-300',
@@ -530,13 +533,13 @@ export default function Profile({
                   : 'text-[#0f766e]',
               ].join(' ')}
             >
-              <IdCard className="h-4 w-4" />
+              <IdCard className="h-4 w-4 shrink-0" />
               Perfil
             </div>
 
             <p
               className={[
-                'mt-2 text-sm font-semibold capitalize',
+                'mt-2 break-words text-sm font-semibold capitalize',
                 isDark ? 'text-slate-100' : 'text-slate-800',
               ].join(' ')}
             >
@@ -559,12 +562,12 @@ export default function Profile({
       >
         <div
           className={[
-            'border-b px-6 py-5',
+            'border-b px-4 py-4 sm:px-6 sm:py-5',
             sectionDivider,
           ].join(' ')}
         >
           <div className="flex items-center justify-between gap-4">
-            <div className="flex items-start gap-3">
+            <div className="flex min-w-0 items-start gap-3">
               <div
                 className={[
                   'mt-0.5 flex h-9 w-9 shrink-0',
@@ -577,7 +580,7 @@ export default function Profile({
                 <Briefcase className="h-4 w-4" />
               </div>
 
-              <div>
+              <div className="min-w-0">
                 <h3
                   className={[
                     'text-sm font-bold uppercase tracking-wider',
@@ -600,7 +603,7 @@ export default function Profile({
 
             <div
               className={[
-                'hidden items-center gap-2 rounded-lg',
+                'hidden shrink-0 items-center gap-2 rounded-lg',
                 'border px-3 py-2 text-xs font-medium sm:flex',
                 isDark
                   ? 'border-slate-700 bg-[#111d2b] text-slate-300'
@@ -613,7 +616,7 @@ export default function Profile({
           </div>
         </div>
 
-        <div className="space-y-6 p-6">
+        <div className="space-y-6 p-4 sm:p-6">
           <div>
             <div className="mb-4 flex items-center gap-2">
               <span className="h-1.5 w-1.5 rounded-full bg-[#06b6b4]" />
@@ -630,7 +633,7 @@ export default function Profile({
               </h4>
             </div>
 
-            <div className="grid gap-5 sm:grid-cols-2">
+            <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
               <Field
                 label="Nome completo"
                 className={fieldLabelClass}
@@ -652,6 +655,7 @@ export default function Profile({
                         name: e.target.value,
                       }))
                     }
+                    autoComplete="name"
                     className={[
                       editableInputClass,
                       'pl-10',
@@ -679,7 +683,7 @@ export default function Profile({
                     disabled
                     className={[
                       lockedInputClass,
-                      'pl-10',
+                      'pl-10 pr-10',
                     ].join(' ')}
                   />
 
@@ -711,7 +715,7 @@ export default function Profile({
                     disabled
                     className={[
                       lockedInputClass,
-                      'pl-10',
+                      'pl-10 pr-10',
                     ].join(' ')}
                   />
 
@@ -743,7 +747,7 @@ export default function Profile({
                     disabled
                     className={[
                       lockedInputClass,
-                      'pl-10',
+                      'pl-10 pr-10',
                     ].join(' ')}
                   />
 
@@ -778,7 +782,7 @@ export default function Profile({
                 <Phone className="h-4 w-4" />
               </div>
 
-              <div>
+              <div className="min-w-0">
                 <h4
                   className={[
                     'text-xs font-bold uppercase tracking-wider',
@@ -801,7 +805,7 @@ export default function Profile({
               </div>
             </div>
 
-            <div className="grid gap-5 sm:grid-cols-2">
+            <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
               <Field
                 label="E-mail institucional"
                 className={fieldLabelClass}
@@ -821,7 +825,7 @@ export default function Profile({
                     disabled
                     className={[
                       lockedInputClass,
-                      'pl-10',
+                      'pl-10 pr-10',
                     ].join(' ')}
                   />
 
@@ -849,6 +853,9 @@ export default function Profile({
                   />
 
                   <Input
+                    type="tel"
+                    inputMode="tel"
+                    autoComplete="tel"
                     value={form.phone}
                     onChange={handlePhoneChange}
                     className={[
@@ -865,15 +872,15 @@ export default function Profile({
 
         <div
           className={[
-            'flex flex-col gap-3 border-t px-6 py-4',
-            'sm:flex-row sm:items-center sm:justify-between',
+            'flex flex-col gap-3 border-t px-4 py-4',
+            'sm:flex-row sm:items-center sm:justify-between sm:px-6',
             sectionDivider,
             isDark
               ? 'bg-[#08121f]'
               : 'bg-slate-50',
           ].join(' ')}
         >
-          <div className="flex items-start gap-2">
+          <div className="flex min-w-0 items-start gap-2">
             <ShieldCheck
               className={[
                 'mt-0.5 h-4 w-4 shrink-0',
@@ -892,10 +899,10 @@ export default function Profile({
             </p>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row sm:items-center sm:gap-3">
             {saved && (
-              <span className="flex items-center gap-1.5 text-xs font-semibold text-emerald-500">
-                <CheckCircle2 className="h-4 w-4" />
+              <span className="flex items-center justify-center gap-1.5 text-xs font-semibold text-emerald-500 sm:justify-start">
+                <CheckCircle2 className="h-4 w-4 shrink-0" />
                 Alterações salvas!
               </span>
             )}
@@ -903,6 +910,7 @@ export default function Profile({
             <Button
               type="submit"
               variant="primary"
+              className="min-h-[44px] w-full sm:w-auto"
             >
               Salvar alterações
             </Button>
@@ -921,7 +929,7 @@ export default function Profile({
       >
         <div
           className={[
-            'border-b px-6 py-5',
+            'border-b px-4 py-4 sm:px-6 sm:py-5',
             sectionDivider,
           ].join(' ')}
         >
@@ -938,7 +946,7 @@ export default function Profile({
               <ShieldCheck className="h-4 w-4" />
             </div>
 
-            <div>
+            <div className="min-w-0">
               <h3
                 className={[
                   'text-sm font-bold uppercase tracking-wider',
@@ -962,7 +970,7 @@ export default function Profile({
 
         <div
           className={[
-            'grid gap-4 p-6',
+            'grid gap-3 p-4 sm:gap-4 sm:p-6',
             isDark
               ? 'bg-[#08121f]'
               : 'bg-slate-50',
@@ -971,14 +979,14 @@ export default function Profile({
         >
           <div
             className={[
-              'flex items-center justify-between',
+              'flex min-w-0 items-center justify-between gap-3',
               'rounded-xl border p-4',
               isDark
                 ? 'border-emerald-500/20 bg-emerald-950/30'
                 : 'border-emerald-200 bg-emerald-50',
             ].join(' ')}
           >
-            <div>
+            <div className="min-w-0">
               <p
                 className={[
                   'text-xs font-medium',
@@ -991,7 +999,7 @@ export default function Profile({
               </p>
 
               <div className="mt-1 flex items-center gap-2">
-                <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-sm shadow-emerald-400/50" />
+                <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-400 shadow-sm shadow-emerald-400/50" />
 
                 <span
                   className={[
@@ -1008,7 +1016,7 @@ export default function Profile({
 
             <div
               className={[
-                'flex h-9 w-9 items-center justify-center',
+                'flex h-9 w-9 shrink-0 items-center justify-center',
                 'rounded-lg border',
                 isDark
                   ? 'border-emerald-500/20 bg-emerald-500/10 text-emerald-400'
@@ -1021,14 +1029,14 @@ export default function Profile({
 
           <div
             className={[
-              'flex items-center justify-between',
+              'flex min-w-0 items-center justify-between gap-3',
               'rounded-xl border p-4',
               isDark
                 ? 'border-[#06b6b4]/20 bg-[#06b6b4]/5'
                 : 'border-teal-200 bg-teal-50/60',
             ].join(' ')}
           >
-            <div className="min-w-0">
+            <div className="min-w-0 flex-1">
               <p
                 className={[
                   'text-xs font-medium',
@@ -1047,6 +1055,7 @@ export default function Profile({
                     ? 'text-slate-100'
                     : 'text-slate-800',
                 ].join(' ')}
+                title={user.email}
               >
                 {user.email}
               </p>
@@ -1054,7 +1063,7 @@ export default function Profile({
 
             <div
               className={[
-                'ml-3 flex h-9 w-9 shrink-0',
+                'flex h-9 w-9 shrink-0',
                 'items-center justify-center rounded-lg border',
                 isDark
                   ? 'border-[#06b6b4]/20 bg-[#06b6b4]/10 text-[#5eead4]'

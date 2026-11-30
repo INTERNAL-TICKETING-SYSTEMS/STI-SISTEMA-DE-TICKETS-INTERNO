@@ -21,9 +21,9 @@ export function Field({
   labelClassName = '',
 }: FieldProps) {
   return (
-    <div className={`flex flex-col gap-1.5 ${className}`}>
+    <div className={`flex min-w-0 flex-col gap-1.5 ${className}`}>
       <label
-        className={`text-sm font-medium ${labelClassName}`}
+        className={`break-words text-sm font-medium ${labelClassName}`}
         style={{
           color: 'var(--field-label-color)',
         }}
@@ -35,7 +35,7 @@ export function Field({
 
       {hint && (
         <p
-          className="text-xs"
+          className="break-words text-xs leading-relaxed"
           style={{
             color: 'var(--field-hint-color)',
           }}
@@ -48,7 +48,7 @@ export function Field({
 }
 
 const inputBase = [
-  'w-full rounded-lg border px-4 py-2.5 text-sm',
+  'min-h-[44px] w-full min-w-0 rounded-lg border px-3.5 py-2.5 text-base sm:px-4 sm:text-sm',
   'transition-colors',
   'placeholder:text-slate-400',
   'focus:outline-none focus:border-sti-teal-400',
@@ -74,7 +74,7 @@ export function Textarea(
   return (
     <textarea
       {...props}
-      className={`${mergeInputClasses(props.className)} resize-none`}
+      className={`${mergeInputClasses(props.className)} min-h-[96px] resize-none`}
     />
   );
 }

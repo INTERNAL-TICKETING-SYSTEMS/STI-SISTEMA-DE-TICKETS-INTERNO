@@ -265,10 +265,13 @@ export default function FeedbackCenter({
     return 'baixa';
   };
 
+  const quickFieldClass =
+    'min-h-[44px] w-full min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-2 text-base text-slate-900 outline-none transition focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 dark:border-slate-700 dark:bg-slate-900 dark:text-white sm:min-h-[40px] sm:text-xs';
+
   return (
     <div
       className={[
-        'relative min-h-screen w-full overflow-x-hidden',
+        'relative min-h-dvh w-full overflow-x-hidden',
         isDark ? 'bg-[#07111d] text-slate-100' : 'bg-slate-50 text-slate-900',
       ].join(' ')}
     >
@@ -280,16 +283,16 @@ export default function FeedbackCenter({
         ].join(' ')}
       />
 
-      <div className="mx-auto w-full max-w-[1400px] space-y-6 px-4 py-5 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-[1400px] min-w-0 space-y-5 px-3 py-4 sm:space-y-6 sm:px-6 sm:py-5 lg:px-8">
         <section
           className={[
-            'rounded-2xl border p-5 shadow-sm',
+            'min-w-0 rounded-2xl border p-4 shadow-sm sm:p-5',
             isDark
               ? 'border-white/10 bg-[#0b1624]'
               : 'border-slate-200 bg-white',
           ].join(' ')}
         >
-          <div className="relative flex flex-col gap-6 overflow-hidden lg:flex-row lg:items-center lg:justify-between">
+          <div className="relative flex flex-col gap-5 overflow-hidden lg:flex-row lg:items-center lg:justify-between lg:gap-6">
             <div
               aria-hidden="true"
               className={[
@@ -298,10 +301,10 @@ export default function FeedbackCenter({
               ].join(' ')}
             />
 
-            <div className="relative flex min-w-0 items-start gap-4">
+            <div className="relative flex min-w-0 items-start gap-3.5 sm:gap-4">
               <div
                 className={[
-                  'flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border shadow-sm',
+                  'flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border shadow-sm sm:h-14 sm:w-14',
                   isDark
                     ? 'border-teal-400/20 bg-gradient-to-br from-teal-500/20 to-cyan-500/10 text-teal-300'
                     : 'border-teal-100 bg-gradient-to-br from-teal-50 to-cyan-50 text-teal-700',
@@ -310,7 +313,7 @@ export default function FeedbackCenter({
                 <MessageSquareIcon />
               </div>
 
-              <div className="min-w-0">
+              <div className="min-w-0 flex-1">
                 <div className="mb-2 flex flex-wrap items-center gap-2">
                   <span
                     className={[
@@ -329,14 +332,14 @@ export default function FeedbackCenter({
                       isDark ? 'text-slate-500' : 'text-slate-400',
                     ].join(' ')}
                   >
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" />
                     Central de atendimento
                   </span>
                 </div>
 
                 <h1
                   className={[
-                    'text-xl font-extrabold tracking-tight sm:text-2xl',
+                    'break-words text-lg font-extrabold tracking-tight sm:text-2xl',
                     isDark ? 'text-white' : 'text-slate-900',
                   ].join(' ')}
                 >
@@ -345,7 +348,7 @@ export default function FeedbackCenter({
 
                 <p
                   className={[
-                    'mt-2 max-w-2xl text-sm leading-relaxed',
+                    'mt-1.5 max-w-2xl break-words text-xs leading-relaxed sm:mt-2 sm:text-sm',
                     isDark ? 'text-slate-400' : 'text-slate-600',
                   ].join(' ')}
                 >
@@ -356,7 +359,7 @@ export default function FeedbackCenter({
 
             <div
               className={[
-                'relative flex shrink-0 items-center gap-4 rounded-2xl border p-4 sm:min-w-[190px]',
+                'relative flex shrink-0 items-center gap-3.5 rounded-2xl border p-3.5 sm:gap-4 sm:p-4 lg:min-w-[190px]',
                 isDark
                   ? 'border-white/10 bg-white/[0.03]'
                   : 'border-slate-200 bg-slate-50/80',
@@ -364,7 +367,7 @@ export default function FeedbackCenter({
             >
               <div
                 className={[
-                  'flex h-11 w-11 items-center justify-center rounded-xl',
+                  'flex h-11 w-11 shrink-0 items-center justify-center rounded-xl',
                   isDark
                     ? 'bg-teal-500/10 text-teal-300'
                     : 'bg-teal-100 text-teal-700',
@@ -385,7 +388,7 @@ export default function FeedbackCenter({
 
                 <p
                   className={[
-                    'mt-0.5 text-2xl font-extrabold tabular-nums',
+                    'mt-0.5 text-xl font-extrabold tabular-nums sm:text-2xl',
                     isDark ? 'text-white' : 'text-slate-900',
                   ].join(' ')}
                 >
@@ -395,11 +398,15 @@ export default function FeedbackCenter({
             </div>
           </div>
 
-          <form onSubmit={handleCriarFeedback} className="mt-5 grid gap-3 border-t border-slate-200 pt-4 dark:border-white/10 sm:grid-cols-5">
+          <form
+            onSubmit={handleCriarFeedback}
+            className="mt-5 grid min-w-0 gap-3 border-t border-slate-200 pt-4 dark:border-white/10 sm:grid-cols-2 lg:grid-cols-5"
+          >
             <select
               value={novoTipo}
               onChange={(e) => setNovoTipo(e.target.value as FeedbackType)}
-              className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+              aria-label="Tipo de feedback"
+              className={quickFieldClass}
             >
               <option value="sugestao">Sugestão</option>
               <option value="falha">Falha</option>
@@ -411,7 +418,8 @@ export default function FeedbackCenter({
               value={novoTitulo}
               onChange={(e) => setNovoTitulo(e.target.value)}
               placeholder="Assunto curto (opcional)"
-              className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+              aria-label="Assunto curto"
+              className={quickFieldClass}
             />
 
             <input
@@ -419,14 +427,16 @@ export default function FeedbackCenter({
               value={novoComentario}
               onChange={(e) => setNovoComentario(e.target.value)}
               placeholder="Descreva o feedback ou demanda..."
-              className="sm:col-span-2 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+              aria-label="Descrição do feedback ou demanda"
+              className={`${quickFieldClass} sm:col-span-2`}
             />
 
-            <div className="flex gap-2">
+            <div className="flex gap-2 sm:col-span-2 lg:col-span-1">
               <select
                 value={novaNota}
                 onChange={(e) => setNovaNota(Number(e.target.value))}
-                className="rounded-lg border border-slate-300 bg-white px-2 py-2 text-xs text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                aria-label="Nota de avaliação"
+                className="min-h-[44px] w-20 shrink-0 rounded-lg border border-slate-300 bg-white px-2 py-2 text-base text-slate-900 outline-none transition focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 dark:border-slate-700 dark:bg-slate-900 dark:text-white sm:min-h-[40px] sm:text-xs"
               >
                 <option value={5}>5★</option>
                 <option value={4}>4★</option>
@@ -438,7 +448,7 @@ export default function FeedbackCenter({
               <button
                 type="submit"
                 disabled={salvando || !novoComentario.trim()}
-                className="flex-1 rounded-lg bg-teal-600 px-3 py-2 text-xs font-semibold text-white hover:bg-teal-500 disabled:opacity-50"
+                className="min-h-[44px] flex-1 rounded-lg bg-teal-600 px-3 py-2 text-xs font-semibold text-white transition hover:bg-teal-500 disabled:cursor-not-allowed disabled:opacity-50 sm:min-h-[40px]"
               >
                 {salvando ? 'Salvando...' : 'Registrar'}
               </button>
@@ -446,7 +456,7 @@ export default function FeedbackCenter({
           </form>
         </section>
 
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 sm:gap-4 md:grid-cols-3">
           <SummaryCard
             icon={AlertCircle}
             title="Falha"
@@ -492,17 +502,17 @@ export default function FeedbackCenter({
 
         <section
           className={[
-            'rounded-2xl border p-4',
+            'min-w-0 rounded-2xl border p-4',
             isDark
               ? 'border-white/10 bg-[#0b1624]'
               : 'border-slate-200 bg-white',
           ].join(' ')}
         >
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-3.5 sm:gap-4">
             <div className="flex items-center gap-2">
               <Filter
                 className={[
-                  'h-4 w-4',
+                  'h-4 w-4 shrink-0',
                   isDark ? 'text-slate-400' : 'text-slate-500',
                 ].join(' ')}
               />
@@ -518,7 +528,7 @@ export default function FeedbackCenter({
             </div>
 
             <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-              <div className="flex flex-wrap gap-2">
+              <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
                 {[
                   { key: 'todos' as const, label: `Todos (${records.length})` },
                   { key: 'falha' as const, label: 'Falha' },
@@ -536,7 +546,7 @@ export default function FeedbackCenter({
                       type="button"
                       onClick={() => setSelectedType(filter.key)}
                       className={[
-                        'rounded-lg border px-3 py-2 text-xs font-semibold',
+                        'min-h-[44px] rounded-lg border px-3 py-2 text-xs font-semibold transition-colors sm:min-h-[38px]',
                         active
                           ? 'border-teal-500 bg-teal-500 text-white shadow-sm'
                           : isDark
@@ -544,7 +554,7 @@ export default function FeedbackCenter({
                             : 'border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900',
                       ].join(' ')}
                     >
-                      {filter.label}
+                      <span className="truncate">{filter.label}</span>
                     </button>
                   );
                 })}
@@ -564,7 +574,7 @@ export default function FeedbackCenter({
                   onChange={(event) => setSearch(event.target.value)}
                   placeholder="Buscar registro..."
                   className={[
-                    'h-10 w-full rounded-lg border pl-9 pr-3 text-sm outline-none',
+                    'min-h-[44px] w-full rounded-lg border pl-9 pr-3 text-base outline-none sm:h-10 sm:min-h-0 sm:text-sm',
                     'focus:ring-2 focus:ring-teal-500/30',
                     isDark
                       ? 'border-white/10 bg-white/[0.03] text-white placeholder:text-slate-500 focus:border-teal-500/50'
@@ -578,7 +588,7 @@ export default function FeedbackCenter({
 
         <section
           className={[
-            'overflow-hidden rounded-2xl border shadow-sm',
+            'min-w-0 overflow-hidden rounded-2xl border shadow-sm',
             isDark
               ? 'border-white/10 bg-[#0b1624]'
               : 'border-slate-200 bg-white',
@@ -586,11 +596,11 @@ export default function FeedbackCenter({
         >
           <div
             className={[
-              'flex items-center justify-between border-b px-5 py-4',
+              'flex items-center justify-between border-b px-4 py-3.5 sm:px-5 sm:py-4',
               isDark ? 'border-white/10' : 'border-slate-200',
             ].join(' ')}
           >
-            <div>
+            <div className="min-w-0">
               <h2
                 className={[
                   'text-base font-bold',
@@ -615,7 +625,7 @@ export default function FeedbackCenter({
           </div>
 
           {filteredRecords.length === 0 ? (
-            <div className="flex flex-col items-center justify-center px-5 py-16 text-center">
+            <div className="flex flex-col items-center justify-center px-5 py-14 text-center sm:py-16">
               <div
                 className={[
                   'flex h-14 w-14 items-center justify-center rounded-full',
@@ -659,12 +669,12 @@ export default function FeedbackCenter({
                   <article
                     key={record.id}
                     className={[
-                      'p-5',
+                      'min-w-0 p-4 sm:p-5',
                       isDark ? 'hover:bg-white/[0.02]' : 'hover:bg-slate-50',
                     ].join(' ')}
                   >
-                    <div className="flex flex-col gap-5">
-                      <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
+                    <div className="flex min-w-0 flex-col gap-4 sm:gap-5">
+                      <div className="flex min-w-0 flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
                         <div className="flex min-w-0 items-start gap-3">
                           <div
                             className={[
@@ -675,7 +685,7 @@ export default function FeedbackCenter({
                             <TypeIcon className="h-5 w-5" />
                           </div>
 
-                          <div className="min-w-0">
+                          <div className="min-w-0 flex-1">
                             <div className="flex flex-wrap items-center gap-2">
                               <span
                                 className={[
@@ -707,7 +717,7 @@ export default function FeedbackCenter({
 
                             <h3
                               className={[
-                                'mt-3 text-base font-bold',
+                                'mt-3 break-words text-base font-bold',
                                 isDark ? 'text-white' : 'text-slate-900',
                               ].join(' ')}
                             >
@@ -716,7 +726,7 @@ export default function FeedbackCenter({
 
                             <p
                               className={[
-                                'mt-2 max-w-4xl text-sm leading-6',
+                                'mt-2 max-w-4xl break-words text-sm leading-6',
                                 isDark ? 'text-slate-400' : 'text-slate-600',
                               ].join(' ')}
                             >
@@ -725,7 +735,7 @@ export default function FeedbackCenter({
                           </div>
                         </div>
 
-                        <div className="flex shrink-0 items-center gap-2">
+                        <div className="flex w-full shrink-0 items-center gap-2 sm:w-auto">
                           <select
                             value={record.status}
                             onChange={(event) =>
@@ -735,7 +745,7 @@ export default function FeedbackCenter({
                               )
                             }
                             className={[
-                              'rounded-lg border px-3 py-2 text-xs font-semibold outline-none focus:ring-2 focus:ring-teal-500/30',
+                              'min-h-[44px] w-full rounded-lg border px-3 py-2 text-sm font-semibold outline-none focus:ring-2 focus:ring-teal-500/30 sm:min-h-0 sm:w-auto sm:text-xs',
                               getStatusClasses(record.status),
                               isDark ? 'bg-[#0b1624]' : 'bg-white',
                             ].join(' ')}
@@ -756,7 +766,7 @@ export default function FeedbackCenter({
                           isDark ? 'border-white/10' : 'border-slate-200',
                         ].join(' ')}
                       >
-                        <div className="flex flex-wrap gap-x-8 gap-y-3">
+                        <div className="grid grid-cols-1 gap-3 sm:flex sm:flex-wrap sm:gap-x-8 sm:gap-y-3">
                           <MetadataItem
                             icon={User}
                             label="Solicitante"
@@ -807,10 +817,10 @@ export default function FeedbackCenter({
                             );
                           }}
                           className={[
-                            'inline-flex items-center gap-2 self-start rounded-lg px-3 py-2 text-xs font-semibold',
+                            'inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors sm:min-h-0 sm:w-auto sm:self-start sm:border-transparent sm:px-3',
                             isDark
-                              ? 'text-teal-300 hover:bg-teal-500/10'
-                              : 'text-teal-600 hover:bg-teal-50',
+                              ? 'border-white/10 text-teal-300 hover:bg-teal-500/10'
+                              : 'border-slate-200 text-teal-600 hover:bg-teal-50',
                           ].join(' ')}
                         >
                           Ver detalhes
@@ -872,7 +882,7 @@ function SummaryCard({
       type="button"
       onClick={onClick}
       className={[
-        'group relative flex min-h-[148px] w-full items-center justify-between overflow-hidden rounded-2xl border p-5 text-left transition-all duration-200',
+        'group relative flex min-h-[112px] w-full min-w-0 items-center justify-between gap-3 overflow-hidden rounded-2xl border p-4 text-left transition-all duration-200 sm:min-h-[148px] sm:p-5',
         'hover:-translate-y-1 hover:shadow-lg',
         isDark
           ? 'border-white/10 bg-gradient-to-br from-[#0d1b2b] to-[#0b1624] hover:border-teal-500/40 hover:shadow-teal-950/20'
@@ -887,20 +897,20 @@ function SummaryCard({
         ].join(' ')}
       />
 
-      <div className="relative flex min-w-0 items-center gap-4">
+      <div className="relative flex min-w-0 items-center gap-3.5 sm:gap-4">
         <div
           className={[
-            'flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border shadow-sm transition-transform duration-200 group-hover:scale-105',
+            'flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border shadow-sm transition-transform duration-200 group-hover:scale-105 sm:h-14 sm:w-14',
             iconClass,
           ].join(' ')}
         >
-          <Icon className="h-6 w-6" />
+          <Icon className="h-5 w-5 sm:h-6 sm:w-6" />
         </div>
 
         <div className="min-w-0">
           <p
             className={[
-              'text-3xl font-extrabold tracking-tight tabular-nums',
+              'text-2xl font-extrabold tracking-tight tabular-nums sm:text-3xl',
               isDark ? 'text-white' : 'text-slate-900',
             ].join(' ')}
           >
@@ -909,7 +919,7 @@ function SummaryCard({
 
           <p
             className={[
-              'mt-1 truncate text-sm font-bold',
+              'mt-0.5 truncate text-sm font-bold sm:mt-1',
               isDark ? 'text-slate-100' : 'text-slate-800',
             ].join(' ')}
           >
@@ -918,7 +928,7 @@ function SummaryCard({
 
           <p
             className={[
-              'mt-1 text-xs leading-relaxed',
+              'mt-0.5 truncate text-xs leading-relaxed sm:mt-1',
               isDark ? 'text-slate-400' : 'text-slate-500',
             ].join(' ')}
           >
@@ -929,7 +939,7 @@ function SummaryCard({
 
       <span
         className={[
-          'relative ml-2 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border transition-all duration-200 group-hover:translate-x-1',
+          'relative ml-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border transition-all duration-200 group-hover:translate-x-1 sm:ml-2',
           isDark
             ? 'border-white/10 bg-white/[0.04] text-slate-400 group-hover:border-teal-500/30 group-hover:bg-teal-500/10 group-hover:text-teal-300'
             : 'border-slate-200 bg-white text-slate-400 group-hover:border-teal-200 group-hover:bg-teal-50 group-hover:text-teal-600',
@@ -955,15 +965,15 @@ function MetadataItem({
   isDark,
 }: MetadataItemProps) {
   return (
-    <div className="flex items-center gap-2">
+    <div className="flex min-w-0 items-start gap-2 sm:items-center">
       <Icon
         className={[
-          'h-4 w-4',
+          'mt-0.5 h-4 w-4 shrink-0 sm:mt-0',
           isDark ? 'text-slate-500' : 'text-slate-400',
         ].join(' ')}
       />
 
-      <div>
+      <div className="min-w-0">
         <p
           className={[
             'text-[10px] font-bold uppercase tracking-wide',
@@ -975,7 +985,7 @@ function MetadataItem({
 
         <p
           className={[
-            'text-xs font-semibold',
+            'break-all text-xs font-semibold sm:break-words',
             isDark ? 'text-slate-300' : 'text-slate-700',
           ].join(' ')}
         >

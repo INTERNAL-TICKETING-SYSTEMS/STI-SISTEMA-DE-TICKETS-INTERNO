@@ -7,7 +7,7 @@ interface LoginSceneProps {
 export default function LoginScene({ isDark }: LoginSceneProps) {
   return (
     <div
-      className="absolute inset-0 overflow-hidden"
+      className="pointer-events-none absolute inset-0 overflow-hidden"
       aria-hidden="true"
     >
       <LoginThreeBackground isDark={isDark} />
@@ -21,7 +21,7 @@ export default function LoginScene({ isDark }: LoginSceneProps) {
       />
 
       <div
-        className="pointer-events-none absolute -right-24 top-[22%] h-72 w-72 rounded-full blur-3xl"
+        className="pointer-events-none absolute -right-24 top-[22%] h-56 w-56 rounded-full blur-3xl sm:h-72 sm:w-72"
         style={{
           background: isDark
             ? 'rgba(13, 148, 136, 0.10)'
@@ -30,7 +30,7 @@ export default function LoginScene({ isDark }: LoginSceneProps) {
       />
 
       <div
-        className="pointer-events-none absolute -left-24 bottom-[15%] h-64 w-64 rounded-full blur-3xl"
+        className="pointer-events-none absolute -left-24 bottom-[15%] h-48 w-48 rounded-full blur-3xl sm:h-64 sm:w-64"
         style={{
           background: isDark
             ? 'rgba(56, 189, 248, 0.06)'
@@ -38,9 +38,9 @@ export default function LoginScene({ isDark }: LoginSceneProps) {
         }}
       />
 
-      <div className="absolute left-[12%] right-8 top-[25%] flex max-w-[370px] flex-col items-start text-left lg:left-[14%]">
+      <div className="absolute left-6 right-6 top-8 flex max-w-[370px] flex-col items-start text-left sm:left-[12%] sm:right-8 sm:top-[25%] lg:left-[14%]">
         <span
-          className={`mb-4 text-[10px] font-semibold uppercase tracking-[0.28em] ${
+          className={`mb-3 text-[10px] font-semibold uppercase tracking-[0.24em] sm:mb-4 sm:tracking-[0.28em] ${
             isDark ? 'text-teal-300/75' : 'text-cyan-800/70'
           }`}
         >
@@ -48,7 +48,7 @@ export default function LoginScene({ isDark }: LoginSceneProps) {
         </span>
 
         <h2
-          className={`max-w-sm text-2xl font-semibold leading-snug lg:text-3xl ${
+          className={`max-w-sm break-words text-xl font-semibold leading-snug sm:text-2xl lg:text-3xl ${
             isDark ? 'text-white/90' : 'text-slate-800'
           }`}
         >
@@ -63,7 +63,7 @@ export default function LoginScene({ isDark }: LoginSceneProps) {
         </h2>
 
         <p
-          className={`mt-4 max-w-xs text-sm leading-relaxed ${
+          className={`mt-3 max-w-xs break-words text-xs leading-relaxed sm:mt-4 sm:text-sm ${
             isDark ? 'text-slate-400' : 'text-slate-600'
           }`}
         >
@@ -73,4 +73,3 @@ export default function LoginScene({ isDark }: LoginSceneProps) {
     </div>
   );
 }
-

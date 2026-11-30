@@ -31,7 +31,28 @@ export default function LoginThreeBackground({
     const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
     camera.position.z = 9;
 
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    const getPixelRatio = (width: number) => {
+      const dpr = window.devicePixelRatio || 1;
+      return width < 640 ? Math.min(dpr, 1.25) : Math.min(dpr, 1.5);
+    };
+
+    const updateCameraFraming = (width: number, height: number) => {
+      const aspect = width / height;
+      camera.aspect = aspect;
+
+      // Em telas estreitas na vertical, afasta levemente a câmera para manter toda a curva visível.
+      if (aspect < 0.65) {
+        camera.position.z = 11.5;
+      } else if (aspect < 0.85) {
+        camera.position.z = 10.2;
+      } else {
+        camera.position.z = 9;
+      }
+
+      camera.updateProjectionMatrix();
+    };
+
+    renderer.setPixelRatio(getPixelRatio(container.clientWidth || 400));
     renderer.setClearColor(0x000000, 0);
     renderer.domElement.style.display = 'block';
     renderer.domElement.style.width = '100%';
@@ -68,7 +89,6 @@ export default function LoginThreeBackground({
     });
     materials.push(lineMaterial);
 
-
     // Pontos fixos que marcam o caminho.
     const nodeGeometry = new THREE.SphereGeometry(0.045, 16, 16);
     geometries.push(nodeGeometry);
@@ -85,7 +105,6 @@ export default function LoginThreeBackground({
       node.position.copy(curve.getPointAt(position));
       scene.add(node);
     });
-
 
     // Halo externo e núcleo do ponto luminoso.
     const haloGeometry = new THREE.SphereGeometry(0.14, 20, 20);
@@ -162,7 +181,6 @@ export default function LoginThreeBackground({
         const point = curve.getPointAt(progress);
         core.position.copy(point);
         halo.position.copy(point);
-
       } else {
         const point = curve.getPointAt(0.5);
         core.position.copy(point);
@@ -172,22 +190,21 @@ export default function LoginThreeBackground({
       render();
     };
 
-    const resizeObserver = new ResizeObserver(() => {
-      const width = container.clientWidth;
-      const height = container.clientHeight;
-
+    const applySize = (width: number, height: number) => {
       if (!width || !height) return;
-
-      camera.aspect = width / height;
-      camera.updateProjectionMatrix();
-
+      renderer.setPixelRatio(getPixelRatio(width));
+      updateCameraFraming(width, height);
       renderer.setSize(width, height);
       render();
+    };
+
+    const resizeObserver = new ResizeObserver(() => {
+      applySize(container.clientWidth, container.clientHeight);
     });
 
     resizeObserver.observe(container);
 
-    renderer.setSize(
+    applySize(
       container.clientWidth || 400,
       container.clientHeight || 600,
     );
@@ -214,6 +231,3 @@ export default function LoginThreeBackground({
     />
   );
 }
-
-
-

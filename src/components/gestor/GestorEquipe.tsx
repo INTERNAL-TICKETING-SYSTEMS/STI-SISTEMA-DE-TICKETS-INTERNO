@@ -40,10 +40,10 @@ export default function GestorEquipe({ tickets }: GestorEquipeProps) {
   }, []);
 
   return (
-    <div className="space-y-4">
-      <div>
+    <div className="w-full min-w-0 space-y-4 overflow-x-hidden">
+      <div className="min-w-0">
         <h2
-          className={`text-xl font-bold ${
+          className={`text-lg font-bold sm:text-xl ${
             isDark ? 'text-white' : 'text-slate-900'
           }`}
         >
@@ -51,7 +51,7 @@ export default function GestorEquipe({ tickets }: GestorEquipeProps) {
         </h2>
 
         <p
-          className={`text-xs ${
+          className={`mt-1 text-xs sm:text-sm ${
             isDark ? 'text-slate-400' : 'text-slate-500'
           }`}
         >
@@ -59,7 +59,7 @@ export default function GestorEquipe({ tickets }: GestorEquipeProps) {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-4">
+      <div className="mt-4 grid grid-cols-1 gap-3 sm:gap-4 md:grid-cols-2 lg:grid-cols-3">
         {equipe.map((t) => {
           const techTickets = tickets.filter(
             (tk) => tk.assignee === t.name
@@ -74,36 +74,38 @@ export default function GestorEquipe({ tickets }: GestorEquipeProps) {
           return (
             <div
               key={t.email}
-              className={`rounded-2xl border p-4 ${
+              className={`min-w-0 rounded-2xl border p-4 sm:p-5 ${
                 isDark
                   ? 'border-white/10 bg-[#0b1624]'
                   : 'border-slate-200 bg-white shadow-sm'
               }`}
             >
-              <div className="flex items-center gap-3">
+              <div className="flex min-w-0 items-center gap-3">
                 <div
-                  className={`flex h-10 w-10 items-center justify-center rounded-xl font-bold ${
+                  className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-sm font-bold ${
                     isDark
                       ? 'bg-cyan-500/10 text-cyan-400'
                       : 'bg-cyan-50 text-cyan-600'
                   }`}
                 >
-                  {t.name.charAt(0)}
+                  {t.name.charAt(0).toUpperCase()}
                 </div>
 
-                <div className="min-w-0">
+                <div className="min-w-0 flex-1">
                   <p
-                    className={`text-sm font-bold ${
+                    className={`truncate text-sm font-bold ${
                       isDark ? 'text-white' : 'text-slate-900'
                     }`}
+                    title={t.name}
                   >
                     {t.name}
                   </p>
 
                   <p
-                    className={`text-xs ${
+                    className={`truncate text-xs ${
                       isDark ? 'text-slate-400' : 'text-slate-500'
                     }`}
+                    title={t.role}
                   >
                     {t.role}
                   </p>
@@ -111,17 +113,17 @@ export default function GestorEquipe({ tickets }: GestorEquipeProps) {
               </div>
 
               <div
-                className={`grid grid-cols-2 gap-2 mt-4 pt-4 border-t text-center ${
+                className={`mt-4 grid grid-cols-2 gap-2.5 border-t pt-4 text-center ${
                   isDark ? 'border-white/5' : 'border-slate-100'
                 }`}
               >
                 <div
-                  className={`rounded-lg p-2 ${
+                  className={`min-w-0 rounded-xl p-2.5 ${
                     isDark ? 'bg-black/20' : 'bg-slate-50'
                   }`}
                 >
                   <span
-                    className={`block text-base font-bold ${
+                    className={`block text-lg font-bold tabular-nums sm:text-base ${
                       isDark ? 'text-white' : 'text-slate-900'
                     }`}
                   >
@@ -129,7 +131,7 @@ export default function GestorEquipe({ tickets }: GestorEquipeProps) {
                   </span>
 
                   <span
-                    className={`text-[10px] ${
+                    className={`mt-0.5 block text-[11px] ${
                       isDark ? 'text-slate-400' : 'text-slate-500'
                     }`}
                   >
@@ -138,16 +140,16 @@ export default function GestorEquipe({ tickets }: GestorEquipeProps) {
                 </div>
 
                 <div
-                  className={`rounded-lg p-2 ${
+                  className={`min-w-0 rounded-xl p-2.5 ${
                     isDark ? 'bg-black/20' : 'bg-slate-50'
                   }`}
                 >
-                  <span className="block text-base font-bold text-emerald-500">
+                  <span className="block text-lg font-bold tabular-nums text-emerald-500 sm:text-base">
                     {concluidos}
                   </span>
 
                   <span
-                    className={`text-[10px] ${
+                    className={`mt-0.5 block text-[11px] ${
                       isDark ? 'text-slate-400' : 'text-slate-500'
                     }`}
                   >

@@ -396,28 +396,28 @@ export default function Register({ onBackToLogin }: RegisterProps) {
 
   if (done) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-50 p-4 sm:p-6">
-        <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-xl shadow-slate-200/60 sm:p-8">
-          <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600">
-            <CheckCircle2 className="h-10 w-10" />
+      <div className="flex min-h-dvh items-center justify-center overflow-x-hidden bg-slate-50 p-4 sm:p-6">
+        <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-5 text-center shadow-xl shadow-slate-200/60 sm:p-8">
+          <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600 sm:mb-6 sm:h-20 sm:w-20">
+            <CheckCircle2 className="h-9 w-9 sm:h-10 sm:w-10" />
           </div>
-          <h1 className="mt-4 text-2xl font-bold text-slate-900">
+          <h1 className="mt-3 text-xl font-bold text-slate-900 sm:mt-4 sm:text-2xl">
             Primeiro acesso concluído!
           </h1>
-          <p className="mt-3 text-sm leading-relaxed text-slate-600">
+          <p className="mt-3 break-words text-sm leading-relaxed text-slate-600">
             Seu cadastro foi salvo no PostgreSQL no setor <strong>{sector || sectorSearch}</strong>.
           </p>
-          <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-3 text-left text-xs text-slate-700">
-            <p>
+          <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-left text-xs text-slate-700">
+            <p className="break-all">
               <strong>E-mail de acesso (Login):</strong>{' '}
               <span className="font-mono font-semibold text-teal-700">{generatedAccessEmail}</span>
             </p>
-            <p className="mt-1">
+            <p className="mt-1.5 break-all">
               <strong>E-mail pessoal cadastrado:</strong> {email}
             </p>
           </div>
-          <div className="mt-8">
-            <Button variant="primary" className="w-full" onClick={onBackToLogin}>
+          <div className="mt-7 sm:mt-8">
+            <Button variant="primary" className="min-h-[44px] w-full" onClick={onBackToLogin}>
               <ArrowLeft className="mr-2 h-4 w-4" />
               Ir para o Login
             </Button>
@@ -427,14 +427,14 @@ export default function Register({ onBackToLogin }: RegisterProps) {
     );
   }
 
-  const inputClass = `w-full rounded-xl border px-4 py-3 text-sm outline-none transition duration-200 focus:ring-2 ${isDark
+  const inputClass = `min-h-[44px] w-full rounded-xl border px-4 py-3 text-base outline-none transition duration-200 focus:ring-2 sm:text-sm ${isDark
     ? 'border-slate-600 bg-[#101e30] text-slate-100 placeholder:text-slate-500 focus:border-teal-400 focus:ring-teal-500/30'
     : 'border-slate-300 bg-white text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:ring-teal-500/30'
     }`;
 
   return (
     <div
-      className={`min-h-screen md:flex ${isDark
+      className={`min-h-dvh overflow-x-hidden md:flex ${isDark
         ? 'bg-[#070e17] text-slate-100'
         : 'bg-slate-50 text-slate-900'
         }`}
@@ -443,43 +443,44 @@ export default function Register({ onBackToLogin }: RegisterProps) {
         '--field-hint-color': isDark ? '#94a3b8' : '#64748b',
       } as React.CSSProperties}
     >
-      <main className="flex min-w-0 flex-1 items-start justify-center px-4 py-5 sm:px-6 sm:py-8 lg:items-center lg:px-8">
+      <main className="flex min-w-0 flex-1 items-start justify-center px-3 py-5 sm:px-6 sm:py-8 lg:items-center lg:px-8">
         <div
-          className={`w-full max-w-2xl overflow-visible rounded-2xl border p-5 shadow-xl sm:p-7 lg:p-8 ${isDark
+          className={`w-full max-w-2xl overflow-visible rounded-2xl border p-4 shadow-xl sm:p-7 lg:p-8 ${isDark
             ? 'border-slate-700/80 bg-[#0b1727] shadow-black/30'
             : 'border-slate-200/80 bg-white shadow-slate-200/50'
             }`}
         >
-          <header className="mb-7">
+          <header className="mb-6 sm:mb-7">
             <button
               type="button"
               onClick={onBackToLogin}
-              className="mb-5 inline-flex min-h-9 items-center gap-2 rounded-lg text-xs font-medium text-slate-500 dark:text-slate-300 transition hover:text-teal-400"
+              className="mb-4 inline-flex min-h-[44px] items-center gap-2 rounded-lg px-2 text-xs font-medium text-slate-500 transition hover:text-teal-400 sm:mb-5 dark:text-slate-300"
             >
               <ArrowLeft className="h-4 w-4" />
               Voltar para o login
             </button>
-            <h2 className="text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100 sm:text-2xl">
+            <h2 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl dark:text-slate-100">
               Cadastro de Primeiro Acesso
             </h2>
-            <p className="mt-1 text-xs text-slate-500 dark:text-slate-300">
+            <p className="mt-1.5 text-xs leading-relaxed text-slate-500 dark:text-slate-300">
               Informe seu e-mail pessoal (para recuperação/contato). O sistema criará seu e-mail de acesso institucional @sti.chamados.com para entrar.
             </p>
           </header>
 
           {error && (
             <div role="alert" className="mb-5 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-700">
-              <p>{error}</p>
+              <p className="break-words">{error}</p>
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="space-y-7">
+          <form onSubmit={handleSubmit} className="space-y-5 sm:space-y-7">
             <Field label="Nome Completo" labelClassName="!text-slate-700 dark:!text-slate-200">
               <input
                 placeholder="Ex.: João da Silva"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 required
+                autoComplete="name"
                 className={inputClass}
               />
             </Field>
@@ -491,6 +492,7 @@ export default function Register({ onBackToLogin }: RegisterProps) {
                   value={cpf}
                   onChange={handleCpfChange}
                   required
+                  inputMode="numeric"
                   maxLength={14}
                   className={inputClass}
                 />
@@ -501,6 +503,7 @@ export default function Register({ onBackToLogin }: RegisterProps) {
                   placeholder="dd/mm/aaaa"
                   value={birthDateInput}
                   onChange={handleBirthDateChange}
+                  inputMode="numeric"
                   maxLength={10}
                   required
                   className={inputClass}
@@ -540,14 +543,13 @@ export default function Register({ onBackToLogin }: RegisterProps) {
                   onFocus={() => setShowSectorOptions(true)}
                   onBlur={() => setTimeout(() => setShowSectorOptions(false), 150)}
                   required
-                  className={`pl-10 ${inputClass}`}
+                  className={`${inputClass} pl-10`}
                 />
                 {erroDepartamentos && (
                   <p className="mt-2 text-sm text-rose-600" role="alert">
                     {erroDepartamentos}
                   </p>
                 )}
-
 
                 {showSectorOptions && (
                   <div
@@ -562,7 +564,7 @@ export default function Register({ onBackToLogin }: RegisterProps) {
                         type="button"
                         onMouseDown={(e) => e.preventDefault()}
                         onClick={() => handleSectorSelect(s)}
-                        className={`w-full rounded-lg px-3 py-3 text-left text-sm transition ${isDark
+                        className={`min-h-[44px] w-full rounded-lg px-3 py-3 text-left text-sm transition ${isDark
                           ? 'text-slate-200 hover:bg-teal-900/40'
                           : 'text-slate-700 hover:bg-teal-50'
                           }`}
@@ -597,6 +599,7 @@ export default function Register({ onBackToLogin }: RegisterProps) {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
+                  autoComplete="email"
                   className={inputClass}
                 />
               </Field>
@@ -607,7 +610,9 @@ export default function Register({ onBackToLogin }: RegisterProps) {
                   value={phone}
                   onChange={handlePhoneChange}
                   required
+                  inputMode="tel"
                   maxLength={15}
+                  autoComplete="tel"
                   className={inputClass}
                 />
               </Field>
@@ -622,6 +627,7 @@ export default function Register({ onBackToLogin }: RegisterProps) {
                   onChange={(e) => setPassword(e.target.value)}
                   required
                   minLength={8}
+                  autoComplete="new-password"
                   className={inputClass}
                 />
               </Field>
@@ -633,17 +639,18 @@ export default function Register({ onBackToLogin }: RegisterProps) {
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   required
                   minLength={8}
+                  autoComplete="new-password"
                   className={inputClass}
                 />
               </Field>
             </div>
 
-            <Button type="submit" variant="primary" className="w-full" disabled={loading}>
+            <Button type="submit" variant="primary" className="min-h-[44px] w-full" disabled={loading}>
               {loading ? 'Cadastrando no PostgreSQL...' : 'Finalizar Primeiro Acesso'}
             </Button>
           </form>
         </div>
-      </main >
-    </div >
+      </main>
+    </div>
   );
 }

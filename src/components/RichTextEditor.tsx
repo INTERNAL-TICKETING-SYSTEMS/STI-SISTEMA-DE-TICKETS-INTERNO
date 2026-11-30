@@ -59,10 +59,13 @@ const highlightColors = [
 ];
 
 const toolbarButtonClass =
-  'flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-slate-700 transition hover:bg-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 disabled:cursor-not-allowed disabled:opacity-40 dark:text-slate-200 dark:hover:bg-slate-700';
+  'flex min-h-[38px] min-w-[38px] shrink-0 items-center justify-center rounded-md text-slate-700 transition hover:bg-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 disabled:cursor-not-allowed disabled:opacity-40 dark:text-slate-200 dark:hover:bg-slate-700 sm:h-9 sm:w-9 sm:min-h-0 sm:min-w-0';
 
 const paletteButtonClass =
-  'flex h-8 w-8 items-center justify-center rounded-md border border-slate-200 transition hover:scale-110 hover:border-teal-500 dark:border-slate-600';
+  'flex h-9 w-full items-center justify-center rounded-md border border-slate-200 transition hover:scale-105 hover:border-teal-500 dark:border-slate-600 sm:h-8 sm:w-8 sm:hover:scale-110';
+
+const popoverPanelClass =
+  'absolute left-0 top-full z-30 mt-2 w-[min(16rem,calc(100vw-2.5rem))] rounded-xl border border-slate-200 bg-white p-3 shadow-xl dark:border-slate-700 dark:bg-slate-900 sm:w-64';
 
 export default function RichTextEditor({
   value,
@@ -95,7 +98,7 @@ export default function RichTextEditor({
     editorProps: {
       attributes: {
         class:
-          'ticket-rich-editor min-h-[260px] max-h-[600px] overflow-y-auto px-4 py-3 text-sm leading-relaxed outline-none',
+          'ticket-rich-editor min-h-[220px] max-h-[600px] w-full min-w-0 overflow-y-auto px-3.5 py-3 text-base leading-relaxed outline-none sm:min-h-[260px] sm:px-4 sm:text-sm',
         'aria-label': 'Descrição do chamado',
         'aria-multiline': 'true',
         'aria-required': 'true',
@@ -207,11 +210,11 @@ export default function RichTextEditor({
   ];
 
   return (
-    <div className="overflow-hidden rounded-xl border border-slate-300 bg-white dark:border-slate-600 dark:bg-slate-950">
+    <div className="w-full min-w-0 overflow-hidden rounded-xl border border-slate-300 bg-white dark:border-slate-600 dark:bg-slate-950">
       <div
         role="toolbar"
         aria-label="Formatação do texto"
-        className="flex flex-wrap items-center gap-1 border-b border-slate-300 bg-slate-50 p-2 dark:border-slate-700 dark:bg-slate-800"
+        className="flex flex-wrap items-center gap-1 border-b border-slate-300 bg-slate-50 p-1.5 sm:p-2 dark:border-slate-700 dark:bg-slate-800"
       >
         {actions.map(({ label, icon: Icon, active, run }) => (
           <button
@@ -232,7 +235,7 @@ export default function RichTextEditor({
           </button>
         ))}
 
-        <div className="mx-1 h-6 w-px bg-slate-300 dark:bg-slate-600" />
+        <div className="mx-0.5 h-6 w-px shrink-0 bg-slate-300 sm:mx-1 dark:bg-slate-600" />
 
         {/* Cor da fonte */}
         <div className="relative">
@@ -247,15 +250,15 @@ export default function RichTextEditor({
               setFontPaletteOpen(!fontPaletteOpen);
               setHighlightPaletteOpen(false);
             }}
-            className={`${toolbarButtonClass} w-auto gap-1 px-2`}
+            className={`${toolbarButtonClass} w-auto gap-1 px-2.5 sm:px-2`}
           >
-            <Palette className="h-4 w-4" />
+            <Palette className="h-4 w-4 shrink-0" />
             <span className="text-xs font-medium">Cor</span>
-            <ChevronDown className="h-3 w-3" />
+            <ChevronDown className="h-3 w-3 shrink-0" />
           </button>
 
           {fontPaletteOpen && (
-            <div className="absolute left-0 top-full z-30 mt-2 w-64 rounded-xl border border-slate-200 bg-white p-3 shadow-xl dark:border-slate-700 dark:bg-slate-900">
+            <div className={popoverPanelClass}>
               <p className="mb-3 text-xs font-semibold text-slate-700 dark:text-slate-200">
                 Cor da fonte
               </p>
@@ -281,7 +284,7 @@ export default function RichTextEditor({
                 Escolher cor personalizada
               </label>
 
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1.5 sm:gap-2">
                 <input
                   type="color"
                   value={fontHex}
@@ -291,7 +294,7 @@ export default function RichTextEditor({
                     setFontHex(color);
                     applyFontColor(color);
                   }}
-                  className="h-9 w-10 cursor-pointer rounded border-0 bg-transparent"
+                  className="h-10 w-10 shrink-0 cursor-pointer rounded border-0 bg-transparent sm:h-9"
                 />
 
                 <input
@@ -303,14 +306,14 @@ export default function RichTextEditor({
                   onKeyDown={(event) => {
                     if (event.key === 'Enter') applyFontColor(fontHex);
                   }}
-                  className="h-9 min-w-0 flex-1 rounded-md border border-slate-300 bg-white px-2 text-sm text-slate-800 outline-none focus:border-teal-500 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
+                  className="h-10 min-w-0 flex-1 rounded-md border border-slate-300 bg-white px-2 text-base text-slate-800 outline-none focus:border-teal-500 dark:border-slate-600 dark:bg-slate-800 dark:text-white sm:h-9 sm:text-sm"
                 />
 
                 <button
                   type="button"
                   onMouseDown={(event) => event.preventDefault()}
                   onClick={() => applyFontColor(fontHex)}
-                  className="h-9 rounded-md bg-teal-600 px-3 text-xs font-semibold text-white hover:bg-teal-700"
+                  className="h-10 shrink-0 rounded-md bg-teal-600 px-3 text-xs font-semibold text-white hover:bg-teal-700 sm:h-9"
                 >
                   Aplicar
                 </button>
@@ -332,15 +335,15 @@ export default function RichTextEditor({
               setHighlightPaletteOpen(!highlightPaletteOpen);
               setFontPaletteOpen(false);
             }}
-            className={`${toolbarButtonClass} w-auto gap-1 px-2`}
+            className={`${toolbarButtonClass} w-auto gap-1 px-2.5 sm:px-2`}
           >
-            <Highlighter className="h-4 w-4" />
+            <Highlighter className="h-4 w-4 shrink-0" />
             <span className="text-xs font-medium">Realce</span>
-            <ChevronDown className="h-3 w-3" />
+            <ChevronDown className="h-3 w-3 shrink-0" />
           </button>
 
           {highlightPaletteOpen && (
-            <div className="absolute left-0 top-full z-30 mt-2 w-64 rounded-xl border border-slate-200 bg-white p-3 shadow-xl dark:border-slate-700 dark:bg-slate-900">
+            <div className={popoverPanelClass}>
               <p className="mb-3 text-xs font-semibold text-slate-700 dark:text-slate-200">
                 Cor do marca-texto
               </p>
@@ -366,7 +369,7 @@ export default function RichTextEditor({
                 Escolher cor personalizada
               </label>
 
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1.5 sm:gap-2">
                 <input
                   type="color"
                   value={highlightHex}
@@ -376,7 +379,7 @@ export default function RichTextEditor({
                     setHighlightHex(color);
                     applyHighlightColor(color);
                   }}
-                  className="h-9 w-10 cursor-pointer rounded border-0 bg-transparent"
+                  className="h-10 w-10 shrink-0 cursor-pointer rounded border-0 bg-transparent sm:h-9"
                 />
 
                 <input
@@ -388,14 +391,14 @@ export default function RichTextEditor({
                   onKeyDown={(event) => {
                     if (event.key === 'Enter') applyHighlightColor(highlightHex);
                   }}
-                  className="h-9 min-w-0 flex-1 rounded-md border border-slate-300 bg-white px-2 text-sm text-slate-800 outline-none focus:border-teal-500 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
+                  className="h-10 min-w-0 flex-1 rounded-md border border-slate-300 bg-white px-2 text-base text-slate-800 outline-none focus:border-teal-500 dark:border-slate-600 dark:bg-slate-800 dark:text-white sm:h-9 sm:text-sm"
                 />
 
                 <button
                   type="button"
                   onMouseDown={(event) => event.preventDefault()}
                   onClick={() => applyHighlightColor(highlightHex)}
-                  className="h-9 rounded-md bg-teal-600 px-3 text-xs font-semibold text-white hover:bg-teal-700"
+                  className="h-10 shrink-0 rounded-md bg-teal-600 px-3 text-xs font-semibold text-white hover:bg-teal-700 sm:h-9"
                 >
                   Aplicar
                 </button>
@@ -408,7 +411,7 @@ export default function RichTextEditor({
                   editor.chain().focus().unsetHighlight().run();
                   setHighlightPaletteOpen(false);
                 }}
-                className="mt-3 text-xs font-medium text-slate-600 hover:text-teal-700 dark:text-slate-300 dark:hover:text-teal-400"
+                className="mt-3 min-h-[36px] text-xs font-medium text-slate-600 hover:text-teal-700 dark:text-slate-300 dark:hover:text-teal-400 sm:min-h-0"
               >
                 Remover marca-texto
               </button>
@@ -416,7 +419,7 @@ export default function RichTextEditor({
           )}
         </div>
 
-        <div className="mx-1 h-6 w-px bg-slate-300 dark:bg-slate-600" />
+        <div className="mx-0.5 h-6 w-px shrink-0 bg-slate-300 sm:mx-1 dark:bg-slate-600" />
 
         <button
           type="button"

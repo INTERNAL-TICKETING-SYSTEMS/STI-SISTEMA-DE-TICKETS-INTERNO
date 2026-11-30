@@ -83,6 +83,7 @@ export default function Dashboard({
       setFeedbackSending(false);
     }
   };
+
   const colors = {
     heading: isDark ? 'text-slate-100' : 'text-sti-navy-800',
     muted: isDark ? 'text-slate-400' : 'text-slate-500',
@@ -97,86 +98,86 @@ export default function Dashboard({
   };
 
   return (
-    <div>
+    <div className="w-full min-w-0 overflow-x-hidden">
       {/* Saudação */}
-      <div className="mb-8">
-        <p className={`text-sm font-medium ${colors.muted}`}>
+      <div className="mb-6 min-w-0 sm:mb-8">
+        <p className={`truncate text-sm font-medium ${colors.muted}`}>
           Olá, {userName || 'Usuário'}
         </p>
 
-        <h1 className={`mt-1 text-2xl font-bold ${colors.heading}`}>
+        <h1 className={`mt-1 text-xl font-bold sm:text-2xl ${colors.heading}`}>
           Como podemos ajudar?
         </h1>
       </div>
 
       {/* Ações principais */}
-      <div className="mb-12 grid gap-5 sm:grid-cols-2">
+      <div className="mb-8 grid grid-cols-1 gap-4 sm:mb-12 sm:grid-cols-2 sm:gap-5">
         <button
+          type="button"
           onClick={() => onNavigate('abrir-chamado')}
-          className={`group flex items-center gap-5 rounded-2xl border p-6 text-left shadow-sti transition-all hover:border-sti-teal-400 hover:shadow-sti-md ${colors.card}`}
+          className={`group flex min-h-[44px] min-w-0 items-center gap-4 rounded-2xl border p-4 text-left shadow-sti transition-all hover:border-sti-teal-400 hover:shadow-sti-md sm:gap-5 sm:p-6 ${colors.card}`}
         >
-          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-sti-teal-50 text-sti-teal-600 transition-colors group-hover:bg-sti-teal-500 group-hover:text-white">
-            <PlusCircle className="h-7 w-7" />
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-sti-teal-50 text-sti-teal-600 transition-colors group-hover:bg-sti-teal-500 group-hover:text-white sm:h-14 sm:w-14">
+            <PlusCircle className="h-6 w-6 sm:h-7 sm:w-7" />
           </div>
 
-          <div className="flex-1">
-            <h2 className={`text-lg font-semibold ${colors.heading}`}>
+          <div className="min-w-0 flex-1">
+            <h2 className={`text-base font-semibold sm:text-lg ${colors.heading}`}>
               Abrir um chamado
             </h2>
 
-            <p className={`mt-0.5 text-sm ${colors.muted}`}>
+            <p className={`mt-0.5 text-xs sm:text-sm ${colors.muted}`}>
               Conte o que está acontecendo e a TI vai ajudar você.
             </p>
           </div>
 
           <ArrowRight
-            className={`h-5 w-5 transition-all group-hover:translate-x-1 group-hover:text-sti-teal-400 ${colors.arrow}`}
+            className={`h-5 w-5 shrink-0 transition-all group-hover:translate-x-1 group-hover:text-sti-teal-400 ${colors.arrow}`}
           />
         </button>
 
         <button
+          type="button"
           onClick={() => onNavigate('meus-chamados')}
-          className={`group flex items-center gap-5 rounded-2xl border p-6 text-left shadow-sti transition-all hover:border-sti-navy-400 hover:shadow-sti-md ${colors.card}`}
+          className={`group flex min-h-[44px] min-w-0 items-center gap-4 rounded-2xl border p-4 text-left shadow-sti transition-all hover:border-sti-navy-400 hover:shadow-sti-md sm:gap-5 sm:p-6 ${colors.card}`}
         >
           <div
-            className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-xl transition-colors group-hover:bg-sti-navy-800 group-hover:text-white ${isDark
+            className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl transition-colors group-hover:bg-sti-navy-800 group-hover:text-white sm:h-14 sm:w-14 ${isDark
               ? 'bg-slate-800 text-slate-200'
               : 'bg-sti-navy-50 text-sti-navy-600'
               }`}
           >
-            <ClipboardList className="h-7 w-7" />
+            <ClipboardList className="h-6 w-6 sm:h-7 sm:w-7" />
           </div>
 
-          <div className="flex-1">
-            <h2 className={`text-lg font-semibold ${colors.heading}`}>
+          <div className="min-w-0 flex-1">
+            <h2 className={`text-base font-semibold sm:text-lg ${colors.heading}`}>
               Meus chamados
             </h2>
 
-            <p className={`mt-0.5 text-sm ${colors.muted}`}>
+            <p className={`mt-0.5 text-xs sm:text-sm ${colors.muted}`}>
               Veja como estão seus pedidos de ajuda.
             </p>
           </div>
 
           <ArrowRight
-            className={`h-5 w-5 transition-all group-hover:translate-x-1 group-hover:text-sti-navy-400 ${colors.arrow}`}
+            className={`h-5 w-5 shrink-0 transition-all group-hover:translate-x-1 group-hover:text-sti-navy-400 ${colors.arrow}`}
           />
         </button>
       </div>
 
-
       {/* Ações rápidas de feedback */}
-      <div className="mb-12 grid gap-5 sm:grid-cols-2">
+      <div className="mb-8 grid grid-cols-1 gap-4 sm:mb-12 sm:grid-cols-2 sm:gap-5">
         <button
           type="button"
           onClick={() => openFeedback('falha')}
-
-          className={`group flex items-center gap-4 rounded-2xl border p-5 text-left transition-all ${colors.card} hover:border-red-400`}
+          className={`group flex min-h-[44px] min-w-0 items-center gap-4 rounded-2xl border p-4 text-left transition-all sm:p-5 ${colors.card} hover:border-red-400`}
         >
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-red-500/10 text-red-500">
-            <AlertCircle className="h-6 w-6" />
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-red-500/10 text-red-500 sm:h-12 sm:w-12">
+            <AlertCircle className="h-5 w-5 sm:h-6 sm:w-6" />
           </div>
 
-          <div className="flex-1">
+          <div className="min-w-0 flex-1">
             <h3 className={`text-sm font-semibold ${colors.heading}`}>
               Reportar Falha
             </h3>
@@ -185,20 +186,19 @@ export default function Dashboard({
             </p>
           </div>
 
-          <ArrowRight className={`h-4 w-4 ${colors.arrow}`} />
+          <ArrowRight className={`h-4 w-4 shrink-0 ${colors.arrow}`} />
         </button>
 
         <button
           type="button"
           onClick={() => openFeedback('sugestao')}
-
-          className={`group flex items-center gap-4 rounded-2xl border p-5 text-left transition-all ${colors.card} hover:border-amber-400`}
+          className={`group flex min-h-[44px] min-w-0 items-center gap-4 rounded-2xl border p-4 text-left transition-all sm:p-5 ${colors.card} hover:border-amber-400`}
         >
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-amber-500/10 text-amber-500">
-            <Lightbulb className="h-6 w-6" />
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-500/10 text-amber-500 sm:h-12 sm:w-12">
+            <Lightbulb className="h-5 w-5 sm:h-6 sm:w-6" />
           </div>
 
-          <div className="flex-1">
+          <div className="min-w-0 flex-1">
             <h3 className={`text-sm font-semibold ${colors.heading}`}>
               Enviar Sugestão
             </h3>
@@ -207,7 +207,7 @@ export default function Dashboard({
             </p>
           </div>
 
-          <ArrowRight className={`h-4 w-4 ${colors.arrow}`} />
+          <ArrowRight className={`h-4 w-4 shrink-0 ${colors.arrow}`} />
         </button>
       </div>
 
@@ -217,27 +217,26 @@ export default function Dashboard({
         </div>
       )}
 
-
       {/* Modal do Canal dos Desenvolvedores */}
       {feedbackType && (
         <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-[100] flex items-center justify-center overflow-x-hidden bg-slate-950/60 p-3 backdrop-blur-sm sm:p-4"
           onClick={closeFeedback}
         >
           <div
             role="dialog"
             aria-modal="true"
             aria-labelledby="feedback-modal-title"
-            className={`w-full max-w-md overflow-hidden rounded-2xl border shadow-2xl ${isDark
+            className={`flex max-h-[92dvh] w-full max-w-md min-w-0 flex-col overflow-hidden rounded-2xl border shadow-2xl ${isDark
               ? 'border-slate-700 bg-[#0b1727] text-slate-100'
               : 'border-slate-200 bg-white text-slate-800'
               }`}
             onClick={(event) => event.stopPropagation()}
           >
-            <div className="p-6">
-              <div className="mb-5 flex items-start justify-between">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-500/15 text-amber-500">
+            <div className="min-w-0 flex-1 overflow-y-auto p-4 sm:p-6">
+              <div className="mb-5 flex items-start justify-between gap-3">
+                <div className="flex min-w-0 items-center gap-3">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-500/15 text-amber-500">
                     {feedbackType === 'falha' ? (
                       <AlertCircle className="h-5 w-5" />
                     ) : (
@@ -245,7 +244,7 @@ export default function Dashboard({
                     )}
                   </div>
 
-                  <div>
+                  <div className="min-w-0">
                     <h2
                       id="feedback-modal-title"
                       className="text-base font-bold"
@@ -265,7 +264,7 @@ export default function Dashboard({
                   type="button"
                   onClick={closeFeedback}
                   aria-label="Fechar modal"
-                  className={`rounded-lg p-1.5 transition ${isDark
+                  className={`flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-lg transition ${isDark
                     ? 'text-slate-400 hover:bg-slate-800 hover:text-white'
                     : 'text-slate-500 hover:bg-slate-100 hover:text-slate-900'
                     }`}
@@ -275,7 +274,7 @@ export default function Dashboard({
               </div>
 
               <div
-                className={`mb-5 grid grid-cols-2 rounded-xl border p-1 ${isDark
+                className={`mb-5 grid grid-cols-2 gap-1 rounded-xl border p-1 ${isDark
                   ? 'border-slate-700 bg-slate-900'
                   : 'border-slate-200 bg-slate-50'
                   }`}
@@ -286,7 +285,7 @@ export default function Dashboard({
                     setFeedbackType('falha');
                     setFeedbackMessage('');
                   }}
-                  className={`rounded-lg px-2 py-2.5 text-xs font-semibold transition ${feedbackType === 'falha'
+                  className={`min-h-[40px] rounded-lg px-2 py-2.5 text-xs font-semibold transition ${feedbackType === 'falha'
                     ? 'border border-amber-300 bg-amber-100 text-amber-800'
                     : isDark
                       ? 'text-slate-400 hover:text-slate-200'
@@ -302,7 +301,7 @@ export default function Dashboard({
                     setFeedbackType('sugestao');
                     setFeedbackMessage('');
                   }}
-                  className={`rounded-lg px-2 py-2.5 text-xs font-semibold transition ${feedbackType === 'sugestao'
+                  className={`min-h-[40px] rounded-lg px-2 py-2.5 text-xs font-semibold transition ${feedbackType === 'sugestao'
                     ? 'border border-teal-300 bg-teal-100 text-teal-800'
                     : isDark
                       ? 'text-slate-400 hover:text-slate-200'
@@ -345,20 +344,20 @@ export default function Dashboard({
                       ? 'Descreva a instabilidade, botão que não respondeu ou erro visual...'
                       : 'Conte sua ideia e como ela poderia melhorar o STI...'
                   }
-                  className={`w-full resize-y rounded-xl border px-3 py-3 text-sm outline-none transition focus:ring-2 focus:ring-teal-500/30 ${isDark
+                  className={`min-h-[112px] w-full resize-y rounded-xl border px-3 py-3 text-base outline-none transition focus:ring-2 focus:ring-teal-500/30 sm:text-sm ${isDark
                     ? 'border-slate-700 bg-[#101e30] text-slate-100 placeholder:text-slate-500 focus:border-teal-400'
                     : 'border-slate-200 bg-white text-slate-800 placeholder:text-slate-400 focus:border-teal-500'
                     }`}
                 />
 
                 <div
-                  className={`mt-1 text-right text-[11px] ${isDark ? 'text-slate-500' : 'text-slate-400'
+                  className={`mt-1 text-right text-[11px] tabular-nums ${isDark ? 'text-slate-500' : 'text-slate-400'
                     }`}
                 >
                   {feedbackMessage.length}/3000 caracteres
                 </div>
 
-                <div className="mt-6 flex items-center justify-between gap-3">
+                <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                   <p
                     className={`text-[11px] ${isDark ? 'text-slate-400' : 'text-slate-500'
                       }`}
@@ -366,11 +365,11 @@ export default function Dashboard({
                     Enviado com sua identificação
                   </p>
 
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center justify-end gap-2">
                     <button
                       type="button"
                       onClick={closeFeedback}
-                      className={`rounded-lg px-3 py-2 text-sm font-medium ${isDark
+                      className={`min-h-[44px] rounded-lg px-3 py-2 text-sm font-medium sm:min-h-0 ${isDark
                         ? 'text-slate-400 hover:bg-slate-800'
                         : 'text-slate-500 hover:bg-slate-100'
                         }`}
@@ -381,7 +380,7 @@ export default function Dashboard({
                     <button
                       type="submit"
                       disabled={!feedbackMessage.trim() || feedbackSending}
-                      className="rounded-xl bg-teal-500 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-teal-600 disabled:cursor-not-allowed disabled:opacity-50"
+                      className="min-h-[44px] rounded-xl bg-teal-500 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-teal-600 disabled:cursor-not-allowed disabled:opacity-50 sm:min-h-0"
                     >
                       {feedbackSending ? 'Enviando...' : 'Enviar'}
                     </button>
@@ -393,10 +392,9 @@ export default function Dashboard({
         </div>
       )}
 
-
       {/* Chamados recentes */}
-      <div>
-        <div className="mb-4 flex items-center justify-between">
+      <div className="min-w-0">
+        <div className="mb-4 flex items-center justify-between gap-2">
           <h3 className={`text-base font-semibold ${colors.heading}`}>
             Chamados recentes
           </h3>
@@ -412,7 +410,7 @@ export default function Dashboard({
 
         {recent.length === 0 ? (
           <div
-            className={`rounded-xl border py-12 text-center ${colors.card}`}
+            className={`rounded-xl border px-4 py-12 text-center ${colors.card}`}
           >
             <p className={`text-sm ${colors.muted}`}>
               Você ainda não abriu nenhum chamado.
@@ -420,13 +418,14 @@ export default function Dashboard({
           </div>
         ) : (
           <div
-            className={`overflow-hidden rounded-xl border shadow-sti ${colors.card}`}
+            className={`min-w-0 overflow-hidden rounded-xl border shadow-sti ${colors.card}`}
           >
             {recent.map((ticket, index) => (
               <button
+                type="button"
                 key={ticket.id}
                 onClick={() => onOpenTicket(ticket.id)}
-                className={`flex w-full items-center gap-4 px-5 py-4 text-left transition-colors ${colors.hover} ${index > 0 ? `border-t ${colors.divider}` : ''
+                className={`flex min-h-[44px] w-full min-w-0 items-center gap-3 px-4 py-3.5 text-left transition-colors sm:gap-4 sm:px-5 sm:py-4 ${colors.hover} ${index > 0 ? `border-t ${colors.divider}` : ''
                   }`}
               >
                 <div
@@ -442,7 +441,7 @@ export default function Dashboard({
                     {ticket.title}
                   </p>
 
-                  <p className={`mt-0.5 text-xs ${colors.muted}`}>
+                  <p className={`mt-0.5 truncate text-xs ${colors.muted}`}>
                     {ticket.protocol} · atualizado{' '}
                     {formatRelative(ticket.updatedAt)}
                   </p>

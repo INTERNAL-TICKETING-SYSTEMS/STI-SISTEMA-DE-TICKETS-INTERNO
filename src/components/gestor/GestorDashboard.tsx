@@ -355,14 +355,14 @@ export default function GestorDashboard({
         : 'Ano de 2026';
 
   return (
-    <div className="space-y-6">
+    <div className="w-full space-y-5 overflow-x-hidden sm:space-y-6">
       {/* Cabeçalho */}
       <div
         className={`flex flex-col gap-4 border-b pb-5 md:flex-row md:items-center md:justify-between ${colors.borderSoft}`}
       >
-        <div>
+        <div className="min-w-0">
           <h1
-            className={`flex flex-wrap items-center gap-2 text-2xl font-bold tracking-tight ${colors.text}`}
+            className={`flex flex-wrap items-center gap-2 text-xl font-bold tracking-tight sm:text-2xl ${colors.text}`}
           >
             Painel de Acompanhamento de Chamados
 
@@ -374,22 +374,23 @@ export default function GestorDashboard({
           </h1>
 
           <p
-            className={`mt-1 text-xs ${colors.textMuted}`}
+            className={`mt-1 text-xs sm:text-sm ${colors.textMuted}`}
           >
             Acompanhe os chamados, os prazos e as
             solicitações dos setores.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
           <div
-            className={`inline-flex rounded-xl border p-1 text-xs ${colors.border} ${colors.cardSecondary}`}
+            className={`grid w-full grid-cols-3 rounded-xl border p-1 text-xs sm:inline-flex sm:w-auto ${colors.border} ${colors.cardSecondary}`}
             aria-label="Selecionar período"
           >
             <button
+              type="button"
               onClick={() => setPeriod('7d')}
               aria-pressed={period === '7d'}
-              className={`rounded-lg px-3 py-1.5 font-medium ${
+              className={`min-h-[40px] rounded-lg px-2.5 py-1.5 font-medium transition-colors sm:px-3 ${
                 period === '7d'
                   ? 'bg-cyan-500 font-bold text-slate-950'
                   : `${colors.textMuted} ${
@@ -403,9 +404,10 @@ export default function GestorDashboard({
             </button>
 
             <button
+              type="button"
               onClick={() => setPeriod('30d')}
               aria-pressed={period === '30d'}
-              className={`rounded-lg px-3 py-1.5 font-medium ${
+              className={`min-h-[40px] rounded-lg px-2.5 py-1.5 font-medium transition-colors sm:px-3 ${
                 period === '30d'
                   ? 'bg-cyan-500 font-bold text-slate-950'
                   : `${colors.textMuted} ${
@@ -419,9 +421,10 @@ export default function GestorDashboard({
             </button>
 
             <button
+              type="button"
               onClick={() => setPeriod('ano')}
               aria-pressed={period === 'ano'}
-              className={`rounded-lg px-3 py-1.5 font-medium ${
+              className={`min-h-[40px] rounded-lg px-2.5 py-1.5 font-medium transition-colors sm:px-3 ${
                 period === 'ano'
                   ? 'bg-cyan-500 font-bold text-slate-950'
                   : `${colors.textMuted} ${
@@ -436,29 +439,30 @@ export default function GestorDashboard({
           </div>
 
           <button
+            type="button"
             onClick={handleExportCSV}
-            className={`inline-flex items-center gap-2 rounded-xl border px-3 py-2 text-xs font-semibold ${colors.button} ${colors.textSecondary}`}
+            className={`inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors sm:w-auto ${colors.button} ${colors.textSecondary}`}
           >
-            <Download className="h-3.5 w-3.5 text-cyan-500 dark:text-cyan-400" />
+            <Download className="h-4 w-4 shrink-0 text-cyan-500 dark:text-cyan-400" />
             Baixar relatório
           </button>
         </div>
       </div>
 
       {/* Indicadores */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
         <div
-          className={`rounded-2xl border p-4 shadow-sm ${colors.border} ${colors.card}`}
+          className={`min-w-0 rounded-2xl border p-4 shadow-sm sm:p-5 ${colors.border} ${colors.card}`}
         >
           <div
-            className={`mb-2 flex items-center justify-between text-xs ${colors.textMuted}`}
+            className={`mb-2 flex items-center justify-between gap-2 text-xs ${colors.textMuted}`}
           >
             <span>Total de Chamados</span>
-            <Layers className="h-4 w-4 text-cyan-500 dark:text-cyan-400" />
+            <Layers className="h-4 w-4 shrink-0 text-cyan-500 dark:text-cyan-400" />
           </div>
 
           <p
-            className={`text-2xl font-bold ${colors.text}`}
+            className={`text-2xl font-bold tabular-nums ${colors.text}`}
           >
             {total}
           </p>
@@ -466,19 +470,19 @@ export default function GestorDashboard({
           <span
             className={`mt-1 flex items-center gap-1 text-[11px] ${colors.textMuted}`}
           >
-            <TrendingUp className="h-3 w-3" />
+            <TrendingUp className="h-3 w-3 shrink-0" />
             Chamados registrados no sistema
           </span>
         </div>
 
         <div
-          className={`rounded-2xl border p-4 shadow-sm ${colors.border} ${colors.card}`}
+          className={`min-w-0 rounded-2xl border p-4 shadow-sm sm:p-5 ${colors.border} ${colors.card}`}
         >
           <div
-            className={`mb-2 flex items-center justify-between text-xs ${colors.textMuted}`}
+            className={`mb-2 flex items-center justify-between gap-2 text-xs ${colors.textMuted}`}
           >
             <span>Tempo Médio para Resolver</span>
-            <Clock className="h-4 w-4 text-teal-500 dark:text-teal-400" />
+            <Clock className="h-4 w-4 shrink-0 text-teal-500 dark:text-teal-400" />
           </div>
 
           <p
@@ -496,19 +500,19 @@ export default function GestorDashboard({
         </div>
 
         <div
-          className={`rounded-2xl border p-4 shadow-sm ${colors.border} ${colors.card}`}
+          className={`min-w-0 rounded-2xl border p-4 shadow-sm sm:p-5 ${colors.border} ${colors.card}`}
         >
           <div
-            className={`mb-2 flex items-center justify-between text-xs ${colors.textMuted}`}
+            className={`mb-2 flex items-center justify-between gap-2 text-xs ${colors.textMuted}`}
           >
             <span>Avaliação dos Solicitantes</span>
-            <Star className="h-4 w-4 text-amber-400" />
+            <Star className="h-4 w-4 shrink-0 text-amber-400" />
           </div>
 
           {mediaCSAT !== null ? (
             <>
               <p
-                className={`text-2xl font-bold ${colors.text}`}
+                className={`text-2xl font-bold tabular-nums ${colors.text}`}
               >
                 {mediaCSAT}{' '}
                 <span
@@ -545,16 +549,16 @@ export default function GestorDashboard({
         </div>
 
         <div
-          className={`rounded-2xl border p-4 shadow-sm ${colors.border} ${colors.card}`}
+          className={`min-w-0 rounded-2xl border p-4 shadow-sm sm:p-5 ${colors.border} ${colors.card}`}
         >
           <div
-            className={`mb-2 flex items-center justify-between text-xs ${colors.textMuted}`}
+            className={`mb-2 flex items-center justify-between gap-2 text-xs ${colors.textMuted}`}
           >
             <span>Chamados Resolvidos</span>
-            <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+            <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
           </div>
 
-          <p className="text-2xl font-bold text-emerald-500 dark:text-emerald-400">
+          <p className="text-2xl font-bold tabular-nums text-emerald-500 dark:text-emerald-400">
             {percentualResolvido}%
           </p>
 
@@ -567,10 +571,10 @@ export default function GestorDashboard({
       </div>
 
       {/* Gráficos */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:gap-6 lg:grid-cols-3">
         {/* Categorias */}
         <div
-          className={`rounded-2xl border p-5 ${colors.border} ${colors.card}`}
+          className={`min-w-0 rounded-2xl border p-4 sm:p-5 ${colors.border} ${colors.card}`}
         >
           <h3
             className={`mb-1 text-sm font-bold ${colors.text}`}
@@ -587,7 +591,7 @@ export default function GestorDashboard({
 
           {categoryData.length > 0 ? (
             <>
-              <div className="h-56 w-full">
+              <div className="h-52 w-full sm:h-56">
                 <ResponsiveContainer
                   width="100%"
                   height="100%"
@@ -597,8 +601,8 @@ export default function GestorDashboard({
                       data={categoryData}
                       cx="50%"
                       cy="50%"
-                      innerRadius={55}
-                      outerRadius={80}
+                      innerRadius={50}
+                      outerRadius={76}
                       paddingAngle={4}
                       dataKey="value"
                       nameKey="name"
@@ -647,16 +651,16 @@ export default function GestorDashboard({
               </div>
 
               <div
-                className={`mt-2 grid grid-cols-2 gap-2 border-t pt-2 ${colors.borderSoft}`}
+                className={`mt-2 grid grid-cols-1 gap-2 border-t pt-3 sm:grid-cols-2 ${colors.borderSoft}`}
               >
                 {categoryData.map(
                   (item, index) => (
                     <div
                       key={item.name}
-                      className={`flex items-center gap-2 text-[11px] ${colors.textSecondary}`}
+                      className={`flex min-w-0 items-center gap-2 text-xs sm:text-[11px] ${colors.textSecondary}`}
                     >
                       <span
-                        className="h-2 w-2 shrink-0 rounded-full"
+                        className="h-2.5 w-2.5 shrink-0 rounded-full"
                         style={{
                           backgroundColor:
                             COLORS[
@@ -685,7 +689,7 @@ export default function GestorDashboard({
 
         {/* Criados e resolvidos */}
         <div
-          className={`rounded-2xl border p-5 lg:col-span-2 ${colors.border} ${colors.card}`}
+          className={`min-w-0 rounded-2xl border p-4 sm:p-5 lg:col-span-2 ${colors.border} ${colors.card}`}
         >
           <h3
             className={`mb-1 text-sm font-bold ${colors.text}`}
@@ -700,12 +704,20 @@ export default function GestorDashboard({
             por dia.
           </p>
 
-          <div className="h-64 w-full">
+          <div className="h-56 w-full sm:h-64">
             <ResponsiveContainer
               width="100%"
               height="100%"
             >
-              <AreaChart data={timelineData}>
+              <AreaChart
+                data={timelineData}
+                margin={{
+                  top: 8,
+                  right: 8,
+                  left: -18,
+                  bottom: 0,
+                }}
+              >
                 <CartesianGrid
                   strokeDasharray="3 3"
                   stroke={colors.grid}
@@ -716,7 +728,7 @@ export default function GestorDashboard({
                   stroke={colors.axis}
                   fontSize={10}
                   minTickGap={
-                    period === 'ano' ? 25 : 10
+                    period === 'ano' ? 25 : 14
                   }
                 />
 
@@ -769,7 +781,7 @@ export default function GestorDashboard({
 
         {/* Setores */}
         <div
-          className={`rounded-2xl border p-5 ${colors.border} ${colors.card}`}
+          className={`min-w-0 rounded-2xl border p-4 sm:p-5 lg:col-span-3 ${colors.border} ${colors.card}`}
         >
           <h3
             className={`mb-1 text-sm font-bold ${colors.text}`}
@@ -785,7 +797,7 @@ export default function GestorDashboard({
           </p>
 
           {departmentData.length > 0 ? (
-            <div className="h-48 w-full">
+            <div className="h-52 w-full sm:h-56">
               <ResponsiveContainer
                 width="100%"
                 height="100%"
@@ -793,6 +805,12 @@ export default function GestorDashboard({
                 <BarChart
                   data={departmentData}
                   layout="vertical"
+                  margin={{
+                    top: 4,
+                    right: 12,
+                    left: 0,
+                    bottom: 0,
+                  }}
                 >
                   <CartesianGrid
                     strokeDasharray="3 3"
@@ -811,8 +829,8 @@ export default function GestorDashboard({
                     dataKey="name"
                     type="category"
                     stroke={colors.axis}
-                    fontSize={11}
-                    width={130}
+                    fontSize={10}
+                    width={95}
                   />
 
                   <Tooltip
@@ -849,7 +867,7 @@ export default function GestorDashboard({
             </div>
           ) : (
             <div
-              className={`flex h-40 items-center justify-center text-center text-sm ${colors.textMuted}`}
+              className={`flex h-44 items-center justify-center text-center text-sm ${colors.textMuted}`}
             >
               Nenhum chamado registrado por setor.
             </div>
@@ -858,7 +876,7 @@ export default function GestorDashboard({
       </div>
 
       <p
-        className={`text-xs ${colors.textFaint}`}
+        className={`text-xs leading-relaxed ${colors.textFaint}`}
       >
         Período selecionado: {periodoSelecionado}. O
         gráfico apresenta os chamados criados e resolvidos

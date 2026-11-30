@@ -1,4 +1,3 @@
-
 import { ReactNode, ButtonHTMLAttributes } from 'react';
 
 type Variant = 'primary' | 'secondary' | 'ghost' | 'danger';
@@ -25,12 +24,13 @@ const variantClasses: Record<Variant, string> = {
 };
 
 const sizeClasses: Record<Size, string> = {
-  sm: 'h-9 rounded-lg px-3.5 text-sm gap-1.5',
-  md: 'h-11 rounded-lg px-5 text-sm gap-2',
-  lg: 'h-12 rounded-xl px-6 text-base gap-2.5',
+  sm: 'min-h-[38px] rounded-lg px-3.5 text-sm gap-1.5 sm:h-9 sm:min-h-0',
+  md: 'min-h-[44px] rounded-lg px-5 text-sm gap-2 sm:h-11 sm:min-h-0',
+  lg: 'min-h-[48px] rounded-xl px-6 text-base gap-2.5 sm:h-12 sm:min-h-0',
 };
 
 export default function Button({
+  type = 'button',
   variant = 'primary',
   size = 'md',
   children,
@@ -39,7 +39,8 @@ export default function Button({
 }: ButtonProps) {
   return (
     <button
-      className={`inline-flex items-center justify-center font-medium transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-sti-teal-400 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950 disabled:pointer-events-none disabled:opacity-50 ${variantClasses[variant]} ${sizeClasses[size]} ${className}`}
+      type={type}
+      className={`inline-flex shrink-0 select-none items-center justify-center font-medium transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-sti-teal-400 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950 disabled:pointer-events-none disabled:opacity-50 ${variantClasses[variant]} ${sizeClasses[size]} ${className}`}
       {...props}
     >
       {children}

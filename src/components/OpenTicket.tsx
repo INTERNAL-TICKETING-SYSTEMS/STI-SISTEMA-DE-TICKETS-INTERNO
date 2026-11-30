@@ -539,42 +539,42 @@ ${nome}`;
 
   if (submitted) {
     return (
-      <div className="open-ticket max-w-2xl mx-auto py-10 px-4 animate-fade-in">
-        <div className="rounded-3xl border border-slate-200 bg-white p-8 sm:p-10 shadow-lg text-center relative overflow-hidden dark:border-slate-700 dark:bg-slate-900">
-          <div className="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-600"></div>
+      <div className="open-ticket mx-auto w-full max-w-2xl overflow-x-hidden px-3 py-6 sm:px-4 sm:py-10 animate-fade-in">
+        <div className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-5 text-center shadow-lg sm:p-10 dark:border-slate-700 dark:bg-slate-900">
+          <div className="absolute left-0 right-0 top-0 h-2 bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-600" />
 
-          <div className="relative mx-auto mb-6 flex h-24 w-24 items-center justify-center">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-20"></span>
+          <div className="relative mx-auto mb-5 flex h-20 w-20 items-center justify-center sm:mb-6 sm:h-24 sm:w-24">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-20" />
 
-            <div className="flex h-20 w-20 items-center justify-center rounded-full bg-emerald-50 text-emerald-600 shadow-inner">
+            <div className="flex h-16 w-16 items-center justify-center rounded-full bg-emerald-50 text-emerald-600 shadow-inner sm:h-20 sm:w-20">
               <CheckCircle2
-                className="h-12 w-12 text-emerald-600 animate-bounce"
+                className="h-10 w-10 animate-bounce text-emerald-600 sm:h-12 sm:w-12"
                 style={{ animationIterationCount: '2' }}
               />
             </div>
           </div>
 
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700 border border-emerald-200 mb-3">
-            <ShieldCheck className="h-3.5 w-3.5" />
+          <div className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
+            <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
             Registro Oficial Homologado
           </div>
 
-          <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight dark:text-slate-100">
+          <h2 className="text-xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-slate-100">
             Chamado Aberto com Sucesso!
           </h2>
 
-          <p className="mt-2 text-sm text-slate-500 max-w-lg mx-auto dark:text-slate-300">
+          <p className="mx-auto mt-2 max-w-lg text-sm text-slate-500 dark:text-slate-300">
             Sua solicitação foi registrada no STI e encaminhada para a triagem da equipe técnica da Diretoria de Tecnologia da Informação.
           </p>
 
-          <div className="mt-8 rounded-2xl bg-slate-900 text-white p-6 shadow-md relative">
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-              <div className="text-center sm:text-left">
+          <div className="relative mt-6 rounded-2xl bg-slate-900 p-4 text-white shadow-md sm:mt-8 sm:p-6">
+            <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
+              <div className="min-w-0 text-center sm:text-left">
                 <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
                   Número de Protocolo
                 </span>
 
-                <p className="text-2xl sm:text-3xl font-extrabold tracking-tight text-emerald-400 font-mono mt-0.5">
+                <p className="mt-0.5 break-all font-mono text-xl font-extrabold tracking-tight text-emerald-400 sm:text-3xl">
                   {protocol}
                 </p>
               </div>
@@ -582,12 +582,12 @@ ${nome}`;
               <button
                 type="button"
                 onClick={handleCopyProtocol}
-                className="flex items-center gap-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 px-4 py-2.5 text-xs font-medium text-white transition-all active:scale-95"
+                className="flex min-h-[44px] w-full shrink-0 items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-800 px-4 py-2.5 text-xs font-medium text-white transition-all hover:bg-slate-700 active:scale-95 sm:w-auto"
               >
                 {copied ? (
                   <>
                     <Check className="h-4 w-4 text-emerald-400" />
-                    <span className="text-emerald-400 font-semibold">Copiado!</span>
+                    <span className="font-semibold text-emerald-400">Copiado!</span>
                   </>
                 ) : (
                   <>
@@ -599,53 +599,59 @@ ${nome}`;
             </div>
           </div>
 
-          <div className="mt-6 rounded-2xl border border-slate-200 bg-slate-50/60 p-5 text-left text-xs space-y-3 dark:border-slate-700 dark:bg-slate-800/80">
-            <div className="flex items-center justify-between border-b border-slate-200 pb-2">
-              <span className="text-slate-500 font-medium">Assunto:</span>
-              <span className="font-semibold text-slate-800 text-right max-w-xs truncate dark:text-slate-100">
+          <div className="mt-6 space-y-3 rounded-2xl border border-slate-200 bg-slate-50/60 p-4 text-left text-xs sm:p-5 dark:border-slate-700 dark:bg-slate-800/80">
+            <div className="flex flex-col gap-1 border-b border-slate-200 pb-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3 dark:border-slate-700">
+              <span className="shrink-0 font-medium text-slate-500">Assunto:</span>
+              <span className="min-w-0 break-words font-semibold text-slate-800 sm:max-w-xs sm:text-right dark:text-slate-100">
                 {title}
               </span>
             </div>
 
-            <div className="flex items-center justify-between border-b border-slate-200 pb-2">
-              <span className="text-slate-500 font-medium">Categoria:</span>
-              <span className="font-semibold text-slate-800">
+            <div className="flex flex-col gap-1 border-b border-slate-200 pb-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3 dark:border-slate-700">
+              <span className="shrink-0 font-medium text-slate-500">Categoria:</span>
+              <span className="min-w-0 break-words font-semibold text-slate-800 sm:text-right dark:text-slate-100">
                 {categories.find((c) => c.id === category)?.label}
               </span>
             </div>
 
-            <div className="flex items-center justify-between border-b border-slate-200 pb-2">
-              <span className="text-slate-500 font-medium">Evidências Anexadas:</span>
-              <span className="font-semibold text-slate-800">
+            <div className="flex flex-col gap-1 border-b border-slate-200 pb-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3 dark:border-slate-700">
+              <span className="shrink-0 font-medium text-slate-500">Evidências Anexadas:</span>
+              <span className="min-w-0 font-semibold text-slate-800 sm:text-right dark:text-slate-100">
                 {pendingFiles.length > 0
                   ? `${pendingFiles.length} foto(s) anexada(s)`
                   : 'Nenhuma imagem'}
               </span>
             </div>
 
-            <div className="flex items-center justify-between">
-              <span className="text-slate-500 font-medium flex items-center gap-1">
+            <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
+              <span className="flex shrink-0 items-center gap-1 font-medium text-slate-500">
                 <Clock className="h-3.5 w-3.5 text-slate-400" />
                 Data e Hora do Registro:
               </span>
-              <span className="font-semibold text-slate-800">{timestamp}</span>
+              <span className="min-w-0 font-semibold text-slate-800 sm:text-right dark:text-slate-100">
+                {timestamp}
+              </span>
             </div>
           </div>
 
-          <div className="mt-6 flex items-start gap-3 rounded-xl bg-blue-50/70 border border-blue-200 p-4 text-left dark:bg-blue-950/40 dark:border-blue-900">
-            <FileCheck2 className="h-5 w-5 text-blue-600 shrink-0 mt-0.5" />
-            <p className="text-xs text-blue-900 leading-relaxed dark:text-blue-200">
+          <div className="mt-6 flex items-start gap-3 rounded-xl border border-blue-200 bg-blue-50/70 p-4 text-left dark:border-blue-900 dark:bg-blue-950/40">
+            <FileCheck2 className="mt-0.5 h-5 w-5 shrink-0 text-blue-600" />
+            <p className="text-xs leading-relaxed text-blue-900 dark:text-blue-200">
               O chamado já está disponível na lista de atendimentos. Você pode acompanhar a interação técnica, adicionar mensagens ou enviar mais fotos a qualquer momento através do chat de acompanhamento.
             </p>
           </div>
 
-          <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
-            <Button variant="secondary" className="w-full sm:w-auto" onClick={() => onNavigate('inicio')}>
+          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <Button
+              variant="secondary"
+              className="min-h-[44px] w-full sm:w-auto"
+              onClick={() => onNavigate('inicio')}
+            >
               Voltar ao Início
             </Button>
             <Button
               variant="primary"
-              className="w-full sm:w-auto flex items-center justify-center gap-1.5"
+              className="flex min-h-[44px] w-full items-center justify-center gap-1.5 sm:w-auto"
               onClick={() => onNavigate('meus-chamados')}
             >
               <ExternalLink className="h-4 w-4" />
@@ -659,12 +665,12 @@ ${nome}`;
 
   if (showSuggestions) {
     return (
-      <div className="min-h-screen bg-slate-50 px-4 py-8 dark:bg-slate-950 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-5xl">
+      <div className="min-h-dvh w-full overflow-x-hidden bg-slate-50 px-3 py-6 dark:bg-slate-950 sm:px-6 sm:py-8 lg:px-8">
+        <div className="mx-auto w-full max-w-5xl">
           <button
             type="button"
             onClick={() => onNavigate('inicio')}
-            className="mb-6 inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-200 dark:text-slate-300 dark:hover:bg-slate-800"
+            className="mb-6 inline-flex min-h-[44px] items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-200 dark:text-slate-300 dark:hover:bg-slate-800"
           >
             <ChevronLeft size={18} />
             Voltar ao início
@@ -676,11 +682,11 @@ ${nome}`;
               Central de solicitações
             </span>
 
-            <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
+            <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
               Como podemos ajudar?
             </h1>
 
-            <p className="mt-3 max-w-2xl text-base leading-7 text-slate-600 dark:text-slate-400">
+            <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-600 sm:text-base sm:leading-7 dark:text-slate-400">
               Selecione o tipo de solicitação. Vamos preparar o formulário com as informações iniciais para facilitar a abertura do seu chamado.
             </p>
           </div>
@@ -696,7 +702,7 @@ ${nome}`;
             <div className="relative">
               <Search
                 size={20}
-                className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
+                className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
               />
 
               <input
@@ -705,7 +711,7 @@ ${nome}`;
                 value={pesquisaModelo}
                 onChange={(e) => setPesquisaModelo(e.target.value)}
                 placeholder="Ex.: senha, impressora, e-mail..."
-                className="h-12 w-full rounded-xl border border-slate-200 bg-white pl-12 pr-4 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                className="min-h-[44px] h-12 w-full rounded-xl border border-slate-200 bg-white pl-12 pr-4 text-base text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 sm:text-sm dark:border-slate-700 dark:bg-slate-900 dark:text-white"
               />
             </div>
           </div>
@@ -753,7 +759,7 @@ ${nome}`;
             .map((grupo) => (
               <section key={grupo.titulo} className="mb-9">
                 <div className="mb-4">
-                  <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+                  <h2 className="text-lg font-bold text-slate-900 sm:text-xl dark:text-white">
                     {grupo.titulo}
                   </h2>
                   <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
@@ -770,7 +776,7 @@ ${nome}`;
                         key={modelo.id}
                         type="button"
                         onClick={() => selecionarModelo(modelo.id)}
-                        className="group flex h-auto w-full flex-col items-start rounded-2xl border border-slate-200 bg-white px-4 pt-4 pb-2 text-left shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-teal-500 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-offset-2 sm:px-5 sm:pt-5 sm:pb-3 dark:border-slate-800 dark:bg-slate-900 dark:focus:ring-offset-slate-950"
+                        className="group flex h-auto min-w-0 w-full flex-col items-start rounded-2xl border border-slate-200 bg-white px-4 pb-3 pt-4 text-left shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-teal-500 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-offset-2 sm:px-5 sm:pt-5 dark:border-slate-800 dark:bg-slate-900 dark:focus:ring-offset-slate-950"
                       >
                         <span
                           className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl transition-colors ${modelo.categoria === 'acesso'
@@ -783,8 +789,7 @@ ${nome}`;
                           <Icone size={22} />
                         </span>
 
-
-                        <span className="mt-2 line-clamp-3 text-base font-bold leading-snug text-slate-900 dark:text-white">
+                        <span className="mt-3 line-clamp-3 text-base font-bold leading-snug text-slate-900 dark:text-white">
                           {modelo.titulo}
                         </span>
 
@@ -792,11 +797,11 @@ ${nome}`;
                           {modelo.descricao}
                         </span>
 
-                        <span className="mt-2 flex w-full items-center justify-between rounded-lg bg-teal-50 px-3 py-2.5 text-sm font-semibold text-teal-700 transition-colors group-hover:bg-teal-100 dark:bg-teal-950/60 dark:text-teal-300 dark:group-hover:bg-teal-900/70">
+                        <span className="mt-3 flex min-h-[44px] w-full items-center justify-between rounded-lg bg-teal-50 px-3 py-2.5 text-sm font-semibold text-teal-700 transition-colors group-hover:bg-teal-100 dark:bg-teal-950/60 dark:text-teal-300 dark:group-hover:bg-teal-900/70">
                           Abrir solicitação
                           <ChevronRight
                             size={18}
-                            className="transition-transform duration-200 group-hover:translate-x-1"
+                            className="shrink-0 transition-transform duration-200 group-hover:translate-x-1"
                           />
                         </span>
                       </button>
@@ -821,7 +826,7 @@ ${nome}`;
 
   if (showRecipientChoice && recipientType === null) {
     return (
-      <div className="open-ticket mx-auto max-w-3xl space-y-6">
+      <div className="open-ticket mx-auto w-full max-w-3xl space-y-6 overflow-x-hidden px-1 sm:px-0">
         <header className="space-y-2">
           <button
             type="button"
@@ -833,13 +838,13 @@ ${nome}`;
                 setShowSuggestions(true);
               }
             }}
-            className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:underline"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-lg px-2 text-sm text-muted-foreground hover:underline"
           >
             <ChevronLeft size={16} />
             Voltar aos modelos
           </button>
 
-          <h1 className="text-2xl font-bold">Para quem é este chamado?</h1>
+          <h1 className="text-xl font-bold sm:text-2xl">Para quem é este chamado?</h1>
           <p className="text-sm text-muted-foreground">
             Escolha quem precisa do atendimento. Os dados de quem abriu o chamado serão mantidos separadamente.
           </p>
@@ -887,13 +892,13 @@ ${nome}`;
               setRecipientType('self');
               setShowRecipientChoice(false);
             }}
-            className="rounded-xl border p-6 text-left transition hover:border-primary hover:bg-primary/5 focus:outline-none focus:ring-2 focus:ring-primary"
+            className="min-w-0 rounded-xl border p-5 text-left transition hover:border-primary hover:bg-primary/5 focus:outline-none focus:ring-2 focus:ring-primary sm:p-6"
           >
             <div className="mb-3 flex items-center gap-3">
-              <div className="rounded-lg bg-primary/10 p-3">
+              <div className="shrink-0 rounded-lg bg-primary/10 p-3">
                 <CheckCircle2 size={24} />
               </div>
-              <span className="text-lg font-semibold">Para mim</span>
+              <span className="text-base font-semibold sm:text-lg">Para mim</span>
             </div>
             <p className="text-sm text-muted-foreground">
               Eu preciso do atendimento. Usar meus dados cadastrados.
@@ -906,13 +911,13 @@ ${nome}`;
               setRecipientType('other');
               setBeneficiaryError('');
             }}
-            className="rounded-xl border p-6 text-left transition hover:border-primary hover:bg-primary/5 focus:outline-none focus:ring-2 focus:ring-primary"
+            className="min-w-0 rounded-xl border p-5 text-left transition hover:border-primary hover:bg-primary/5 focus:outline-none focus:ring-2 focus:ring-primary sm:p-6"
           >
             <div className="mb-3 flex items-center gap-3">
-              <div className="rounded-lg bg-primary/10 p-3">
+              <div className="shrink-0 rounded-lg bg-primary/10 p-3">
                 <Building2 size={24} />
               </div>
-              <span className="text-lg font-semibold">Para outra pessoa</span>
+              <span className="text-base font-semibold sm:text-lg">Para outra pessoa</span>
             </div>
             <p className="text-sm text-muted-foreground">
               Estou abrindo o chamado em nome de outra pessoa.
@@ -925,7 +930,7 @@ ${nome}`;
 
   if (showRecipientChoice && recipientType === 'other') {
     return (
-      <div className="open-ticket mx-auto max-w-3xl space-y-6">
+      <div className="open-ticket mx-auto w-full max-w-3xl space-y-6 overflow-x-hidden px-1 sm:px-0">
         <header className="space-y-2">
           <button
             type="button"
@@ -933,19 +938,19 @@ ${nome}`;
               setRecipientType(null);
               setBeneficiaryError('');
             }}
-            className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:underline"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-lg px-2 text-sm text-muted-foreground hover:underline"
           >
             <ChevronLeft size={16} />
             Voltar à escolha
           </button>
 
-          <h1 className="text-2xl font-bold">Dados da pessoa atendida</h1>
+          <h1 className="text-xl font-bold sm:text-2xl">Dados da pessoa atendida</h1>
           <p className="text-sm text-muted-foreground">
             Informe os dados de quem precisa do serviço solicitado.
           </p>
         </header>
 
-        <div className="space-y-5 rounded-xl border p-5 sm:p-6">
+        <div className="space-y-5 rounded-xl border p-4 sm:p-6">
           <div className="space-y-2">
             <label htmlFor="beneficiary-name" className="text-sm font-medium">
               Nome completo *
@@ -956,6 +961,7 @@ ${nome}`;
               onChange={(event) => setBeneficiaryName(event.target.value)}
               placeholder="Nome completo da pessoa atendida"
               autoComplete="name"
+              className="min-h-[44px] text-base sm:text-sm"
             />
           </div>
 
@@ -983,6 +989,7 @@ ${nome}`;
               inputMode="numeric"
               maxLength={14}
               autoComplete="off"
+              className="min-h-[44px] text-base sm:text-sm"
             />
           </div>
 
@@ -997,11 +1004,12 @@ ${nome}`;
               onChange={(event) => setBeneficiaryEmail(event.target.value)}
               placeholder="Digite o e-mail"
               autoComplete="email"
+              className="min-h-[44px] text-base sm:text-sm"
             />
           </div>
 
           <div className="space-y-3">
-            <label className="same-department-checkbox flex w-full cursor-pointer items-center gap-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4 text-sm transition-colors hover:border-teal-300 hover:bg-teal-50/50 dark:border-slate-700 dark:bg-slate-900/50 dark:hover:border-teal-700 dark:hover:bg-teal-950/20">
+            <label className="same-department-checkbox flex min-h-[44px] w-full cursor-pointer items-start gap-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4 text-sm transition-colors hover:border-teal-300 hover:bg-teal-50/50 sm:items-center dark:border-slate-700 dark:bg-slate-900/50 dark:hover:border-teal-700 dark:hover:bg-teal-950/20">
               <input
                 type="checkbox"
                 checked={sameDepartment}
@@ -1014,11 +1022,11 @@ ${nome}`;
                     setBeneficiaryDepartment('');
                   }
                 }}
-                className="h-4 w-4 shrink-0 cursor-pointer rounded border-slate-300 accent-teal-600 focus:ring-2 focus:ring-teal-500 focus:ring-offset-2 dark:border-slate-600 dark:accent-teal-400 dark:focus:ring-offset-slate-900"
+                className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded border-slate-300 accent-teal-600 focus:ring-2 focus:ring-teal-500 focus:ring-offset-2 sm:mt-0 dark:border-slate-600 dark:accent-teal-400 dark:focus:ring-offset-slate-900"
               />
-              <span className="inline-flex min-w-0 items-center gap-2 whitespace-nowrap">
+              <span className="flex min-w-0 flex-col gap-0.5 sm:flex-row sm:items-center sm:gap-2">
                 <span className="font-medium">Utilizar o mesmo setor do solicitante</span>
-                <span className="text-muted-foreground text-xs">
+                <span className="break-words text-xs text-muted-foreground">
                   — {user?.department?.trim() || 'Sem setor definido'}
                 </span>
               </span>
@@ -1034,6 +1042,7 @@ ${nome}`;
                 value={beneficiaryDepartment}
                 onChange={(event) => setBeneficiaryDepartment(event.target.value)}
                 disabled={sameDepartment}
+                className="min-h-[44px] text-base sm:text-sm"
               >
                 <option value="">Selecione o setor</option>
                 {beneficiaryDepartment &&
@@ -1059,6 +1068,7 @@ ${nome}`;
             <Button
               type="button"
               variant="secondary"
+              className="min-h-[44px] w-full sm:w-auto"
               onClick={() => {
                 setRecipientType(null);
                 setBeneficiaryError('');
@@ -1066,7 +1076,12 @@ ${nome}`;
             >
               Voltar
             </Button>
-            <Button type="button" variant="primary" onClick={continuarComoOutraPessoa}>
+            <Button
+              type="button"
+              variant="primary"
+              className="min-h-[44px] w-full sm:w-auto"
+              onClick={continuarComoOutraPessoa}
+            >
               Continuar
               <ChevronRight size={16} className="ml-2" />
             </Button>
@@ -1077,7 +1092,7 @@ ${nome}`;
   }
 
   return (
-    <div className="open-ticket mx-auto max-w-5xl space-y-6">
+    <div className="open-ticket mx-auto w-full max-w-5xl space-y-6 overflow-x-hidden px-1 sm:px-0">
       <header>
         <button
           type="button"
@@ -1085,13 +1100,13 @@ ${nome}`;
             setRecipientType(null);
             setShowRecipientChoice(true);
           }}
-          className="mb-3 inline-flex items-center gap-2 text-sm font-medium text-slate-600 transition hover:text-teal-700 dark:text-slate-300 dark:hover:text-teal-300"
+          className="mb-3 inline-flex min-h-[44px] items-center gap-2 rounded-lg px-2 text-sm font-medium text-slate-600 transition hover:text-teal-700 dark:text-slate-300 dark:hover:text-teal-300"
         >
           <ChevronLeft size={16} />
           Voltar à escolha do destinatário
         </button>
 
-        <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">
+        <h1 className="text-xl font-bold text-slate-900 sm:text-2xl dark:text-slate-100">
           Abertura de Chamado
         </h1>
         <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
@@ -1103,13 +1118,13 @@ ${nome}`;
         <div className="overflow-hidden rounded-xl border border-blue-200 bg-white shadow-sm dark:border-blue-900 dark:bg-slate-900">
           <div className="flex items-center gap-2 border-b border-blue-100 bg-blue-50/80 px-4 py-3 dark:border-blue-900 dark:bg-blue-950/40">
             <span
-              className="flex h-7 w-7 items-center justify-center rounded-full bg-blue-100 text-sm font-bold text-blue-700 dark:bg-blue-900 dark:text-blue-200"
+              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-blue-100 text-sm font-bold text-blue-700 dark:bg-blue-900 dark:text-blue-200"
               aria-hidden="true"
             >
               ✓
             </span>
 
-            <div>
+            <div className="min-w-0">
               <p className="text-xs font-semibold uppercase tracking-wide text-blue-800 dark:text-blue-200">
                 Solicitante identificado
               </p>
@@ -1120,20 +1135,20 @@ ${nome}`;
           </div>
 
           <div className="grid gap-3 p-4 sm:grid-cols-2">
-            <div>
+            <div className="min-w-0">
               <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
                 Nome do solicitante
               </p>
-              <p className="mt-1 text-sm font-semibold text-slate-900 dark:text-slate-100">
+              <p className="mt-1 break-words text-sm font-semibold text-slate-900 dark:text-slate-100">
                 {user.name}
               </p>
             </div>
 
-            <div>
+            <div className="min-w-0">
               <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
                 Lotação / Departamento
               </p>
-              <p className="mt-1 text-sm font-semibold text-slate-900 dark:text-slate-100">
+              <p className="mt-1 break-words text-sm font-semibold text-slate-900 dark:text-slate-100">
                 {user.department}
               </p>
             </div>
@@ -1156,6 +1171,7 @@ ${nome}`;
           placeholder="Ex.: Computador não conecta à internet"
           maxLength={100}
           required
+          className="min-h-[44px] text-base sm:text-sm"
         />
 
         <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
@@ -1163,15 +1179,15 @@ ${nome}`;
             Resuma o problema ou a solicitação em poucas palavras.
           </p>
 
-          <p className="text-right text-xs text-slate-400 dark:text-slate-500">
+          <p className="text-left text-xs text-slate-400 sm:text-right dark:text-slate-500">
             {title.length}/100 caracteres
           </p>
         </div>
       </div>
 
       <details className="group overflow-hidden rounded-xl border border-teal-200 bg-teal-50/50 dark:border-teal-900 dark:bg-teal-950/20">
-        <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3">
-          <div>
+        <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-3 px-4 py-3">
+          <div className="min-w-0">
             <h2 className="text-sm font-semibold text-teal-900 dark:text-teal-100">
               Orientações para descrever sua solicitação
             </h2>
@@ -1210,7 +1226,7 @@ ${nome}`;
 
                   setDescription(textoParaHtml(sugestao));
                 }}
-                className="inline-flex items-center gap-2 text-sm font-semibold text-teal-700 transition hover:text-teal-900 hover:underline dark:text-teal-300 dark:hover:text-teal-100"
+                className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-teal-700 transition hover:text-teal-900 hover:underline dark:text-teal-300 dark:hover:text-teal-100"
               >
                 Usar modelo de descrição
                 <ChevronRight size={16} />
@@ -1220,7 +1236,7 @@ ${nome}`;
         </div>
       </details>
 
-      <div>
+      <div className="min-w-0">
         <label
           htmlFor="ticket-description"
           className="mb-2 block text-sm font-semibold text-slate-800 dark:text-slate-100"
@@ -1242,7 +1258,7 @@ ${nome}`;
       {attachments.length > 0 && (
         <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-700 dark:bg-slate-800/40">
           <div className="flex items-center justify-between gap-2">
-            <div>
+            <div className="min-w-0">
               <p className="text-sm font-semibold text-slate-800 dark:text-slate-100">
                 Imagens anexadas
               </p>
@@ -1251,7 +1267,7 @@ ${nome}`;
               </p>
             </div>
 
-            <span className="rounded-full bg-blue-100 px-3 py-1 text-xs font-semibold text-blue-700 dark:bg-blue-900/50 dark:text-blue-200">
+            <span className="shrink-0 rounded-full bg-blue-100 px-3 py-1 text-xs font-semibold text-blue-700 dark:bg-blue-900/50 dark:text-blue-200">
               {attachments.length} {attachments.length === 1 ? 'imagem' : 'imagens'}
             </span>
           </div>
@@ -1288,7 +1304,7 @@ ${nome}`;
                 <button
                   type="button"
                   onClick={() => removeAttachment(index)}
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-red-600 transition hover:bg-red-50 hover:text-red-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 dark:text-red-400 dark:hover:bg-red-950/40"
+                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-red-600 transition hover:bg-red-50 hover:text-red-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 dark:text-red-400 dark:hover:bg-red-950/40"
                   aria-label={`Remover imagem ${index + 1}`}
                   title="Remover imagem"
                 >
@@ -1302,25 +1318,25 @@ ${nome}`;
 
       {previewImage && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/80 p-4"
           onClick={() => setPreviewImage(null)}
         >
           <div
             role="dialog"
             aria-modal="true"
             aria-label="Visualização da imagem anexada"
-            className="relative flex max-h-[90vh] w-full max-w-4xl flex-col items-center rounded-xl bg-white p-3 shadow-2xl dark:bg-slate-900"
+            className="relative my-auto flex max-h-[90dvh] w-full max-w-4xl flex-col items-center rounded-xl bg-white p-3 shadow-2xl dark:bg-slate-900"
             onClick={(event) => event.stopPropagation()}
           >
-            <div className="mb-3 flex w-full items-center justify-between">
-              <p className="text-sm font-semibold text-slate-800 dark:text-slate-100">
+            <div className="mb-3 flex w-full items-center justify-between gap-2">
+              <p className="truncate text-sm font-semibold text-slate-800 dark:text-slate-100">
                 Pré-visualização do anexo
               </p>
 
               <button
                 type="button"
                 onClick={() => setPreviewImage(null)}
-                className="flex h-9 w-9 items-center justify-center rounded-lg text-slate-600 transition hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-slate-600 transition hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
                 aria-label="Fechar visualização"
                 title="Fechar"
               >
@@ -1331,10 +1347,10 @@ ${nome}`;
             <img
               src={previewImage}
               alt="Imagem anexada ao chamado em tamanho ampliado"
-              className="max-h-[75vh] max-w-full rounded-lg object-contain"
+              className="max-h-[70dvh] max-w-full rounded-lg object-contain"
             />
 
-            <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
+            <p className="mt-3 text-center text-xs text-slate-500 dark:text-slate-400">
               Confira se esta é a imagem correta antes de enviar o chamado.
             </p>
           </div>
@@ -1351,8 +1367,12 @@ ${nome}`;
           className="hidden"
         />
 
-        <Button variant="secondary" onClick={() => fileInputRef.current?.click()}>
-          <span className="flex items-center gap-2">
+        <Button
+          variant="secondary"
+          className="min-h-[44px] w-full sm:w-auto"
+          onClick={() => fileInputRef.current?.click()}
+        >
+          <span className="flex items-center justify-center gap-2">
             <Paperclip className="h-4 w-4" />
             Anexar imagens
           </span>
@@ -1365,17 +1385,22 @@ ${nome}`;
         </div>
       )}
 
-      <div className="flex flex-col-reverse justify-between gap-3 border-t border-slate-200 pt-5 dark:border-slate-700 sm:flex-row">
-        <Button variant="secondary" onClick={() => onNavigate('inicio')}>
+      <div className="flex flex-col-reverse justify-between gap-3 border-t border-slate-200 pt-5 sm:flex-row dark:border-slate-700">
+        <Button
+          variant="secondary"
+          className="min-h-[44px] w-full sm:w-auto"
+          onClick={() => onNavigate('inicio')}
+        >
           Cancelar
         </Button>
 
         <Button
           variant="primary"
+          className="min-h-[44px] w-full sm:w-auto"
           disabled={!title.trim() || !htmlParaTexto(description) || submitting}
           onClick={handleSubmit}
         >
-          <span className="flex items-center gap-2">
+          <span className="flex items-center justify-center gap-2">
             <Send className="h-4 w-4" />
             {submitting ? 'Registrando chamado...' : 'Abrir chamado'}
           </span>

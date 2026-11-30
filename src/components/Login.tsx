@@ -335,8 +335,8 @@ export default function Login({
   };
 
   const inputClassName = `
-  h-14 w-full rounded-xl border px-4 pl-12 text-base
-  outline-none transition-all duration-200 sm:text-base
+  min-h-12 h-12 sm:h-14 w-full rounded-xl border px-4 pl-12 text-base
+  outline-none transition-all duration-200
   ${inputBackground} ${inputText} ${inputBorder}
   ${inputPlaceholder}
   shadow-sm
@@ -345,29 +345,29 @@ export default function Login({
 `;
 
   const modalInputClassName = `
-    h-14 w-full rounded-xl border px-4 text-base outline-none
+    min-h-12 h-12 sm:h-14 w-full rounded-xl border px-4 text-base outline-none
     transition-colors ${modalFieldBackground} ${modalFieldBorder}
     ${inputText} ${inputPlaceholder}
     focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20
   `;
 
   return (
-    <div className={`relative min-h-screen ${pageBackground} md:flex`}>
+    <div className={`relative min-h-dvh overflow-x-hidden ${pageBackground} md:flex`}>
       {multiRoleData && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm">
+        <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-slate-950/80 p-4 backdrop-blur-sm">
           <div
-            className={`w-full max-w-2xl rounded-3xl border p-7 shadow-2xl sm:p-9 ${modalBackground} ${modalText} ${modalBorder}`}
+            className={`my-auto w-full max-w-2xl rounded-3xl border p-5 shadow-2xl sm:p-9 ${modalBackground} ${modalText} ${modalBorder}`}
           >
-            <div className={`flex items-center gap-4 border-b pb-5 ${modalBorder}`}>
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-cyan-500/20 text-cyan-500">
+            <div className={`flex items-center gap-3.5 border-b pb-4 sm:gap-4 sm:pb-5 ${modalBorder}`}>
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-cyan-500/20 text-cyan-500 sm:h-12 sm:w-12">
                 <ShieldCheck className="h-6 w-6" />
               </div>
 
-              <div>
-                <h3 className={`text-xl font-bold ${modalText}`}>
+              <div className="min-w-0">
+                <h3 className={`text-lg font-bold sm:text-xl ${modalText}`}>
                   Selecione o Ambiente de Acesso
                 </h3>
-                <p className={`mt-1 text-sm ${modalMuted}`}>
+                <p className={`mt-1 text-xs sm:text-sm ${modalMuted}`}>
                   Olá,{' '}
                   <span className="font-semibold text-cyan-500">
                     {multiRoleData.name}
@@ -377,7 +377,7 @@ export default function Login({
               </div>
             </div>
 
-            <div className="mt-6 space-y-4">
+            <div className="mt-5 space-y-3 sm:mt-6 sm:space-y-4">
               {multiRoleData.roles.map((r) => {
                 const Icon = r.icon;
 
@@ -386,25 +386,25 @@ export default function Login({
                     key={r.id}
                     type="button"
                     onClick={() => handleSelectRoleAndEnter(r.id)}
-                    className={`group flex w-full items-start gap-4 rounded-2xl border p-5 text-left transition-all focus:outline-none focus:ring-2 focus:ring-cyan-400 ${isDark
+                    className={`group flex min-h-11 w-full items-start gap-3.5 rounded-2xl border p-4 text-left transition-all focus:outline-none focus:ring-2 focus:ring-cyan-400 sm:gap-4 sm:p-5 ${isDark
                       ? 'border-white/10 bg-white/[0.04] hover:border-cyan-500/50 hover:bg-cyan-950/30'
                       : 'border-slate-200 bg-slate-50 hover:border-cyan-400 hover:bg-cyan-50'
                       }`}
                   >
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-cyan-500/10 text-cyan-500">
-                      <Icon className="h-6 w-6" />
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-cyan-500/10 text-cyan-500 sm:h-12 sm:w-12">
+                      <Icon className="h-5 w-5 sm:h-6 sm:w-6" />
                     </div>
 
                     <div className="min-w-0 flex-1">
-                      <div className="flex items-center justify-between gap-4">
-                        <h4 className={`text-base font-bold ${modalText}`}>
+                      <div className="flex items-center justify-between gap-3">
+                        <h4 className={`text-sm font-bold sm:text-base ${modalText}`}>
                           {r.title}
                         </h4>
-                        <span className="hidden text-sm font-semibold text-cyan-500 sm:block">
+                        <span className="text-xs font-semibold text-cyan-500 sm:text-sm">
                           Acessar →
                         </span>
                       </div>
-                      <p className={`mt-1.5 text-sm leading-relaxed ${modalMuted}`}>
+                      <p className={`mt-1 text-xs leading-relaxed sm:mt-1.5 sm:text-sm ${modalMuted}`}>
                         {r.desc}
                       </p>
                     </div>
@@ -413,7 +413,7 @@ export default function Login({
               })}
             </div>
 
-            <div className={`mt-7 flex justify-end border-t pt-5 ${modalBorder}`}>
+            <div className={`mt-6 flex justify-end border-t pt-4 sm:mt-7 sm:pt-5 ${modalBorder}`}>
               <button
                 type="button"
                 onClick={() => setMultiRoleData(null)}
@@ -429,42 +429,14 @@ export default function Login({
         </div>
       )}
 
-      <div className="absolute right-5 top-5 z-40 sm:right-7 sm:top-7">
-        <button
-          type="button"
-          onClick={toggleTheme}
-          aria-label={isDark ? 'Ativar modo claro' : 'Ativar modo escuro'}
-          title={isDark ? 'Ativar modo claro' : 'Ativar modo escuro'}
-          className={`flex min-h-11 items-center gap-2 rounded-xl border px-3 text-sm font-semibold transition-all focus:outline-none focus:ring-2 focus:ring-cyan-400 ${isDark
-            ? 'border-slate-600 bg-slate-900/90 text-cyan-300 hover:border-cyan-500/60 hover:bg-slate-800'
-            : 'border-slate-300 bg-white text-slate-700 shadow-sm hover:border-cyan-400 hover:text-cyan-700'
-            }`}
-        >
-          {isDark ? (
-            <>
-              <Sun className="h-5 w-5" />
-              <span className="hidden sm:inline">Modo claro</span>
-            </>
-          ) : (
-            <>
-              <Moon className="h-5 w-5" />
-              <span className="hidden sm:inline">Modo escuro</span>
-            </>
-          )}
-        </button>
-      </div>
-
-
       <section
-        className={`relative hidden min-h-screen overflow-hidden md:flex md:w-[42%] md:flex-col lg:w-[44%] ${isDark ? 'bg-[#06111d]' : 'bg-[#eaf2f7]'
+        className={`relative hidden min-h-dvh overflow-hidden md:flex md:w-[42%] md:flex-col lg:w-[44%] ${isDark ? 'bg-[#06111d]' : 'bg-[#eaf2f7]'
           }`}
       >
-        {/* Fundo 3D */}
         <div className="absolute inset-0">
           <LoginScene isDark={isDark} />
         </div>
 
-        {/* Gradiente para manter a identidade visual */}
         <div
           className={`pointer-events-none absolute inset-0 ${isDark
             ? 'bg-gradient-to-br from-[#06111d]/80 via-[#071421]/35 to-[#0b3b45]/50'
@@ -472,9 +444,8 @@ export default function Login({
             }`}
         />
 
-        {/* Conteúdo sobre a animação */}
         <div
-          className={`relative z-10 flex min-h-screen w-full flex-col justify-between p-8 lg:p-12 ${isDark ? 'text-white' : 'text-slate-900'
+          className={`relative z-10 flex min-h-dvh w-full flex-col justify-between p-8 lg:p-12 ${isDark ? 'text-white' : 'text-slate-900'
             }`}
         >
           <div className="w-fit max-w-full animate-sti-logo">
@@ -484,8 +455,6 @@ export default function Login({
               className="drop-shadow-[0_0_22px_rgba(20,184,166,0.22)]"
             />
           </div>
-
-
 
           <p
             className={`text-xs tracking-[0.18em] ${isDark ? 'text-slate-500' : 'text-slate-500'
@@ -499,30 +468,68 @@ export default function Login({
         </div>
       </section>
 
-
       <section
-        className={`relative isolate flex min-h-screen flex-1 items-center justify-center overflow-hidden px-5 py-16 sm:px-8 lg:px-12 xl:px-16 ${loginPanelBackground}`}
+        className={`relative isolate flex min-h-dvh flex-1 flex-col items-center justify-center overflow-hidden px-4 py-6 sm:px-8 sm:py-12 lg:px-12 xl:px-16 ${loginPanelBackground}`}
       >
-        {/* Fundo 3D decorativo do painel de acesso */}
+        <div className="relative z-10 mb-5 flex w-full max-w-xl items-center justify-between gap-3 md:hidden">
+          <Logo variant="dashboard" light={isDark} />
 
-        {/* Formulário permanece acima da animação */}
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={isDark ? 'Ativar modo claro' : 'Ativar modo escuro'}
+            title={isDark ? 'Ativar modo claro' : 'Ativar modo escuro'}
+            className={`flex min-h-11 min-w-11 items-center justify-center rounded-xl border px-3 text-sm font-semibold transition-all focus:outline-none focus:ring-2 focus:ring-cyan-400 ${isDark
+              ? 'border-slate-600 bg-slate-900/90 text-cyan-300 hover:border-cyan-500/60 hover:bg-slate-800'
+              : 'border-slate-300 bg-white text-slate-700 shadow-sm hover:border-cyan-400 hover:text-cyan-700'
+              }`}
+          >
+            {isDark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+          </button>
+        </div>
+
+        <div className="fixed right-5 top-5 z-40 hidden md:block sm:right-7 sm:top-7">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={isDark ? 'Ativar modo claro' : 'Ativar modo escuro'}
+            title={isDark ? 'Ativar modo claro' : 'Ativar modo escuro'}
+            className={`flex min-h-11 items-center gap-2 rounded-xl border px-3 text-sm font-semibold transition-all focus:outline-none focus:ring-2 focus:ring-cyan-400 ${isDark
+              ? 'border-slate-600 bg-slate-900/90 text-cyan-300 hover:border-cyan-500/60 hover:bg-slate-800'
+              : 'border-slate-300 bg-white text-slate-700 shadow-sm hover:border-cyan-400 hover:text-cyan-700'
+              }`}
+          >
+            {isDark ? (
+              <>
+                <Sun className="h-5 w-5" />
+                <span>Modo claro</span>
+              </>
+            ) : (
+              <>
+                <Moon className="h-5 w-5" />
+                <span>Modo escuro</span>
+              </>
+            )}
+          </button>
+        </div>
+
         <div className="relative z-10 w-full max-w-xl">
           <div
-            className={`space-y-8 rounded-3xl border p-7 shadow-2xl backdrop-blur-sm transition-all duration-300 sm:p-10 lg:p-11 ${cardBackground} ${cardBorder} ${isDark
+            className={`space-y-6 rounded-3xl border p-5 shadow-2xl backdrop-blur-sm transition-all duration-300 sm:space-y-8 sm:p-10 lg:p-11 ${cardBackground} ${cardBorder} ${isDark
               ? 'shadow-black/40 ring-1 ring-white/[0.03]'
               : 'shadow-slate-300/60 ring-1 ring-white/80'
               }`}
           >
-            <div className="space-y-3">
-              <h1 className={`text-3xl font-bold tracking-tight sm:text-4xl ${headingColor}`}>
+            <div className="space-y-2 sm:space-y-3">
+              <h1 className={`text-2xl font-bold tracking-tight sm:text-4xl ${headingColor}`}>
                 Acesse sua conta
               </h1>
-              <p className={`text-base leading-relaxed sm:text-lg ${bodyColor}`}>
+              <p className={`text-sm leading-relaxed sm:text-lg ${bodyColor}`}>
                 Entre com seu e-mail cadastrado no sistema.
               </p>
             </div>
 
-            <form onSubmit={handleSubmit} className="space-y-6">
+            <form onSubmit={handleSubmit} className="space-y-5 sm:space-y-6">
               <Field label="E-mail de acesso" labelClassName={labelColor}>
                 <ThreeFieldEffect isDark={isDark}>
                   <div className="relative">
@@ -563,7 +570,7 @@ export default function Login({
                       onClick={() => setMostrarSenha((anterior) => !anterior)}
                       aria-label={mostrarSenha ? 'Ocultar senha' : 'Mostrar senha'}
                       title={mostrarSenha ? 'Ocultar senha' : 'Mostrar senha'}
-                      className={`absolute right-4 top-1/2 -translate-y-1/2 rounded-lg p-1.5 transition-colors focus:outline-none focus:ring-2 focus:ring-cyan-400 ${isDark
+                      className={`absolute right-2 top-1/2 flex min-h-11 min-w-11 -translate-y-1/2 items-center justify-center rounded-xl transition-colors focus:outline-none focus:ring-2 focus:ring-cyan-400 ${isDark
                         ? 'text-slate-400 hover:bg-white/5 hover:text-cyan-300'
                         : 'text-slate-500 hover:bg-slate-100 hover:text-cyan-700'
                         }`}
@@ -581,7 +588,7 @@ export default function Login({
               {loginErrorMessage && (
                 <div
                   role="alert"
-                  className={`flex items-start gap-3 rounded-xl border p-4 ${isDark
+                  className={`flex items-start gap-3 rounded-xl border p-3.5 sm:p-4 ${isDark
                     ? 'border-red-500/30 bg-red-500/10 text-red-300'
                     : 'border-red-200 bg-red-50 text-red-700'
                     }`}
@@ -618,7 +625,7 @@ export default function Login({
               <Button
                 type="submit"
                 disabled={isLoggingIn}
-                className="flex h-14 w-full items-center justify-center gap-3 rounded-xl bg-cyan-600 text-base font-bold text-white shadow-lg shadow-cyan-600/20 transition-all hover:bg-cyan-500 hover:shadow-cyan-500/30 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:ring-offset-2"
+                className="flex min-h-12 h-12 sm:h-14 w-full items-center justify-center gap-3 rounded-xl bg-cyan-600 text-base font-bold text-white shadow-lg shadow-cyan-600/20 transition-all hover:bg-cyan-500 hover:shadow-cyan-500/30 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:ring-offset-2"
               >
                 {isLoggingIn ? (
                   <>
@@ -634,7 +641,7 @@ export default function Login({
               </Button>
 
               <div className="pt-1">
-                <div className="relative my-5 flex items-center justify-center">
+                <div className="relative my-4 flex items-center justify-center sm:my-5">
                   <div className={`w-full border-t ${modalBorder}`} />
                   <span
                     className={`absolute px-4 text-xs font-semibold uppercase tracking-wider ${isDark
@@ -649,12 +656,12 @@ export default function Login({
                 <button
                   type="button"
                   onClick={onGoToRegister}
-                  className={`flex min-h-14 w-full items-center justify-center gap-3 rounded-xl border text-sm font-semibold transition-none focus:outline-none focus:ring-2 focus:ring-cyan-400 ${isDark
+                  className={`flex min-h-12 sm:min-h-14 w-full items-center justify-center gap-2.5 rounded-xl border px-3 text-xs sm:text-sm font-semibold transition-none focus:outline-none focus:ring-2 focus:ring-cyan-400 ${isDark
                     ? 'border-slate-600 bg-slate-800/70 text-slate-200 hover:border-cyan-500/60 hover:bg-slate-800'
                     : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-cyan-300 hover:bg-slate-100'
                     }`}
                 >
-                  <UserPlus className="h-5 w-5 text-cyan-500" />
+                  <UserPlus className="h-5 w-5 shrink-0 text-cyan-500" />
                   <span>Primeiro Acesso / Cadastrar Servidor</span>
                 </button>
               </div>
@@ -666,18 +673,18 @@ export default function Login({
       {isForgotOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-slate-950/80 p-4 backdrop-blur-sm">
           <div
-            className={`my-auto w-full max-w-xl rounded-3xl border p-7 shadow-2xl sm:p-9 ${modalBackground} ${modalText} ${modalBorder}`}
+            className={`my-auto w-full max-w-xl rounded-3xl border p-5 shadow-2xl sm:p-9 ${modalBackground} ${modalText} ${modalBorder}`}
           >
-            <div className={`flex items-start justify-between border-b pb-5 ${modalBorder}`}>
-              <div className="flex items-center gap-3">
-                <div className="rounded-xl bg-cyan-500/20 p-3 text-cyan-500">
-                  <Shield className="h-6 w-6" />
+            <div className={`flex items-start justify-between gap-2 border-b pb-4 sm:pb-5 ${modalBorder}`}>
+              <div className="flex min-w-0 items-center gap-3">
+                <div className="shrink-0 rounded-xl bg-cyan-500/20 p-2.5 text-cyan-500 sm:p-3">
+                  <Shield className="h-5 w-5 sm:h-6 sm:w-6" />
                 </div>
-                <div>
-                  <h3 className={`text-xl font-bold ${modalText}`}>
+                <div className="min-w-0">
+                  <h3 className={`text-lg font-bold sm:text-xl ${modalText}`}>
                     Recuperar Senha
                   </h3>
-                  <p className={`mt-1 text-sm ${modalMuted}`}>
+                  <p className={`mt-1 text-xs sm:text-sm ${modalMuted}`}>
                     Validação segura via E-mail (SMTP)
                   </p>
                 </div>
@@ -687,7 +694,7 @@ export default function Login({
                 type="button"
                 onClick={() => setIsForgotOpen(false)}
                 aria-label="Fechar recuperação de senha"
-                className={`flex h-11 w-11 items-center justify-center rounded-xl transition-colors ${isDark
+                className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl transition-colors ${isDark
                   ? 'text-slate-400 hover:bg-white/10 hover:text-white'
                   : 'text-slate-500 hover:bg-slate-100 hover:text-slate-900'
                   }`}
@@ -696,9 +703,9 @@ export default function Login({
               </button>
             </div>
 
-            <div className="mt-6 space-y-5">
+            <div className="mt-5 space-y-5 sm:mt-6">
               {forgotStep === 'IDENTIFY' ? (
-                <div className="space-y-5">
+                <div className="space-y-4 sm:space-y-5">
                   <p className={`text-sm leading-relaxed ${bodyColor}`}>
                     Informe seu e-mail cadastrado e o seu e-mail pessoal para receber o código de segurança.
                   </p>
@@ -759,7 +766,7 @@ export default function Login({
                   </div>
                 </div>
               ) : (
-                <form onSubmit={handleConfirmNewPassword} className="space-y-5">
+                <form onSubmit={handleConfirmNewPassword} className="space-y-4 sm:space-y-5">
                   <div className="rounded-2xl border border-emerald-500/20 bg-emerald-500/10 p-4 text-sm text-emerald-600">
                     <span className="block font-semibold">
                       Código de segurança enviado!
@@ -848,4 +855,3 @@ export default function Login({
     </div>
   );
 }
-

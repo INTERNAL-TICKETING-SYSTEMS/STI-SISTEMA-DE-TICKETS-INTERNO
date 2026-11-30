@@ -370,7 +370,7 @@ export default function TechTicketDetail({
         <button
           type="button"
           onClick={() => onNavigate('tech-chamados')}
-          className={`mb-6 inline-flex items-center gap-1.5 text-sm font-medium ${colors.textMuted} transition-colors ${isDark
+          className={`mb-5 inline-flex min-h-[44px] items-center gap-1.5 px-1 text-sm font-medium ${colors.textMuted} transition-colors ${isDark
             ? 'hover:text-teal-300'
             : 'hover:text-teal-700'
             }`}
@@ -387,7 +387,7 @@ export default function TechTicketDetail({
 
           <div className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-teal-500/5 blur-3xl" />
 
-          <div className="relative flex flex-col gap-5 p-5 sm:p-6 lg:flex-row lg:items-center lg:justify-between">
+          <div className="relative flex flex-col gap-4 p-4 sm:gap-5 sm:p-6 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex min-w-0 items-start gap-4">
               <div className="hidden h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-sti-navy-800 to-teal-700 text-white shadow-lg sm:flex">
                 <FileText className="h-7 w-7" />
@@ -408,15 +408,15 @@ export default function TechTicketDetail({
                   {ticket.title}
                 </h1>
 
-                <div className={`mt-4 flex flex-wrap gap-x-5 gap-y-2 text-xs ${colors.textMuted}`}>
+                <div className={`mt-3 flex flex-wrap gap-x-5 gap-y-2 text-xs sm:mt-4 ${colors.textMuted}`}>
                   <span className="inline-flex items-center gap-1.5">
-                    <Clock className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400" />
+                    <Clock className="h-3.5 w-3.5 shrink-0 text-teal-600 dark:text-teal-400" />
                     Aberto em {formatDate(ticket.createdAt)}
                   </span>
 
                   {ticket.attendanceStartedAt && (
                     <span className="inline-flex items-center gap-1.5">
-                      <Headphones className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400" />
+                      <Headphones className="h-3.5 w-3.5 shrink-0 text-teal-600 dark:text-teal-400" />
                       Atendimento iniciado em {formatDate(ticket.attendanceStartedAt)}
                     </span>
                   )}
@@ -435,7 +435,7 @@ export default function TechTicketDetail({
 
         <div className="grid gap-6 lg:grid-cols-3">
           {/* Conteúdo principal */}
-          <div className="lg:col-span-2">
+          <div className="min-w-0 lg:col-span-2">
             {/* Tabs */}
             <div
               className={`mb-5 flex flex-wrap gap-2 rounded-2xl border p-2 shadow-sm ${colors.card}`}
@@ -473,8 +473,8 @@ export default function TechTicketDetail({
                   : 'border-[#d5ddd7] bg-[#efeae2]'
                   }`}
               >
-                <div className="relative flex min-h-[84px] items-center gap-3 border-b border-white/10 bg-gradient-to-r from-[#064e46] via-[#075e54] to-[#087f70] px-5 py-4 text-white shadow-sm">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/15 font-bold">
+                <div className="relative flex min-h-[76px] items-center gap-3 border-b border-white/10 bg-gradient-to-r from-[#064e46] via-[#075e54] to-[#087f70] px-4 py-3.5 text-white shadow-sm sm:min-h-[84px] sm:px-5 sm:py-4">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/15 font-bold sm:h-11 sm:w-11">
                     {ticket.requesterName?.charAt(0)?.toUpperCase() || 'U'}
                   </div>
 
@@ -487,7 +487,7 @@ export default function TechTicketDetail({
                     </p>
                   </div>
 
-                  <span className="rounded-full bg-white/15 px-2.5 py-1 text-[11px]">
+                  <span className="shrink-0 rounded-full bg-white/15 px-2.5 py-1 text-[11px]">
                     {ticket.status === 'fechado'
                       ? 'Fechado'
                       : ticket.status === 'resolvido'
@@ -500,7 +500,7 @@ export default function TechTicketDetail({
 
                 <div
                   ref={chatScrollRef}
-                  className={`h-[420px] space-y-5 overflow-y-auto px-4 py-6 sm:h-[500px] sm:px-7 ${isDark ? 'bg-[#101a20]' : 'bg-[#f3f5f2]'
+                  className={`h-[58dvh] min-h-[380px] max-h-[540px] space-y-5 overflow-x-hidden overflow-y-auto px-3.5 py-5 sm:h-[500px] sm:px-7 sm:py-6 ${isDark ? 'bg-[#101a20]' : 'bg-[#f3f5f2]'
                     }`}
                   style={{
                     backgroundImage: isDark
@@ -511,7 +511,7 @@ export default function TechTicketDetail({
                 >
                   <div className="flex justify-center">
                     <span
-                      className={`rounded-lg px-3 py-1.5 text-[11px] shadow-sm ${isDark
+                      className={`rounded-lg px-3 py-1.5 text-center text-[11px] shadow-sm ${isDark
                         ? 'bg-[#182229] text-slate-300'
                         : 'bg-[#fdf7df] text-slate-600'
                         }`}
@@ -522,7 +522,7 @@ export default function TechTicketDetail({
 
                   <div className="flex justify-start">
                     <div
-                      className={`max-w-[88%] rounded-2xl rounded-tl-md px-4 py-3 shadow-md sm:max-w-[78%] ${isDark
+                      className={`max-w-[90%] rounded-2xl rounded-tl-md px-3.5 py-3 shadow-md sm:max-w-[78%] sm:px-4 ${isDark
                         ? 'bg-[#202c33] text-slate-100'
                         : 'bg-white text-slate-800'
                         }`}
@@ -567,7 +567,7 @@ export default function TechTicketDetail({
                           }`}
                       >
                         <div
-                          className={`max-w-[88%] rounded-2xl px-4 py-3 shadow-md sm:max-w-[78%] ${isTech
+                          className={`min-w-0 max-w-[90%] rounded-2xl px-3.5 py-3 shadow-md sm:max-w-[78%] sm:px-4 ${isTech
                             ? 'rounded-tr-none bg-[#d9fdd3] text-[#172b20] dark:bg-[#005c4b] dark:text-slate-100'
                             : isDark
                               ? 'rounded-tl-none bg-[#202c33] text-slate-100'
@@ -637,7 +637,7 @@ export default function TechTicketDetail({
                                         target="_blank"
                                         rel="noreferrer"
                                         download={attachment.name}
-                                        className="flex items-center gap-2 rounded-lg border border-black/10 bg-white/70 p-2 text-sm text-slate-800 hover:bg-white"
+                                        className="flex min-h-[44px] items-center gap-2 rounded-lg border border-black/10 bg-white/70 p-2 text-sm text-slate-800 hover:bg-white"
                                       >
                                         <FileText className="h-5 w-5 shrink-0 text-emerald-700" />
                                         <span className="min-w-0 break-all">
@@ -656,7 +656,7 @@ export default function TechTicketDetail({
                             <button
                               type="button"
                               onClick={() => setSelectedReply(u)}
-                              className="mt-2 block text-xs font-semibold text-emerald-700 hover:text-emerald-600 dark:text-emerald-300"
+                              className="mt-2 inline-flex min-h-[36px] items-center text-xs font-semibold text-emerald-700 hover:text-emerald-600 dark:text-emerald-300"
                             >
                               Responder
                             </button>
@@ -678,7 +678,7 @@ export default function TechTicketDetail({
                       : 'border-[#d5ddd7] bg-[#f0f2f5]'
                       }`}
                   >
-                    <div className="mb-2 flex items-center justify-between gap-2">
+                    <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span
                         className={`text-xs ${isDark ? 'text-slate-400' : 'text-slate-500'
                           }`}
@@ -697,7 +697,7 @@ export default function TechTicketDetail({
                           );
                           setMessage('');
                         }}
-                        className="text-xs font-medium text-emerald-700 hover:text-emerald-600 dark:text-emerald-300"
+                        className="inline-flex min-h-[36px] items-center text-xs font-medium text-emerald-700 hover:text-emerald-600 dark:text-emerald-300"
                       >
                         {messageMode === 'request'
                           ? 'Cancelar solicitação'
@@ -720,7 +720,7 @@ export default function TechTicketDetail({
                           type="button"
                           onClick={() => setSelectedReply(null)}
                           aria-label="Cancelar resposta"
-                          className="shrink-0 rounded-full p-1 hover:bg-black/10 dark:hover:bg-white/10"
+                          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full hover:bg-black/10 dark:hover:bg-white/10"
                         >
                           <X className="h-4 w-4" />
                         </button>
@@ -743,7 +743,7 @@ export default function TechTicketDetail({
                               <FileText className="h-4 w-4 shrink-0 text-emerald-600" />
                             )}
 
-                            <span className="max-w-[180px] truncate">
+                            <span className="max-w-[150px] truncate sm:max-w-[180px]">
                               {file.name}
                             </span>
 
@@ -751,7 +751,7 @@ export default function TechTicketDetail({
                               type="button"
                               onClick={() => removePendingFile(index)}
                               aria-label={`Remover ${file.name}`}
-                              className="rounded-full p-1 hover:bg-black/10 dark:hover:bg-white/10"
+                              className="flex h-8 w-8 items-center justify-center rounded-full hover:bg-black/10 dark:hover:bg-white/10"
                             >
                               <X className="h-4 w-4" />
                             </button>
@@ -840,7 +840,7 @@ export default function TechTicketDetail({
             {/* SOLUÇÃO */}
             {tab === 'solution' && (
               <div
-                className={`rounded-2xl border p-6 shadow-sti animate-fade-in ${colors.card}`}
+                className={`rounded-2xl border p-4 shadow-sti animate-fade-in sm:p-6 ${colors.card}`}
               >
                 <div className={`mb-6 flex items-center gap-3 rounded-xl border p-4 ${isDark
                   ? 'border-teal-500/20 bg-teal-500/10'
@@ -853,7 +853,7 @@ export default function TechTicketDetail({
                     <FileText className="h-6 w-6" />
                   </div>
 
-                  <div>
+                  <div className="min-w-0">
                     <h2 className={`text-base font-bold ${colors.textPrimary}`}>
                       Registrar solução
                     </h2>
@@ -869,9 +869,9 @@ export default function TechTicketDetail({
                     <div className="rounded-xl border border-emerald-200 bg-emerald-50/60 p-4 dark:border-emerald-500/30 dark:bg-emerald-500/10">
                       {ticket.rating && (
                         <div className="mb-4 rounded-xl border border-amber-200 bg-amber-50/80 p-4 dark:border-amber-500/30 dark:bg-amber-500/10">
-                          <div className="mb-1.5 flex items-center justify-between">
+                          <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2">
                             <span className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-900 dark:text-amber-100">
-                              <Star className="h-4 w-4 fill-amber-500 text-amber-500" />
+                              <Star className="h-4 w-4 shrink-0 fill-amber-500 text-amber-500" />
                               Avaliação do Solicitante
                             </span>
 
@@ -892,7 +892,7 @@ export default function TechTicketDetail({
 
                           {ticket.ratingComment && (
                             <p
-                              className={`rounded-lg border p-2.5 text-xs italic ${isDark
+                              className={`break-words rounded-lg border p-2.5 text-xs italic ${isDark
                                 ? 'border-amber-500/20 bg-slate-900/40 text-slate-300'
                                 : 'border-amber-100 bg-white/80 text-slate-700'
                                 }`}
@@ -909,12 +909,12 @@ export default function TechTicketDetail({
                           : 'text-emerald-800'
                           }`}
                       >
-                        <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+                        <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
                         Parecer Técnico Registrado
                       </div>
 
                       <p
-                        className={`whitespace-pre-wrap text-sm leading-relaxed ${colors.textSecondary}`}
+                        className={`whitespace-pre-wrap break-words text-sm leading-relaxed ${colors.textSecondary}`}
                       >
                         {ticket.solution}
                       </p>
@@ -929,12 +929,12 @@ export default function TechTicketDetail({
                             <span
                               className={`mb-1 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider ${colors.textMuted}`}
                             >
-                              <Tag className="h-3.5 w-3.5 text-sti-teal-600" />
+                              <Tag className="h-3.5 w-3.5 shrink-0 text-sti-teal-600" />
                               Patrimônio / Tombamento
                             </span>
 
                             <span
-                              className={`font-mono text-sm font-bold ${colors.textPrimary}`}
+                              className={`break-words font-mono text-sm font-bold ${colors.textPrimary}`}
                             >
                               {ticket.assetTag}
                             </span>
@@ -948,12 +948,12 @@ export default function TechTicketDetail({
                             <span
                               className={`mb-1 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider ${colors.textMuted}`}
                             >
-                              <Wrench className="h-3.5 w-3.5 text-amber-600" />
+                              <Wrench className="h-3.5 w-3.5 shrink-0 text-amber-600" />
                               Peças / Insumos Utilizados
                             </span>
 
                             <span
-                              className={`text-sm font-medium ${colors.textSecondary}`}
+                              className={`break-words text-sm font-medium ${colors.textSecondary}`}
                             >
                               {ticket.replacedParts}
                             </span>
@@ -972,7 +972,7 @@ export default function TechTicketDetail({
                         ? 'border-slate-700 bg-slate-800/70'
                         : 'border-slate-100 bg-slate-50'
                         }`}>
-                        <FileText className="h-4 w-4 text-teal-600" />
+                        <FileText className="h-4 w-4 shrink-0 text-teal-600" />
                         <label className={`text-xs font-bold uppercase tracking-wider ${colors.textPrimary}`}>
                           Descrição técnica da solução *
                         </label>
@@ -1008,7 +1008,7 @@ export default function TechTicketDetail({
                           : 'border-slate-200 bg-slate-50/70'
                           }`}>
                           <label className={`mb-3 flex items-center gap-2 text-xs font-bold ${colors.textSecondary}`}>
-                            <Tag className="h-4 w-4 text-teal-600" />
+                            <Tag className="h-4 w-4 shrink-0 text-teal-600" />
                             Patrimônio / Tombamento
                           </label>
 
@@ -1017,7 +1017,7 @@ export default function TechTicketDetail({
                             value={assetTag}
                             onChange={(e) => setAssetTag(e.target.value)}
                             placeholder="Ex: PAT-2024-0891 ou Placa 10423"
-                            className={`w-full rounded-xl border px-3 py-2.5 text-sm focus:border-sti-teal-500 focus:outline-none focus:ring-1 focus:ring-sti-teal-500 ${colors.input}`}
+                            className={`min-h-[44px] w-full rounded-xl border px-3 py-2.5 text-base focus:border-sti-teal-500 focus:outline-none focus:ring-1 focus:ring-sti-teal-500 sm:text-sm ${colors.input}`}
                           />
 
                           <p className={`mt-2 text-xs ${colors.textMuted}`}>
@@ -1030,7 +1030,7 @@ export default function TechTicketDetail({
                           : 'border-slate-200 bg-slate-50/70'
                           }`}>
                           <label className={`mb-3 flex items-center gap-2 text-xs font-bold ${colors.textSecondary}`}>
-                            <Wrench className="h-4 w-4 text-amber-600" />
+                            <Wrench className="h-4 w-4 shrink-0 text-amber-600" />
                             Peças ou insumos utilizados
                           </label>
 
@@ -1039,7 +1039,7 @@ export default function TechTicketDetail({
                             value={replacedParts}
                             onChange={(e) => setReplacedParts(e.target.value)}
                             placeholder="Ex: Cabo de rede Cat6, SSD 256GB..."
-                            className={`w-full rounded-xl border px-3 py-2.5 text-sm focus:border-sti-teal-500 focus:outline-none focus:ring-1 focus:ring-sti-teal-500 ${colors.input}`}
+                            className={`min-h-[44px] w-full rounded-xl border px-3 py-2.5 text-base focus:border-sti-teal-500 focus:outline-none focus:ring-1 focus:ring-sti-teal-500 sm:text-sm ${colors.input}`}
                           />
 
                           <p className={`mt-2 text-xs ${colors.textMuted}`}>
@@ -1055,7 +1055,7 @@ export default function TechTicketDetail({
                   <div className="flex justify-end">
                     <Button
                       onClick={() => setIsCloseModalOpen(true)}
-                      className="bg-emerald-600 font-medium text-white hover:bg-emerald-500"
+                      className="min-h-[44px] w-full bg-emerald-600 font-medium text-white hover:bg-emerald-500 sm:w-auto"
                     >
                       Concluir Chamado (Parecer Técnico)
                     </Button>
@@ -1070,9 +1070,9 @@ export default function TechTicketDetail({
                       }`}
                   >
                     <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-center">
-                      <div className="flex items-center gap-3">
+                      <div className="flex min-w-0 items-start gap-3 sm:items-center">
                         <div
-                          className={`rounded-lg border p-2.5 ${isDark
+                          className={`shrink-0 rounded-lg border p-2.5 ${isDark
                             ? 'border-emerald-500/20 bg-emerald-500/10 text-emerald-400'
                             : 'border-emerald-200 bg-emerald-50 text-emerald-600'
                             }`}
@@ -1080,7 +1080,7 @@ export default function TechTicketDetail({
                           <CheckCircle2 className="h-5 w-5" />
                         </div>
 
-                        <div>
+                        <div className="min-w-0">
                           <div className="flex flex-wrap items-center gap-2">
                             <h4
                               className={`text-sm font-bold tracking-wide ${colors.textPrimary}`}
@@ -1099,7 +1099,7 @@ export default function TechTicketDetail({
                           </div>
 
                           <p
-                            className={`mt-0.5 font-mono text-xs ${colors.textMuted}`}
+                            className={`mt-0.5 break-all font-mono text-xs ${colors.textMuted}`}
                           >
                             {forensicEvent?.hashIntegridade
                               ? `Hash: ${forensicEvent.hashIntegridade.slice(
@@ -1112,7 +1112,7 @@ export default function TechTicketDetail({
                       </div>
 
                       {forensicEvent && (
-                        <div className="flex flex-wrap items-center gap-3">
+                        <div className="flex w-full flex-wrap items-center gap-3 md:w-auto">
                           {integrityStatus && (
                             <span
                               className={`flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-semibold ${isForensicValid
@@ -1133,7 +1133,7 @@ export default function TechTicketDetail({
                           <Button
                             onClick={handleCheckForensic}
                             disabled={checkingIntegrity}
-                            className={`border px-3 py-1.5 text-xs ${isDark
+                            className={`min-h-[44px] w-full border px-3 py-1.5 text-xs sm:w-auto ${isDark
                               ? 'border-slate-600 bg-slate-800 text-slate-200 hover:bg-slate-700'
                               : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-100'
                               }`}
@@ -1158,6 +1158,7 @@ export default function TechTicketDetail({
                 {ticket.solution && ticket.status === 'resolvido' && (
                   <div className="mt-5 flex justify-end">
                     <Button
+                      className="min-h-[44px] w-full sm:w-auto"
                       onClick={() =>
                         onChangeStatus(ticket.id, 'fechado')
                       }
@@ -1185,13 +1186,13 @@ export default function TechTicketDetail({
               <div
                 className={`overflow-hidden rounded-2xl border shadow-sm animate-fade-in ${colors.card}`}
               >
-                <div className={`flex flex-col gap-3 border-b p-5 sm:flex-row sm:items-center sm:justify-between ${colors.borderSoft}`}>
+                <div className={`flex flex-col gap-3 border-b p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5 ${colors.borderSoft}`}>
                   <div className="flex items-center gap-3">
-                    <div className={`flex h-11 w-11 items-center justify-center rounded-xl ${isDark ? 'bg-teal-500/15 text-teal-300' : 'bg-teal-50 text-teal-700'}`}>
+                    <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${isDark ? 'bg-teal-500/15 text-teal-300' : 'bg-teal-50 text-teal-700'}`}>
                       <StickyNote className="h-5 w-5" />
                     </div>
 
-                    <div>
+                    <div className="min-w-0">
                       <h2 className={`text-base font-bold ${colors.textPrimary}`}>
                         Observações internas
                       </h2>
@@ -1206,7 +1207,7 @@ export default function TechTicketDetail({
                   </span>
                 </div>
 
-                <div className="space-y-3 p-5">
+                <div className="space-y-3 p-4 sm:p-5">
                   {ticket.internalNotes.length === 0 && (
                     <div className={`rounded-xl border border-dashed px-4 py-8 text-center ${colors.borderSoft}`}>
                       <StickyNote className={`mx-auto mb-3 h-8 w-8 ${colors.textFaint}`} />
@@ -1225,7 +1226,7 @@ export default function TechTicketDetail({
                       className={`rounded-xl border p-4 ${isDark ? 'border-slate-700/70 bg-slate-800/40' : 'border-slate-200 bg-slate-50/80'}`}
                     >
                       <div className="mb-2 flex flex-wrap items-center gap-2">
-                        <div className={`flex h-8 w-8 items-center justify-center rounded-full ${isDark ? 'bg-teal-500/15 text-teal-300' : 'bg-teal-100 text-teal-700'}`}>
+                        <div className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${isDark ? 'bg-teal-500/15 text-teal-300' : 'bg-teal-100 text-teal-700'}`}>
                           <StickyNote className="h-4 w-4" />
                         </div>
 
@@ -1238,7 +1239,7 @@ export default function TechTicketDetail({
                         </span>
                       </div>
 
-                      <p className={`whitespace-pre-wrap break-words pl-10 text-sm leading-relaxed ${colors.textSecondary}`}>
+                      <p className={`whitespace-pre-wrap break-words pl-0 text-sm leading-relaxed sm:pl-10 ${colors.textSecondary}`}>
                         {n.message}
                       </p>
                     </div>
@@ -1246,7 +1247,7 @@ export default function TechTicketDetail({
                 </div>
 
                 {ticket.status !== 'fechado' && (
-                  <div className={`border-t p-5 ${colors.borderSoft}`}>
+                  <div className={`border-t p-4 sm:p-5 ${colors.borderSoft}`}>
                     <label className={`mb-3 block text-sm font-semibold ${colors.textPrimary}`}>
                       Adicionar observação
                     </label>
@@ -1266,6 +1267,7 @@ export default function TechTicketDetail({
                       <Button
                         variant="secondary"
                         size="sm"
+                        className="min-h-[44px] w-full sm:w-auto"
                         onClick={handleNote}
                         disabled={!note.trim()}
                       >
@@ -1502,7 +1504,7 @@ export default function TechTicketDetail({
                           onClick={() =>
                             onAssign(ticket.id, techName)
                           }
-                          className={`flex w-full items-center justify-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold shadow-sm transition-colors ${isDark
+                          className={`flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold shadow-sm transition-colors ${isDark
                             ? 'bg-slate-800 text-white hover:bg-slate-700'
                             : 'bg-slate-900 text-white hover:bg-slate-800'
                             }`}
@@ -1520,7 +1522,7 @@ export default function TechTicketDetail({
                         <button
                           type="button"
                           onClick={() => setShowTransferSelect(true)}
-                          className={`flex w-full items-center justify-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-medium transition-colors ${colors.border} ${colors.textSecondary} ${colors.hover}`}
+                          className={`flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-medium transition-colors ${colors.border} ${colors.textSecondary} ${colors.hover}`}
                         >
                           <ArrowRightLeft
                             className={`h-3.5 w-3.5 ${colors.textFaint}`}
@@ -1529,7 +1531,7 @@ export default function TechTicketDetail({
                         </button>
                       ) : (
                         <div
-                          className={`space-y-1.5 rounded-xl border p-2.5 ${colors.border} ${colors.inner}`}
+                          className={`space-y-2 rounded-xl border p-2.5 ${colors.border} ${colors.inner}`}
                         >
                           <label
                             className={`block text-[11px] font-semibold ${colors.textSecondary}`}
@@ -1542,7 +1544,7 @@ export default function TechTicketDetail({
                             onChange={(e) =>
                               setSelectedTransferTech(e.target.value)
                             }
-                            className={`w-full rounded-lg border px-2.5 py-1.5 text-xs focus:outline-none focus:ring-1 focus:ring-sti-teal-500 ${colors.input}`}
+                            className={`min-h-[44px] w-full rounded-lg border px-2.5 py-1.5 text-base focus:outline-none focus:ring-1 focus:ring-sti-teal-500 sm:text-xs ${colors.input}`}
                           >
                             <option value="">
                               Escolha na equipe...
@@ -1562,7 +1564,7 @@ export default function TechTicketDetail({
                               ))}
                           </select>
 
-                          <div className="flex gap-1.5 pt-1">
+                          <div className="flex gap-2 pt-1">
                             <button
                               type="button"
                               disabled={!selectedTransferTech}
@@ -1577,7 +1579,7 @@ export default function TechTicketDetail({
                                   setSelectedTransferTech('');
                                 }
                               }}
-                              className={`flex-1 rounded-lg py-1.5 text-xs font-semibold text-white disabled:opacity-40 ${isDark
+                              className={`min-h-[44px] flex-1 rounded-lg py-1.5 text-xs font-semibold text-white disabled:opacity-40 ${isDark
                                 ? 'bg-slate-800 hover:bg-slate-700'
                                 : 'bg-slate-900 hover:bg-slate-800'
                                 }`}
@@ -1591,7 +1593,7 @@ export default function TechTicketDetail({
                                 setShowTransferSelect(false);
                                 setSelectedTransferTech('');
                               }}
-                              className={`rounded-lg border px-2.5 py-1.5 text-xs ${colors.border} ${colors.textMuted} ${colors.hover}`}
+                              className={`min-h-[44px] rounded-lg border px-3 py-1.5 text-xs ${colors.border} ${colors.textMuted} ${colors.hover}`}
                             >
                               Cancelar
                             </button>
@@ -1635,7 +1637,7 @@ export default function TechTicketDetail({
                     Alterar status
                   </label>
 
-                  <div className="flex gap-2">
+                  <div className="flex flex-col gap-2 sm:flex-row">
                     <Select
                       value={statusSelect}
                       onChange={(e) =>
@@ -1666,7 +1668,7 @@ export default function TechTicketDetail({
                       variant="secondary"
                       onClick={handleStatus}
                       disabled={statusSelect === ticket.status}
-                      className="shrink-0"
+                      className="min-h-[44px] w-full shrink-0 sm:w-auto"
                     >
                       Aplicar
                     </Button>
@@ -1685,7 +1687,7 @@ export default function TechTicketDetail({
           onClick={() => setSelectedAttachment(null)}
         >
           <div
-            className={`relative flex max-h-[92vh] max-w-6xl items-center justify-center overflow-hidden rounded-2xl border p-2 shadow-2xl ${isDark
+            className={`relative flex max-h-[92dvh] max-w-6xl items-center justify-center overflow-hidden rounded-2xl border p-2 shadow-2xl ${isDark
               ? 'border-slate-700 bg-slate-900'
               : 'border-slate-200 bg-white'
               }`}
@@ -1695,7 +1697,7 @@ export default function TechTicketDetail({
               type="button"
               onClick={() => setSelectedAttachment(null)}
               aria-label="Fechar visualização"
-              className={`absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full border shadow-lg transition ${isDark
+              className={`absolute right-3 top-3 z-10 flex h-11 w-11 items-center justify-center rounded-full border shadow-lg transition ${isDark
                 ? 'border-slate-600 bg-slate-800 text-slate-200 hover:bg-slate-700'
                 : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-100'
                 }`}
@@ -1706,7 +1708,7 @@ export default function TechTicketDetail({
             <img
               src={selectedAttachment}
               alt="Visualização do anexo"
-              className="max-h-[88vh] max-w-full rounded-xl object-contain"
+              className="max-h-[85dvh] max-w-full rounded-xl object-contain"
             />
           </div>
         </div>
@@ -1745,14 +1747,14 @@ function TabButton({
     <button
       type="button"
       onClick={onClick}
-      className={`flex flex-1 items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${active
+      className={`flex min-h-[44px] flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium transition-colors ${active
         ? 'bg-sti-navy-800 text-white'
         : isDark
           ? 'text-slate-400 hover:bg-slate-800 hover:text-slate-100'
           : 'text-slate-500 hover:bg-slate-50 hover:text-slate-900'
         }`}
     >
-      <Icon className="h-4 w-4" />
+      <Icon className="h-4 w-4 shrink-0" />
       {label}
     </button>
   );
@@ -1775,7 +1777,7 @@ function InfoRow({
         className={`mb-0.5 flex items-center gap-1.5 text-xs ${isDark ? 'text-slate-500' : 'text-slate-400'
           }`}
       >
-        <Icon className="h-3.5 w-3.5" />
+        <Icon className="h-3.5 w-3.5 shrink-0" />
         {label}
       </dt>
 

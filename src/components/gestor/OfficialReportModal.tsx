@@ -1,4 +1,4 @@
-﻿
+﻿import type React from 'react';
 import { useMemo } from 'react';
 import { X, Printer, FileText, CheckCircle2, Clock, BarChart3, Package } from 'lucide-react';
 import type { Ticket } from '../../types';
@@ -255,49 +255,51 @@ export default function OfficialReportModal({
   };
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/70 p-3 backdrop-blur-sm sm:p-6">
-      <div className="flex max-h-[94vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl">
-        <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
-          <div className="flex items-center gap-3">
-            <div className="rounded-xl bg-teal-50 p-2.5 text-teal-700">
-              <FileText size={22} />
+    <div className="fixed inset-0 z-[100] flex items-center justify-center overflow-x-hidden bg-slate-950/70 p-3 backdrop-blur-sm sm:p-6">
+      <div className="flex max-h-[92dvh] w-full max-w-4xl min-w-0 flex-col overflow-hidden rounded-2xl bg-white shadow-2xl">
+        <div className="flex items-center justify-between gap-3 border-b border-slate-200 px-4 py-3.5 sm:px-5 sm:py-4">
+          <div className="flex min-w-0 items-center gap-3">
+            <div className="shrink-0 rounded-xl bg-teal-50 p-2.5 text-teal-700">
+              <FileText size={20} />
             </div>
-            <div>
-              <h2 className="font-bold text-slate-800">Visualização do relatório</h2>
-              <p className="text-xs text-slate-500">{documentCode}</p>
+            <div className="min-w-0">
+              <h2 className="truncate text-sm font-bold text-slate-800 sm:text-base">
+                Visualização do relatório
+              </h2>
+              <p className="truncate text-xs text-slate-500">{documentCode}</p>
             </div>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-2 text-slate-500 transition hover:bg-slate-100 hover:text-slate-800"
+            className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-slate-800"
             aria-label="Fechar relatório"
           >
             <X size={20} />
           </button>
         </div>
 
-        <div className="overflow-y-auto bg-slate-100 p-4 sm:p-8">
-          <article className="mx-auto min-h-[600px] max-w-[800px] bg-white p-6 shadow-sm sm:p-10">
-            <header className="border-b-4 border-teal-700 pb-5">
-              <div className="text-xs font-bold tracking-[0.2em] text-teal-700">
+        <div className="min-w-0 flex-1 overflow-y-auto overflow-x-hidden bg-slate-100 p-3 sm:p-8">
+          <article className="mx-auto min-h-[380px] max-w-[800px] min-w-0 rounded-xl bg-white p-4 shadow-sm sm:min-h-[600px] sm:rounded-none sm:p-10">
+            <header className="border-b-4 border-teal-700 pb-4 sm:pb-5">
+              <div className="text-[11px] font-bold tracking-[0.16em] text-teal-700 sm:text-xs sm:tracking-[0.2em]">
                 STI · SISTEMA DE TICKETS INTERNO
               </div>
-              <h1 className="mt-3 text-2xl font-bold text-slate-900">
+              <h1 className="mt-2.5 break-words text-lg font-bold text-slate-900 sm:mt-3 sm:text-2xl">
                 {titles[type]}
               </h1>
-              <p className="mt-2 text-sm text-slate-500">
+              <p className="mt-1.5 text-xs text-slate-500 sm:mt-2 sm:text-sm">
                 Relatório gerencial consolidado
               </p>
-              <div className="mt-5 grid gap-2 text-xs text-slate-500 sm:grid-cols-2">
-                <p><strong>Período:</strong> {formatPeriod(report.start, report.end)}</p>
-                <p><strong>Referência:</strong> {periodLabel}</p>
-                <p><strong>Documento:</strong> {documentCode}</p>
-                <p><strong>Emissão:</strong> {formatDate(new Date())}</p>
+              <div className="mt-4 grid gap-2 text-xs text-slate-500 sm:mt-5 sm:grid-cols-2">
+                <p className="break-words"><strong>Período:</strong> {formatPeriod(report.start, report.end)}</p>
+                <p className="break-words"><strong>Referência:</strong> {periodLabel}</p>
+                <p className="break-all"><strong>Documento:</strong> {documentCode}</p>
+                <p className="break-words"><strong>Emissão:</strong> {formatDate(new Date())}</p>
               </div>
             </header>
 
-            <section className="my-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
+            <section className="my-6 grid grid-cols-2 gap-3 sm:my-8 lg:grid-cols-4">
               <MetricCard label="Total de chamados" value={report.filtered.length} icon={<BarChart3 size={18} />} />
               <MetricCard label="Resolvidos" value={report.resolved} icon={<CheckCircle2 size={18} />} />
               <MetricCard label="Pendentes" value={report.pending} icon={<Clock size={18} />} />
@@ -305,81 +307,85 @@ export default function OfficialReportModal({
             </section>
 
             {type === 'PATRIMONIO' ? (
-              <section className="mt-8">
-                <h3 className="mb-3 border-b border-slate-200 pb-2 font-bold text-slate-800">
+              <section className="mt-6 sm:mt-8">
+                <h3 className="mb-3 border-b border-slate-200 pb-2 text-sm font-bold text-slate-800 sm:text-base">
                   Indicadores patrimoniais
                 </h3>
-                <div className="flex items-center gap-4 rounded-xl border border-slate-200 p-5">
-                  <Package className="text-teal-700" size={28} />
-                  <div>
-                    <p className="text-2xl font-bold text-slate-900">{report.assetInterventions}</p>
-                    <p className="text-sm text-slate-500">
+                <div className="flex items-start gap-3.5 rounded-xl border border-slate-200 p-4 sm:items-center sm:gap-4 sm:p-5">
+                  <Package className="mt-0.5 shrink-0 text-teal-700 sm:mt-0" size={26} />
+                  <div className="min-w-0">
+                    <p className="text-xl font-bold tabular-nums text-slate-900 sm:text-2xl">
+                      {report.assetInterventions}
+                    </p>
+                    <p className="mt-0.5 text-xs text-slate-500 sm:text-sm">
                       Chamados com registro de patrimônio ou peças substituídas
                     </p>
                   </div>
                 </div>
-                <p className="mt-4 text-xs text-slate-500">
+                <p className="mt-4 text-xs leading-relaxed text-slate-500">
                   Os dados são apresentados de forma agregada, sem identificação individual de equipamentos ou solicitantes.
                 </p>
               </section>
             ) : (
-              <section className="mt-8">
-                <h3 className="mb-3 border-b border-slate-200 pb-2 font-bold text-slate-800">
+              <section className="mt-6 sm:mt-8">
+                <h3 className="mb-3 border-b border-slate-200 pb-2 text-sm font-bold text-slate-800 sm:text-base">
                   Distribuição por categoria
                 </h3>
                 {report.categoryRows.length > 0 ? (
-                  <div className="overflow-x-auto">
-                    <table className="w-full text-left text-sm">
+                  <div className="overflow-x-auto rounded-lg border border-slate-100">
+                    <table className="w-full text-left text-xs sm:text-sm">
                       <thead className="bg-slate-100 text-slate-600">
                         <tr>
-                          <th className="p-3">Categoria</th>
-                          <th className="p-3 text-right">Quantidade</th>
+                          <th className="p-2.5 sm:p-3">Categoria</th>
+                          <th className="p-2.5 text-right sm:p-3">Quantidade</th>
                         </tr>
                       </thead>
                       <tbody>
                         {report.categoryRows.map(([category, quantity]) => (
-                          <tr key={category} className="border-b border-slate-100">
-                            <td className="p-3 text-slate-700">{category}</td>
-                            <td className="p-3 text-right font-semibold text-slate-800">{quantity}</td>
+                          <tr key={category} className="border-b border-slate-100 last:border-b-0">
+                            <td className="break-words p-2.5 text-slate-700 sm:p-3">{category}</td>
+                            <td className="p-2.5 text-right font-semibold tabular-nums text-slate-800 sm:p-3">
+                              {quantity}
+                            </td>
                           </tr>
                         ))}
                       </tbody>
                     </table>
                   </div>
                 ) : (
-                  <p className="rounded-lg bg-slate-50 p-4 text-sm text-slate-500">
+                  <p className="rounded-lg bg-slate-50 p-4 text-xs text-slate-500 sm:text-sm">
                     Não há categorias disponíveis para o período selecionado.
                   </p>
                 )}
               </section>
             )}
 
-            <footer className="mt-16 border-t border-slate-200 pt-5 text-xs text-slate-500">
-              <p className="font-semibold text-slate-700">
+            <footer className="mt-10 border-t border-slate-200 pt-4 text-xs text-slate-500 sm:mt-16 sm:pt-5">
+              <p className="break-words font-semibold text-slate-700">
                 Responsável pela emissão: {gestorName || 'Gestor'}
               </p>
               <p className="mt-2">
                 Documento emitido pelo Sistema de Tickets Interno (STI).
               </p>
-              <p className="mt-1">
+              <p className="mt-1 leading-relaxed">
                 Relatório consolidado para acompanhamento gerencial, sem dados individuais dos chamados.
               </p>
             </footer>
           </article>
         </div>
 
-        <div className="flex flex-col-reverse justify-end gap-3 border-t border-slate-200 bg-white px-5 py-4 sm:flex-row">
+        <div className="flex flex-col-reverse gap-2.5 border-t border-slate-200 bg-white px-4 py-3.5 sm:flex-row sm:justify-end sm:gap-3 sm:px-5 sm:py-4">
           <button
             type="button"
             onClick={onClose}
-            className="rounded-xl border border-slate-300 px-5 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-slate-50"
+            className="min-h-[44px] w-full rounded-xl border border-slate-300 px-5 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-slate-50 sm:w-auto"
           >
             Fechar
           </button>
           <button
             type="button"
             onClick={handlePrint}
-            className="flex items-center justify-center gap-2 rounded-xl bg-teal-700 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-teal-800"
+            className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-teal-700 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-teal-800 sm:w-auto"
           >
             <Printer size={17} />
             Imprimir / Salvar PDF
@@ -400,12 +406,14 @@ function MetricCard({
   icon: React.ReactNode;
 }) {
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-4">
-      <div className="flex items-center justify-between gap-2 text-slate-500">
-        <span className="text-xs">{label}</span>
-        <span className="text-teal-700">{icon}</span>
+    <div className="min-w-0 rounded-xl border border-slate-200 bg-white p-3.5 sm:p-4">
+      <div className="flex items-start justify-between gap-2 text-slate-500">
+        <span className="break-words text-xs leading-snug">{label}</span>
+        <span className="shrink-0 text-teal-700">{icon}</span>
       </div>
-      <p className="mt-3 text-2xl font-bold text-slate-900">{value}</p>
+      <p className="mt-2.5 text-xl font-bold tabular-nums text-slate-900 sm:mt-3 sm:text-2xl">
+        {value}
+      </p>
     </div>
   );
 }

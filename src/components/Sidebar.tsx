@@ -27,6 +27,13 @@ import { useTechTheme } from '@/components/tech/techTheme';
 
 export type Page = 'inicio' | 'meus-chamados' | 'abrir-chamado' | 'perfil';
 
+function isMobileViewport(): boolean {
+  return (
+    typeof window !== 'undefined' &&
+    window.matchMedia('(max-width: 1023px)').matches
+  );
+}
+
 export function PageContainer({
   children,
   sidebarHidden = false,
@@ -42,22 +49,47 @@ export function PageContainer({
     <main
       className={[
         sidebarHidden
-          ? 'ml-0 min-h-screen flex-1 overflow-y-auto p-6 lg:p-8 transition-[margin] duration-300'
-          : 'ml-64 min-h-screen flex-1 overflow-y-auto p-6 lg:p-8 transition-[margin] duration-300',
+          ? 'ml-0 min-h-dvh flex-1 overflow-y-auto px-3 pb-6 pt-3 transition-[margin] duration-300 sm:p-6 lg:p-8'
+          : 'ml-0 min-h-dvh flex-1 overflow-y-auto px-3 pb-6 pt-3 transition-[margin] duration-300 sm:p-6 lg:ml-64 lg:p-8',
         isDark ? 'bg-[#070e17] text-slate-100' : 'bg-slate-50 text-slate-900',
       ].join(' ')}
     >
+      {sidebarHidden && onToggleSidebar && (
+        <div
+          className={[
+            'sticky top-0 z-30 -mx-3 mb-4 flex items-center justify-between border-b px-3 py-2 backdrop-blur sm:-mx-6 sm:px-6 lg:hidden',
+            isDark
+              ? 'border-white/10 bg-[#070e17]/90'
+              : 'border-slate-200 bg-slate-50/90',
+          ].join(' ')}
+        >
+          <button
+            type="button"
+            onClick={onToggleSidebar}
+            aria-label="Abrir menu lateral"
+            title="Abrir menu lateral"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 shadow-sm transition hover:bg-slate-100 dark:border-white/10 dark:bg-[#0b1624] dark:text-slate-100 dark:hover:bg-white/10"
+          >
+            <PanelLeftOpen className="h-4 w-4 shrink-0" />
+            <span>Menu</span>
+          </button>
+
+          <Logo variant="dashboard" light={isDark} />
+        </div>
+      )}
+
       {sidebarHidden && onToggleSidebar && (
         <button
           type="button"
           onClick={onToggleSidebar}
           aria-label="Abrir menu lateral"
           title="Abrir menu lateral"
-          className="fixed left-4 top-4 z-50 rounded-xl border border-slate-300 bg-white p-3 text-slate-700 shadow-lg transition hover:scale-105 dark:border-white/10 dark:bg-[#0b1624] dark:text-slate-100"
+          className="fixed left-4 top-4 z-50 hidden min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-slate-300 bg-white p-3 text-slate-700 shadow-lg transition hover:scale-105 lg:inline-flex dark:border-white/10 dark:bg-[#0b1624] dark:text-slate-100"
         >
           <PanelLeftOpen className="h-5 w-5" />
         </button>
       )}
+
       <div className="mx-auto max-w-7xl space-y-6">{children}</div>
     </main>
   );
@@ -119,6 +151,13 @@ export default function Sidebar({
     ['resolvido', 'fechado'].includes(ticket.status),
   ).length;
 
+  const handleNavigateMobileAware = (page: Page) => {
+    onNavigate(page);
+    if (!sidebarHidden && onToggleSidebar && isMobileViewport()) {
+      onToggleSidebar();
+    }
+  };
+
   const panelClass = isDark
     ? 'border-white/10 bg-white/[0.03]'
     : 'border-slate-200 bg-white';
@@ -128,7 +167,7 @@ export default function Sidebar({
 
   const navButtonClass = (active: boolean) =>
     [
-      'flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-xs font-medium transition-colors',
+      'flex min-h-[44px] w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-xs font-medium transition-colors',
       active
         ? 'bg-[#00A896] font-semibold text-white shadow-md shadow-teal-500/20'
         : isDark
@@ -233,9 +272,17 @@ export default function Sidebar({
 
   return (
     <>
+      {!sidebarHidden && onToggleSidebar && (
+        <div
+          aria-hidden="true"
+          onClick={onToggleSidebar}
+          className="fixed inset-0 z-20 bg-slate-950/60 backdrop-blur-[1px] lg:hidden"
+        />
+      )}
+
       <aside
         className={[
-          'fixed left-0 top-0 z-30 flex h-screen w-64 flex-col border-r transition-[transform,colors] duration-300',
+          'fixed left-0 top-0 z-30 flex h-dvh w-64 max-w-[85vw] flex-col overflow-y-auto border-r transition-[transform,colors] duration-300',
           sidebarHidden ? '-translate-x-full' : 'translate-x-0',
           isDark
             ? 'border-white/10 bg-[#0b1624] text-slate-200'
@@ -244,7 +291,7 @@ export default function Sidebar({
       >
         <div
           className={[
-            'flex h-20 shrink-0 items-center border-b px-6',
+            'flex h-20 shrink-0 items-center justify-between border-b px-5',
             isDark ? 'border-white/10' : 'border-slate-200',
           ].join(' ')}
         >
@@ -254,7 +301,7 @@ export default function Sidebar({
             onClick={onToggleSidebar}
             aria-label="Recolher menu lateral"
             title="Recolher menu lateral"
-            className="rounded-lg p-2 transition hover:bg-slate-500/10"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg p-2 transition hover:bg-slate-500/10"
           >
             <PanelLeftClose className="h-5 w-5" />
           </button>
@@ -264,9 +311,14 @@ export default function Sidebar({
           <div className="px-3 pt-3">
             <button
               type="button"
-              onClick={() => onSwitchRole('gestor')}
+              onClick={() => {
+                onSwitchRole('gestor');
+                if (!sidebarHidden && onToggleSidebar && isMobileViewport()) {
+                  onToggleSidebar();
+                }
+              }}
               className={[
-                'group flex w-full items-center justify-between rounded-xl border p-2.5 text-xs',
+                'group flex min-h-[44px] w-full items-center justify-between rounded-xl border p-2.5 text-xs',
                 isDark
                   ? 'border-amber-500/30 bg-amber-500/10 hover:border-amber-400/50 hover:bg-amber-500/15'
                   : 'border-amber-200 bg-amber-50 hover:border-amber-300 hover:bg-amber-100',
@@ -313,14 +365,14 @@ export default function Sidebar({
         <div className="px-3 pt-3">
           <button
             type="button"
-            onClick={() => onNavigate('abrir-chamado')}
+            onClick={() => handleNavigateMobileAware('abrir-chamado')}
             className={[
-              'flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-xs font-bold text-white shadow-md',
+              'flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-xs font-bold text-white shadow-md',
               'bg-[#00A896] shadow-teal-500/10 hover:bg-[#009181]',
               current === 'abrir-chamado' ? 'ring-2 ring-teal-400/40' : '',
             ].join(' ')}
           >
-            <PlusCircle className="h-4 w-4" />
+            <PlusCircle className="h-4 w-4 shrink-0" />
             <span>ABRIR NOVO CHAMADO</span>
           </button>
         </div>
@@ -369,7 +421,7 @@ export default function Sidebar({
                 type="button"
                 onClick={() => setIsHelpOpen(true)}
                 className={[
-                  'mt-2 text-[11px] font-bold transition-colors',
+                  'mt-2 inline-flex min-h-[44px] items-center text-[11px] font-bold transition-colors',
                   isDark
                     ? 'text-teal-300 hover:text-teal-200'
                     : 'text-teal-700 hover:text-teal-900',
@@ -384,7 +436,7 @@ export default function Sidebar({
         <nav className="mt-3 flex flex-col gap-1 px-3">
           <button
             type="button"
-            onClick={() => onNavigate('inicio')}
+            onClick={() => handleNavigateMobileAware('inicio')}
             className={navButtonClass(current === 'inicio')}
           >
             <span className="flex items-center gap-3">
@@ -395,7 +447,7 @@ export default function Sidebar({
 
           <button
             type="button"
-            onClick={() => onNavigate('meus-chamados')}
+            onClick={() => handleNavigateMobileAware('meus-chamados')}
             className={navButtonClass(current === 'meus-chamados')}
           >
             <span className="flex items-center gap-3">
@@ -419,7 +471,7 @@ export default function Sidebar({
 
           <button
             type="button"
-            onClick={() => onNavigate('perfil')}
+            onClick={() => handleNavigateMobileAware('perfil')}
             className={navButtonClass(current === 'perfil')}
           >
             <span className="flex items-center gap-3">
@@ -519,7 +571,7 @@ export default function Sidebar({
                   setIsFeedbackOpen(true);
                 }}
                 className={[
-                  'mt-1.5 inline-flex items-center gap-1 text-[11px] font-semibold',
+                  'mt-1.5 inline-flex min-h-[44px] items-center gap-1 text-[11px] font-semibold',
                   isDark
                     ? 'text-amber-400 hover:text-amber-300'
                     : 'text-amber-700 hover:text-amber-800',
@@ -579,10 +631,10 @@ export default function Sidebar({
 
           <button
             type="button"
-            onClick={() => onNavigate('perfil')}
+            onClick={() => handleNavigateMobileAware('perfil')}
             title="Clique para acessar seu perfil"
             className={[
-              'flex w-full items-center gap-3 rounded-xl p-2 text-left',
+              'flex min-h-[44px] w-full items-center gap-3 rounded-xl p-2 text-left',
               current === 'perfil'
                 ? isDark
                   ? 'bg-white/[0.08] ring-1 ring-cyan-500/40'
@@ -615,7 +667,7 @@ export default function Sidebar({
             type="button"
             onClick={onLogout}
             className={[
-              'mt-1.5 flex w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-xs font-medium',
+              'mt-1.5 flex min-h-[44px] w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-xs font-medium',
               isDark
                 ? 'text-slate-400 hover:bg-red-500/10 hover:text-red-400'
                 : 'text-slate-500 hover:bg-red-50 hover:text-red-600',
@@ -646,13 +698,13 @@ export default function Sidebar({
           }
 
           setIsHelpOpen(false);
-          onNavigate('abrir-chamado');
+          handleNavigateMobileAware('abrir-chamado');
         }}
       />
 
       {isFeedbackOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-slate-950/70 p-4 backdrop-blur-sm"
           onMouseDown={(event) => {
             if (event.target === event.currentTarget) closeFeedback();
           }}
@@ -662,7 +714,7 @@ export default function Sidebar({
             aria-modal="true"
             aria-labelledby="feedback-modal-title"
             className={[
-              'w-full max-w-md rounded-2xl border p-6 shadow-2xl',
+              'my-auto w-full max-w-md rounded-2xl border p-4 shadow-2xl sm:p-6',
               isDark
                 ? 'border-white/10 bg-[#0b1624] text-white'
                 : 'border-slate-200 bg-white text-slate-900',
@@ -670,14 +722,14 @@ export default function Sidebar({
           >
             <div
               className={[
-                'flex items-center justify-between border-b pb-4',
+                'flex items-center justify-between gap-2 border-b pb-4',
                 isDark ? 'border-white/10' : 'border-slate-200',
               ].join(' ')}
             >
-              <div className="flex items-center gap-2.5">
+              <div className="flex min-w-0 items-center gap-2.5">
                 <div
                   className={[
-                    'rounded-xl p-2',
+                    'shrink-0 rounded-xl p-2',
                     isDark
                       ? 'bg-amber-500/20 text-amber-400'
                       : 'bg-amber-100 text-amber-700',
@@ -685,11 +737,11 @@ export default function Sidebar({
                 >
                   <Bug className="h-5 w-5" />
                 </div>
-                <div>
-                  <h3 id="feedback-modal-title" className="text-base font-bold">
+                <div className="min-w-0">
+                  <h3 id="feedback-modal-title" className="truncate text-base font-bold">
                     Canal dos Desenvolvedores
                   </h3>
-                  <p className={['text-xs', mutedText].join(' ')}>
+                  <p className={['truncate text-xs', mutedText].join(' ')}>
                     Feedback interno de usabilidade e melhorias do STI
                   </p>
                 </div>
@@ -700,7 +752,7 @@ export default function Sidebar({
                 aria-label="Fechar janela"
                 onClick={closeFeedback}
                 className={[
-                  'rounded-lg p-1.5',
+                  'inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-lg p-1.5',
                   isDark
                     ? 'text-slate-400 hover:bg-white/10 hover:text-white'
                     : 'text-slate-500 hover:bg-slate-100 hover:text-slate-900',
@@ -736,7 +788,7 @@ export default function Sidebar({
                     type="button"
                     onClick={() => setFeedbackType('falha')}
                     className={[
-                      'flex-1 rounded-lg border py-2 text-xs font-semibold',
+                      'min-h-[44px] flex-1 rounded-lg border py-2 text-xs font-semibold',
                       feedbackType === 'falha'
                         ? isDark
                           ? 'border-amber-500/30 bg-amber-500/20 text-amber-300'
@@ -751,7 +803,7 @@ export default function Sidebar({
                     type="button"
                     onClick={() => setFeedbackType('ideia')}
                     className={[
-                      'flex-1 rounded-lg border py-2 text-xs font-semibold',
+                      'min-h-[44px] flex-1 rounded-lg border py-2 text-xs font-semibold',
                       feedbackType === 'ideia'
                         ? isDark
                           ? 'border-cyan-500/30 bg-cyan-500/20 text-cyan-300'
@@ -789,7 +841,7 @@ export default function Sidebar({
                         : 'Conte como o sistema de chamados pode ficar mais prático para seu setor...'
                     }
                     className={[
-                      'w-full resize-y rounded-xl border p-3 text-xs focus:outline-none focus:ring-1 focus:ring-cyan-500',
+                      'w-full resize-y rounded-xl border p-3 text-base focus:outline-none focus:ring-1 focus:ring-cyan-500 sm:text-xs',
                       isDark
                         ? 'border-white/10 bg-white/5 text-white placeholder-slate-500 focus:border-cyan-500'
                         : 'border-slate-200 bg-white text-slate-900 placeholder-slate-400 focus:border-cyan-500',
@@ -806,12 +858,12 @@ export default function Sidebar({
                     Enviado com sua identificação
                   </span>
 
-                  <div className="flex gap-2">
+                  <div className="flex w-full justify-end gap-2 sm:w-auto">
                     <button
                       type="button"
                       onClick={closeFeedback}
                       className={[
-                        'rounded-lg px-3 py-2 text-xs font-medium',
+                        'min-h-[44px] rounded-lg px-3 py-2 text-xs font-medium',
                         isDark
                           ? 'text-slate-400 hover:text-white'
                           : 'text-slate-500 hover:text-slate-900',
@@ -823,7 +875,7 @@ export default function Sidebar({
                     <button
                       type="submit"
                       disabled={!feedbackText.trim()}
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#00A896] to-cyan-500 px-4 py-2 text-xs font-bold text-white shadow-md shadow-teal-500/20 hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
+                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#00A896] to-cyan-500 px-4 py-2 text-xs font-bold text-white shadow-md shadow-teal-500/20 hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       <Send className="h-3.5 w-3.5" />
                       <span>Enviar</span>

@@ -187,26 +187,26 @@ export default function GestorAuditTable() {
   ).length;
 
   return (
-    <div className="space-y-4">
+    <div className="w-full min-w-0 space-y-4 overflow-x-hidden">
       {/* Cabeçalho */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-        <div>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="min-w-0">
           <h2
-            className={`text-xl font-bold flex items-center gap-2 ${
+            className={`flex flex-wrap items-center gap-2 text-lg font-bold sm:text-xl ${
               isDark ? 'text-white' : 'text-slate-900'
             }`}
           >
             <KeyRound
-              className={`h-5 w-5 ${
+              className={`h-5 w-5 shrink-0 ${
                 isDark ? 'text-cyan-400' : 'text-cyan-600'
               }`}
             />
 
-            Trilha Criptográfica de Auditoria (SHA-256)
+            <span>Trilha Criptográfica de Auditoria (SHA-256)</span>
           </h2>
 
           <p
-            className={`text-xs ${
+            className={`mt-1 text-xs ${
               isDark ? 'text-slate-400' : 'text-slate-500'
             }`}
           >
@@ -216,11 +216,11 @@ export default function GestorAuditTable() {
         </div>
 
         {/* Ações */}
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
           {/* Busca */}
-          <div className="relative">
+          <div className="relative w-full sm:w-auto">
             <Search
-              className={`h-3.5 w-3.5 absolute left-3 top-2.5 ${
+              className={`pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 sm:h-3.5 sm:w-3.5 ${
                 isDark ? 'text-slate-500' : 'text-slate-400'
               }`}
             />
@@ -230,77 +230,84 @@ export default function GestorAuditTable() {
               placeholder="Filtrar por autor, operação, hash..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className={`pl-8 pr-3 py-1.5 rounded-xl border text-xs focus:outline-none focus:border-cyan-500 ${
+              className={`min-h-[44px] w-full rounded-xl border py-2 pl-9 pr-3 text-base outline-none transition focus:border-cyan-500 sm:min-h-[36px] sm:w-60 sm:py-1.5 sm:pl-8 sm:text-xs ${
                 isDark
-                  ? 'bg-white/5 border-white/10 text-white placeholder-slate-500'
-                  : 'bg-white border-slate-200 text-slate-900 placeholder-slate-400'
+                  ? 'border-white/10 bg-white/5 text-white placeholder-slate-500'
+                  : 'border-slate-200 bg-white text-slate-900 placeholder-slate-400'
               }`}
             />
           </div>
 
-          {/* Validar todos */}
-          <button
-            onClick={verificarTodosEmLote}
-            disabled={batchChecking || filteredEvents.length === 0}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all disabled:opacity-50 ${
-              isDark
-                ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/30'
-                : 'bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100'
-            }`}
-          >
-            <ShieldCheck
-              className={`h-3.5 w-3.5 ${
-                batchChecking ? 'animate-bounce' : ''
+          <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
+            {/* Validar todos */}
+            <button
+              type="button"
+              onClick={verificarTodosEmLote}
+              disabled={batchChecking || filteredEvents.length === 0}
+              className={`flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold transition-all disabled:opacity-50 sm:min-h-[36px] sm:py-1.5 ${
+                isDark
+                  ? 'border border-emerald-500/30 bg-emerald-500/20 text-emerald-300 hover:bg-emerald-500/30'
+                  : 'border border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
               }`}
-            />
+            >
+              <ShieldCheck
+                className={`h-4 w-4 shrink-0 sm:h-3.5 sm:w-3.5 ${
+                  batchChecking ? 'animate-bounce' : ''
+                }`}
+              />
 
-            {batchChecking
-              ? 'Validando Lote...'
-              : 'Validar Todos (Lote)'}
-          </button>
+              <span className="truncate">
+                {batchChecking
+                  ? 'Validando Lote...'
+                  : 'Validar Todos (Lote)'}
+              </span>
+            </button>
 
-          {/* Exportar */}
-          <button
-            onClick={exportarAuditoriaCSV}
-            disabled={filteredEvents.length === 0}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all disabled:opacity-50 ${
-              isDark
-                ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 hover:bg-cyan-500/30'
-                : 'bg-cyan-50 text-cyan-700 border border-cyan-200 hover:bg-cyan-100'
-            }`}
-          >
-            <Download className="h-3.5 w-3.5" />
-            Exportar CSV
-          </button>
-
-          {/* Atualizar */}
-          <button
-            onClick={carregarEventos}
-            disabled={loading}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all disabled:opacity-50 ${
-              isDark
-                ? 'bg-white/5 text-slate-300 border border-white/10 hover:bg-white/10'
-                : 'bg-slate-50 text-slate-600 border border-slate-200 hover:bg-slate-100'
-            }`}
-          >
-            <RefreshCw
-              className={`h-3.5 w-3.5 ${
-                loading ? 'animate-spin' : ''
+            {/* Exportar */}
+            <button
+              type="button"
+              onClick={exportarAuditoriaCSV}
+              disabled={filteredEvents.length === 0}
+              className={`flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold transition-all disabled:opacity-50 sm:min-h-[36px] sm:py-1.5 ${
+                isDark
+                  ? 'border border-cyan-500/30 bg-cyan-500/20 text-cyan-300 hover:bg-cyan-500/30'
+                  : 'border border-cyan-200 bg-cyan-50 text-cyan-700 hover:bg-cyan-100'
               }`}
-            />
+            >
+              <Download className="h-4 w-4 shrink-0 sm:h-3.5 sm:w-3.5" />
+              <span>Exportar CSV</span>
+            </button>
 
-            Atualizar
-          </button>
+            {/* Atualizar */}
+            <button
+              type="button"
+              onClick={carregarEventos}
+              disabled={loading}
+              className={`col-span-2 flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold transition-all disabled:opacity-50 sm:col-span-1 sm:min-h-[36px] sm:py-1.5 ${
+                isDark
+                  ? 'border border-white/10 bg-white/5 text-slate-300 hover:bg-white/10'
+                  : 'border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100'
+              }`}
+            >
+              <RefreshCw
+                className={`h-4 w-4 shrink-0 sm:h-3.5 sm:w-3.5 ${
+                  loading ? 'animate-spin' : ''
+                }`}
+              />
+
+              <span>Atualizar</span>
+            </button>
+          </div>
         </div>
       </div>
 
       {/* Resumo das validações */}
       {totalVerificados > 0 && (
         <div
-          className={`flex items-center justify-between px-4 py-2 rounded-xl border text-xs ${
+          className={`flex flex-col gap-1.5 rounded-xl border px-4 py-2.5 text-xs sm:flex-row sm:items-center sm:justify-between sm:py-2 ${
             isDark
-              ? 'bg-white/5 border-white/10'
-              : 'bg-white border-slate-200'
+              ? 'border-white/10 bg-white/5'
+              : 'border-slate-200 bg-white'
           }`}
         >
           <span
@@ -322,8 +329,8 @@ export default function GestorAuditTable() {
             </strong>
           </span>
 
-          <span className="text-emerald-500 font-semibold flex items-center gap-1">
-            <CheckCircle2 className="h-3.5 w-3.5" />
+          <span className="flex items-center gap-1 font-semibold text-emerald-500">
+            <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
             {totalIntegro} íntegro(s)
           </span>
         </div>
@@ -331,28 +338,28 @@ export default function GestorAuditTable() {
 
       {/* Tabela */}
       <div
-        className={`rounded-2xl border p-4 overflow-x-auto ${
+        className={`w-full min-w-0 overflow-x-auto rounded-2xl border p-3 sm:p-4 ${
           isDark
             ? 'border-white/10 bg-[#0b1624]'
             : 'border-slate-200 bg-white shadow-sm'
         }`}
       >
-        <table className="w-full text-left text-xs">
+        <table className="w-full min-w-[680px] text-left text-xs">
           <thead
-            className={`border-b uppercase tracking-wider text-[10px] ${
+            className={`border-b text-[10px] uppercase tracking-wider ${
               isDark
                 ? 'border-white/10 text-slate-400'
                 : 'border-slate-200 text-slate-500'
             }`}
           >
             <tr>
-              <th className="py-2.5 px-2">ID</th>
-              <th className="px-2">Data / Hora</th>
-              <th className="px-2">Operação</th>
-              <th className="px-2">Entidade</th>
-              <th className="px-2">Autor</th>
-              <th className="px-2">Hash SHA-256</th>
-              <th className="px-2 text-right">Integridade</th>
+              <th className="px-2.5 py-2.5">ID</th>
+              <th className="px-2.5">Data / Hora</th>
+              <th className="px-2.5">Operação</th>
+              <th className="px-2.5">Entidade</th>
+              <th className="px-2.5">Autor</th>
+              <th className="px-2.5">Hash SHA-256</th>
+              <th className="px-2.5 text-right">Integridade</th>
             </tr>
           </thead>
 
@@ -391,7 +398,7 @@ export default function GestorAuditTable() {
                   >
                     {/* ID */}
                     <td
-                      className={`py-3 px-2 font-mono font-bold ${
+                      className={`whitespace-nowrap px-2.5 py-3 font-mono font-bold ${
                         isDark
                           ? 'text-cyan-400'
                           : 'text-cyan-600'
@@ -402,7 +409,7 @@ export default function GestorAuditTable() {
 
                     {/* Data */}
                     <td
-                      className={`px-2 font-mono text-[11px] whitespace-nowrap ${
+                      className={`whitespace-nowrap px-2.5 font-mono text-[11px] ${
                         isDark
                           ? 'text-slate-400'
                           : 'text-slate-500'
@@ -414,12 +421,12 @@ export default function GestorAuditTable() {
                     </td>
 
                     {/* Operação */}
-                    <td className="px-2">
+                    <td className="whitespace-nowrap px-2.5">
                       <span
-                        className={`px-2 py-0.5 rounded-full text-[10px] font-semibold ${
+                        className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
                           isDark
-                            ? 'bg-cyan-500/10 text-cyan-300 border border-cyan-500/20'
-                            : 'bg-cyan-50 text-cyan-700 border border-cyan-200'
+                            ? 'border border-cyan-500/20 bg-cyan-500/10 text-cyan-300'
+                            : 'border border-cyan-200 bg-cyan-50 text-cyan-700'
                         }`}
                       >
                         {ev.tipoOperacao}
@@ -428,7 +435,7 @@ export default function GestorAuditTable() {
 
                     {/* Entidade */}
                     <td
-                      className={`px-2 font-medium ${
+                      className={`whitespace-nowrap px-2.5 font-medium ${
                         isDark
                           ? 'text-white'
                           : 'text-slate-900'
@@ -448,18 +455,19 @@ export default function GestorAuditTable() {
 
                     {/* Autor */}
                     <td
-                      className={`px-2 truncate max-w-[150px] ${
+                      className={`max-w-[150px] truncate px-2.5 ${
                         isDark
                           ? 'text-slate-300'
                           : 'text-slate-600'
                       }`}
+                      title={ev.autor}
                     >
                       {ev.autor}
                     </td>
 
                     {/* Hash */}
                     <td
-                      className={`px-2 font-mono text-[10px] truncate max-w-[180px] ${
+                      className={`max-w-[180px] truncate px-2.5 font-mono text-[10px] ${
                         isDark
                           ? 'text-slate-400'
                           : 'text-slate-500'
@@ -472,31 +480,32 @@ export default function GestorAuditTable() {
                     </td>
 
                     {/* Integridade */}
-                    <td className="px-2 text-right">
+                    <td className="whitespace-nowrap px-2.5 text-right">
                       {status?.checking ? (
-                        <span className="inline-flex items-center gap-1 text-[11px] text-amber-500 font-mono">
+                        <span className="inline-flex items-center gap-1 font-mono text-[11px] text-amber-500">
                           <RefreshCw className="h-3 w-3 animate-spin" />
                           Verificando...
                         </span>
                       ) : status?.valid === true ? (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/20 text-emerald-600 border border-emerald-500/30">
+                        <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/20 px-2 py-0.5 text-[10px] font-semibold text-emerald-600">
                           <ShieldCheck className="h-3 w-3" />
                           Íntegro
                         </span>
                       ) : status?.valid === false ? (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-rose-500/20 text-rose-600 border border-rose-500/30">
+                        <span className="inline-flex items-center gap-1 rounded-full border border-rose-500/30 bg-rose-500/20 px-2 py-0.5 text-[10px] font-semibold text-rose-600">
                           <ShieldAlert className="h-3 w-3" />
                           Adulterado
                         </span>
                       ) : (
                         <button
+                          type="button"
                           onClick={() =>
                             verificarIntegridade(ev.id)
                           }
-                          className={`px-2 py-1 rounded-lg text-[11px] border transition-colors ${
+                          className={`min-h-[36px] rounded-lg border px-2.5 py-1.5 text-[11px] font-medium transition-colors sm:min-h-0 sm:px-2 sm:py-1 ${
                             isDark
-                              ? 'bg-white/5 hover:bg-white/10 text-slate-300 border-white/10'
-                              : 'bg-slate-50 hover:bg-slate-100 text-slate-600 border-slate-200'
+                              ? 'border-white/10 bg-white/5 text-slate-300 hover:bg-white/10'
+                              : 'border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100'
                           }`}
                         >
                           Checar Hash

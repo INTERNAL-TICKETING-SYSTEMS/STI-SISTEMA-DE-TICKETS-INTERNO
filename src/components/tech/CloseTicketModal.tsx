@@ -12,7 +12,7 @@ export const CloseTicketModal: React.FC<CloseTicketModalProps> = ({
   isOpen,
   ticketProtocolo,
   onClose,
-  onConfirm
+  onConfirm,
 }) => {
   const [parecer, setParecer] = useState('');
   const [loading, setLoading] = useState(false);
@@ -20,10 +20,14 @@ export const CloseTicketModal: React.FC<CloseTicketModalProps> = ({
 
   if (!isOpen) return null;
 
+  const trimmedLength = parecer.trim().length;
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (parecer.trim().length < 15) {
-      setErro('O parecer técnico deve conter pelo menos 15 caracteres para conformidade (Regra REG-001).');
+    if (trimmedLength < 15) {
+      setErro(
+        'O parecer técnico deve conter pelo menos 15 caracteres para conformidade (Regra REG-001).'
+      );
       return;
     }
 
@@ -41,40 +45,60 @@ export const CloseTicketModal: React.FC<CloseTicketModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-      <div className="bg-slate-900 border border-slate-700 w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center overflow-x-hidden bg-black/70 p-3 backdrop-blur-sm sm:p-4">
+      <div className="flex max-h-[92dvh] w-full max-w-lg min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-700 bg-slate-900 shadow-2xl animate-in fade-in zoom-in-95 duration-200">
         {/* Cabeçalho */}
-        <div className="px-6 py-4 border-b border-slate-800 flex items-center justify-between bg-slate-950/50">
-          <div className="flex items-center gap-2 text-emerald-400">
-            <ShieldCheck className="w-5 h-5 text-emerald-400" />
-            <h2 className="text-lg font-bold text-white">Encerramento com Parecer Técnico</h2>
+        <div className="flex items-center justify-between gap-3 border-b border-slate-800 bg-slate-950/50 px-4 py-3.5 sm:px-6 sm:py-4">
+          <div className="flex min-w-0 items-center gap-2 text-emerald-400">
+            <ShieldCheck className="h-5 w-5 shrink-0 text-emerald-400" />
+            <h2 className="truncate text-base font-bold text-white sm:text-lg">
+              Encerramento com Parecer Técnico
+            </h2>
           </div>
           <button
+            type="button"
             onClick={onClose}
             disabled={loading}
-            className="text-slate-400 hover:text-white transition p-1 rounded-lg hover:bg-slate-800"
+            aria-label="Fechar modal de encerramento"
+            className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-lg text-slate-400 transition hover:bg-slate-800 hover:text-white disabled:opacity-50"
           >
-            <X className="w-5 h-5" />
+            <X className="h-5 w-5" />
           </button>
         </div>
 
         {/* Formulário */}
-        <form onSubmit={handleSubmit} className="p-6 space-y-4">
-          <div className="p-3 bg-blue-950/40 border border-blue-800/40 rounded-xl text-xs text-blue-200 flex gap-2.5 items-start">
-            <AlertCircle className="w-4 h-4 text-blue-400 shrink-0 mt-0.5" />
-            <div>
-              <span className="font-semibold text-blue-300">Conformidade e Rastreabilidade Forense:</span>
-              <p className="mt-0.5 text-slate-300">
-                O encerramento do chamado <strong className="text-white font-mono">{ticketProtocolo}</strong> será despachado ao microsserviço <strong>DATA-AUDIT</strong> e assinado criptograficamente com hash SHA-256.
+        <form
+          onSubmit={handleSubmit}
+          className="min-w-0 flex-1 space-y-4 overflow-y-auto p-4 sm:p-6"
+        >
+          <div className="flex items-start gap-2.5 rounded-xl border border-blue-800/40 bg-blue-950/40 p-3 text-xs text-blue-200">
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-blue-400" />
+            <div className="min-w-0">
+              <span className="font-semibold text-blue-300">
+                Conformidade e Rastreabilidade Forense:
+              </span>
+              <p className="mt-0.5 break-words leading-relaxed text-slate-300">
+                O encerramento do chamado{' '}
+                <strong className="break-all font-mono text-white">
+                  {ticketProtocolo}
+                </strong>{' '}
+                será despachado ao microsserviço{' '}
+                <strong>DATA-AUDIT</strong> e assinado criptograficamente com
+                hash SHA-256.
               </p>
             </div>
           </div>
 
-          <div>
-            <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
-              Parecer Técnico / Solução Aplicada <span className="text-red-400">*</span>
+          <div className="min-w-0">
+            <label
+              htmlFor="parecer-tecnico"
+              className="mb-2 block text-xs font-semibold uppercase tracking-wider text-slate-300"
+            >
+              Parecer Técnico / Solução Aplicada{' '}
+              <span className="text-red-400">*</span>
             </label>
             <textarea
+              id="parecer-tecnico"
               value={parecer}
               onChange={(e) => {
                 setParecer(e.target.value);
@@ -82,40 +106,46 @@ export const CloseTicketModal: React.FC<CloseTicketModalProps> = ({
               }}
               placeholder="Ex: Conector RJ-45 substituído no ponto de rede 04. Link testado com DHCP operando em 1Gbps full-duplex sem perda de pacotes."
               rows={4}
-              className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500 resize-none transition"
+              className="min-h-[112px] w-full resize-none rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-base text-slate-100 transition placeholder:text-slate-500 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/50 sm:text-sm"
             />
-            <div className="flex justify-between items-center mt-1.5 text-xs text-slate-400">
+            <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
               <span>Mínimo 15 caracteres (Auditoria REG-001)</span>
-              <span className={parecer.length >= 15 ? 'text-emerald-400 font-mono' : 'text-slate-500 font-mono'}>
-                {parecer.length}/15
+              <span
+                className={
+                  trimmedLength >= 15
+                    ? 'font-mono font-semibold text-emerald-400'
+                    : 'font-mono text-slate-500'
+                }
+              >
+                {trimmedLength}/15
               </span>
             </div>
           </div>
 
           {erro && (
-            <div className="p-3 bg-red-950/50 border border-red-800/60 rounded-xl text-xs text-red-300 flex gap-2 items-center">
-              <AlertCircle className="w-4 h-4 text-red-400 shrink-0" />
-              <span>{erro}</span>
+            <div className="flex items-start gap-2 rounded-xl border border-red-800/60 bg-red-950/50 p-3 text-xs text-red-300 sm:items-center">
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-400 sm:mt-0" />
+              <span className="break-words">{erro}</span>
             </div>
           )}
 
           {/* Botões de Ação */}
-          <div className="flex justify-end gap-3 pt-3 border-t border-slate-800">
+          <div className="flex flex-col-reverse gap-2.5 border-t border-slate-800 pt-3 sm:flex-row sm:justify-end sm:gap-3">
             <button
               type="button"
               onClick={onClose}
               disabled={loading}
-              className="px-4 py-2 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800 border border-slate-700 transition"
+              className="min-h-[44px] w-full rounded-xl border border-slate-700 px-4 py-2.5 text-sm font-medium text-slate-300 transition hover:bg-slate-800 disabled:opacity-50 sm:w-auto sm:py-2"
             >
               Cancelar
             </button>
             <button
               type="submit"
-              disabled={loading || parecer.trim().length < 15}
-              className="px-5 py-2 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 disabled:cursor-not-allowed text-white rounded-xl text-sm font-semibold flex items-center gap-2 shadow-lg shadow-emerald-600/20 transition"
+              disabled={loading || trimmedLength < 15}
+              className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-emerald-600/20 transition hover:bg-emerald-500 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto sm:py-2"
             >
-              <CheckCircle2 className="w-4 h-4" />
-              {loading ? 'Auditorando...' : 'Concluir Chamado'}
+              <CheckCircle2 className="h-4 w-4 shrink-0" />
+              <span>{loading ? 'Auditorando...' : 'Concluir Chamado'}</span>
             </button>
           </div>
         </form>

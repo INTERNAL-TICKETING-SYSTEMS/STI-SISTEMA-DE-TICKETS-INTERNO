@@ -1,4 +1,3 @@
-
 import React from 'react';
 import {
   FileText,
@@ -8,10 +7,11 @@ import {
 } from 'lucide-react';
 
 import OfficialReportModal from '@/components/gestor/OfficialReportModal';
+import MemorandoAtividadesModal from '@/components/gestor/MemorandoAtividadesModal';
 import { useGestorTheme } from '@/components/gestor/GestorSidebar';
 import { Ticket } from '@/types';
 
-type ReportType = 'SEMANAL' | 'MENSAL' | 'PATRIMONIO';
+type ReportType = 'SEMANAL' | 'MENSAL' | 'PATRIMONIO' | 'MEMORANDO';
 
 interface GestorRelatoriosProps {
   tickets: Ticket[];
@@ -76,6 +76,17 @@ export default function GestorRelatorios({
         ? 'border border-white/15 bg-white/5 text-white hover:bg-white/10'
         : 'border border-slate-300 bg-slate-100 text-slate-800 hover:bg-slate-200',
     },
+    {
+      type: 'MEMORANDO' as const,
+      title: 'Relatório de Atividades da Gestão de TI',
+      description:
+        'Memorando administrativo com descrição das atividades e Anexo I dos chamados registrados no período.',
+      buttonLabel: 'Gerar Memorando e Anexo em PDF',
+      icon: FileText,
+      buttonClass: isDark
+        ? 'bg-teal-500/15 text-teal-300 hover:bg-teal-500/25'
+        : 'bg-teal-700 text-white hover:bg-teal-800',
+    },
   ];
 
   const abrirRelatorio = (type: ReportType) => {
@@ -84,10 +95,10 @@ export default function GestorRelatorios({
   };
 
   return (
-    <div className="space-y-5">
-      <div className="flex items-center gap-3">
+    <div className="w-full space-y-5 overflow-x-hidden">
+      <div className="flex items-start gap-3 sm:items-center">
         <div
-          className={`flex h-11 w-11 items-center justify-center rounded-xl ${isDark
+          className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${isDark
               ? 'bg-cyan-500/10 text-cyan-400'
               : 'bg-cyan-100 text-cyan-700'
             }`}
@@ -95,12 +106,12 @@ export default function GestorRelatorios({
           <FileText className="h-5 w-5" />
         </div>
 
-        <div>
-          <h2 className={`text-xl font-bold ${titleClass}`}>
+        <div className="min-w-0">
+          <h2 className={`text-lg font-bold sm:text-xl ${titleClass}`}>
             Central de Relatórios Oficiais
           </h2>
 
-          <p className={`text-xs ${descriptionClass}`}>
+          <p className={`mt-0.5 text-xs sm:text-sm ${descriptionClass}`}>
             Emissão de relatórios consolidados em PDF e CSV.
           </p>
         </div>
@@ -113,10 +124,10 @@ export default function GestorRelatorios({
           return (
             <section
               key={report.type}
-              className={`flex flex-col rounded-2xl border p-5 ${panelClass}`}
+              className={`flex min-w-0 flex-col rounded-2xl border p-4 shadow-sm sm:p-5 ${panelClass}`}
             >
               <div
-                className={`mb-4 flex h-10 w-10 items-center justify-center rounded-xl ${isDark
+                className={`mb-4 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${isDark
                     ? 'bg-white/5 text-cyan-300'
                     : 'bg-slate-100 text-cyan-700'
                   }`}
@@ -124,12 +135,12 @@ export default function GestorRelatorios({
                 <Icon className="h-5 w-5" />
               </div>
 
-              <h3 className={`text-sm font-bold ${titleClass}`}>
+              <h3 className={`break-words text-sm font-bold sm:text-base ${titleClass}`}>
                 {report.title}
               </h3>
 
               <p
-                className={`mt-2 flex-1 text-xs leading-relaxed ${descriptionClass}`}
+                className={`mt-2 flex-1 break-words text-xs leading-relaxed sm:text-sm ${descriptionClass}`}
               >
                 {report.description}
               </p>
@@ -137,7 +148,7 @@ export default function GestorRelatorios({
               <button
                 type="button"
                 onClick={() => abrirRelatorio(report.type)}
-                className={`mt-5 w-full cursor-pointer rounded-xl px-4 py-2.5 text-xs font-bold ${report.buttonClass}`}
+                className={`mt-5 flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-xl px-4 py-2.5 text-center text-xs font-bold transition-colors sm:text-sm ${report.buttonClass}`}
               >
                 {report.buttonLabel}
               </button>
@@ -147,9 +158,16 @@ export default function GestorRelatorios({
       </div>
 
       <OfficialReportModal
-        isOpen={reportModalOpen}
+        isOpen={reportModalOpen && selectedReportType !== 'MEMORANDO'}
         onClose={() => onReportModalOpenChange(false)}
-        type={selectedReportType}
+        type={selectedReportType === 'MEMORANDO' ? 'SEMANAL' : selectedReportType}
+        tickets={tickets}
+        gestorName={gestorName}
+      />
+
+      <MemorandoAtividadesModal
+        isOpen={reportModalOpen && selectedReportType === 'MEMORANDO'}
+        onClose={() => onReportModalOpenChange(false)}
         tickets={tickets}
         gestorName={gestorName}
       />

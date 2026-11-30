@@ -42,6 +42,10 @@ type AuthScreen = 'login' | 'register';
 
 const TECH_DEFAULT_PASSWORD = '.\\ati@!#$%2020';
 
+function shouldStartSidebarHidden(): boolean {
+  return typeof window !== 'undefined' && window.innerWidth < 1024;
+}
+
 const knownAccounts: Record<string, { role: UserRole; user: User; defaultPassword?: string; requireStrictPassword?: boolean }> = {
   'servidor@sti.chamados.com': {
     role: 'usuario',
@@ -342,7 +346,9 @@ function mapChamadoApiToTicket(chamado: any, existing?: Ticket): Ticket {
 
 export default function App() {
   const [authScreen, setAuthScreen] = useState<AuthScreen>('login');
-  const [sidebarHidden, setSidebarHidden] = useState(false);
+  const [sidebarHidden, setSidebarHidden] = useState<boolean>(() =>
+    shouldStartSidebarHidden(),
+  );
 
   const [authed, setAuthed] = useState(() => {
     return sessionStorage.getItem('sti_authed') === 'true';
@@ -427,7 +433,7 @@ export default function App() {
   });
 
   const [reportModalOpen, setReportModalOpen] = useState(false);
-  const [selectedReportType, setSelectedReportType] = useState<'SEMANAL' | 'MENSAL' | 'PATRIMONIO'>('SEMANAL');
+  const [selectedReportType, setSelectedReportType] = useState<'SEMANAL' | 'MENSAL' | 'PATRIMONIO' | 'MEMORANDO'>('SEMANAL');
 
   useEffect(() => {
     if (authed) {
@@ -455,6 +461,7 @@ export default function App() {
     setActiveUser(userWithRole);
     setRole(nextRole);
     setAuthed(true);
+    setSidebarHidden(shouldStartSidebarHidden());
 
     if (nextRole === 'usuario') {
       setUserView({ page: 'inicio' });
@@ -473,6 +480,9 @@ export default function App() {
   const handleSwitchRole = (newRole: UserRole) => {
     setRole(newRole);
     setActiveUser((prev) => ({ ...prev, userRole: newRole }));
+    if (shouldStartSidebarHidden()) {
+      setSidebarHidden(true);
+    }
     if (newRole === 'usuario') setUserView({ page: 'inicio' });
     if (newRole === 'tecnico') setTechView({ page: 'tech-inicio' });
     if (newRole === 'gestor') setGestorView('gestor-dashboard');
@@ -480,7 +490,6 @@ export default function App() {
 
   const [tickets, setTickets] = useState<Ticket[]>(mockTickets);
 
-  // Sem N+1: carrega apenas os chamados no escopo do usuário; mensagens são carregadas sob demanda
   const sincronizarChamados = useCallback(async () => {
     const chamados = await listarChamados(role, activeUser?.email);
     setTickets((prev) => {
@@ -1398,7 +1407,7 @@ export default function App() {
         : null;
 
     return (
-      <div className={`flex h-screen ${getThemeBackground()}`}>
+      <div className={`flex min-h-dvh w-full overflow-x-hidden ${getThemeBackground()}`}>
         <Sidebar
           current={userView.page === 'ticket-detail' ? 'meus-chamados' : userView.page}
           onNavigate={navigate}
@@ -1472,7 +1481,7 @@ export default function App() {
         : null;
 
     return (
-      <div className="flex h-screen">
+      <div className="flex min-h-dvh w-full overflow-x-hidden">
         <TechSidebar
           current={
             techView.page === 'tech-ticket-detail'
@@ -1567,7 +1576,7 @@ export default function App() {
 
   if (role === 'gestor') {
     return (
-      <div className={`flex min-h-screen ${getThemeBackground()}`}>
+      <div className={`flex min-h-dvh w-full overflow-x-hidden ${getThemeBackground()}`}>
         <GestorSidebar
           current={gestorView}
           onNavigate={(page: GestorPage) => setGestorView(page)}
