@@ -207,11 +207,9 @@ export default function TechTicketDetail({
   useEffect(() => {
     const fetchAudit = async () => {
       try {
-        const protocolo = ticket.protocol || ticket.id;
-
         const events = await dataAuditService.buscarPorEntidade(
-          'CHAMADOS',
-          protocolo
+          'CHAMADO',
+          ticket.id
         );
 
         if (events && events.length > 0) {
@@ -225,13 +223,13 @@ export default function TechTicketDetail({
       }
     };
 
-    if (ticket.status === 'resolvido') {
+    if (ticket.status === 'resolvido' || ticket.status === 'fechado') {
       fetchAudit();
     } else {
       setForensicEvent(null);
       setIntegrityStatus(null);
     }
-  }, [ticket.status, ticket.protocol, ticket.id]);
+  }, [ticket.status, ticket.id]);
 
   const handleCheckForensic = async () => {
     if (!forensicEvent) return;
@@ -314,6 +312,10 @@ export default function TechTicketDetail({
   };
 
   const canChangeStatus = ticket.status !== 'fechado';
+
+  const isForensicValid =
+    integrityStatus?.statusIntegridade === 'VALIDO' ||
+    (integrityStatus?.statusIntegridade as string) === 'INTEGRO';
 
   const colors = {
     card: isDark
@@ -1060,7 +1062,7 @@ export default function TechTicketDetail({
                   </div>
                 )}
 
-                {ticket.status === 'resolvido' && (
+                {(ticket.status === 'resolvido' || ticket.status === 'fechado') && (
                   <div
                     className={`mt-6 rounded-xl border p-4 shadow-lg ${isDark
                       ? 'border-slate-700 bg-slate-900/80'
@@ -1113,7 +1115,7 @@ export default function TechTicketDetail({
                         <div className="flex flex-wrap items-center gap-3">
                           {integrityStatus && (
                             <span
-                              className={`flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-semibold ${integrityStatus.statusIntegridade === 'VALIDO'
+                              className={`flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-semibold ${isForensicValid
                                 ? isDark
                                   ? 'border-emerald-500/30 bg-emerald-500/20 text-emerald-300'
                                   : 'border-emerald-200 bg-emerald-50 text-emerald-700'
@@ -1122,7 +1124,7 @@ export default function TechTicketDetail({
                                   : 'border-red-200 bg-red-50 text-red-700'
                                 }`}
                             >
-                              {integrityStatus.statusIntegridade === 'VALIDO'
+                              {isForensicValid
                                 ? '✅ Integridade Verificada'
                                 : '❌ Adulteração Detectada'}
                             </span>
@@ -1167,7 +1169,7 @@ export default function TechTicketDetail({
 
                 {ticket.status === 'fechado' && (
                   <div
-                    className={`rounded-lg px-4 py-3 text-center text-sm ${isDark
+                    className={`mt-4 rounded-lg px-4 py-3 text-center text-sm ${isDark
                       ? 'bg-slate-800/70 text-slate-400'
                       : 'bg-slate-50 text-slate-500'
                       }`}

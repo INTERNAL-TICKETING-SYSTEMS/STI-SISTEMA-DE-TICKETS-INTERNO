@@ -1010,18 +1010,6 @@ export default function App() {
     }
   };
 
-  const handlePrintReport = (tipoRelatorio: string) => {
-    registrarAuditoria({
-      entidade: 'RELATORIO',
-      idEntidade: tipoRelatorio.toUpperCase().replace(/\s+/g, '_'),
-      tipoOperacao: 'EMISSAO_RELATORIO',
-      autor: activeUser?.email || 'gestor@sti.chamados.com',
-      estadoAtual: { relatorio: tipoRelatorio, impressoEm: new Date().toISOString() },
-      metadados: { formato: 'PDF_PRINT', solicitante: activeUser?.name || 'Gestor' }
-    }).catch(err => console.error('[Auditoria] Falha ao registrar emissão de relatório:', err));
-    window.print();
-  };
-
   const handleTechMessage = async (
     id: string,
     message: string,
@@ -1170,6 +1158,7 @@ export default function App() {
 
   const handleChangeStatus = async (id: string, status: TicketStatus) => {
     const now = new Date().toISOString();
+    const targetTicket = tickets.find((t) => t.id === id);
 
     try {
       await atualizarChamado(Number(id), { status });
@@ -1197,11 +1186,18 @@ export default function App() {
       registrarAuditoria({
         entidade: 'CHAMADO',
         idEntidade: id,
-        tipoOperacao: 'ATUALIZACAO_STATUS',
+        tipoOperacao: status === 'fechado' ? 'FECHAMENTO' : 'ATUALIZACAO_STATUS',
         autor: activeUser?.email || 'tecnico@sti.chamados.com',
-        estadoAtual: { status },
+        estadoAnterior: { status: targetTicket?.status || null },
+        estadoAtual: {
+          status,
+          solucao: targetTicket?.solution || null,
+        },
         metadados: {
-          acao: 'Mudança manual de status pelo técnico',
+          acao:
+            status === 'fechado'
+              ? 'Fechamento administrativo do chamado pelo técnico'
+              : 'Mudança manual de status pelo técnico',
         },
       }).catch((err) =>
         console.error(
