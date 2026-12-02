@@ -335,7 +335,7 @@ export default function Login({
   };
 
   const inputClassName = `
-  min-h-12 h-12 sm:h-14 w-full rounded-xl border px-4 pl-12 text-base
+  min-h-12 h-12 sm:h-14 w-full rounded-xl border px-4 !pl-12 text-base
   outline-none transition-all duration-200
   ${inputBackground} ${inputText} ${inputBorder}
   ${inputPlaceholder}
@@ -562,7 +562,7 @@ export default function Login({
                       onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
                         setSenha(e.target.value)
                       }
-                      className={`${inputClassName} pr-12`}
+                      className={`${inputClassName} !pr-12`}
                     />
 
                     <button
