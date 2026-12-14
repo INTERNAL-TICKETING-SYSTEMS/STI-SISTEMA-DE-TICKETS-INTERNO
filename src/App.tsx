@@ -1,7 +1,7 @@
 import { AuditCompliancePanel } from './components/tech/AuditCompliancePanel';
 
 import GestorAuditTable from '@/components/gestor/GestorAuditTable';
-
+import AccessibilityPanel from '@/components/AccessibilityPanel';
 import {
   assinarEventosChamados,
   atualizarChamado,
@@ -533,13 +533,13 @@ export default function App() {
           createdAt: m.criado_em,
           attachments: m.imagem_url
             ? [
-                {
-                  name: m.imagem_url.split('/').pop() || 'imagem',
-                  type: 'image/*',
-                  size: 0,
-                  url: m.imagem_url,
-                } as any,
-              ]
+              {
+                name: m.imagem_url.split('/').pop() || 'imagem',
+                type: 'image/*',
+                size: 0,
+                url: m.imagem_url,
+              } as any,
+            ]
             : [],
         });
       });
@@ -548,11 +548,11 @@ export default function App() {
         prev.map((t) =>
           t.id === chamadoId
             ? {
-                ...t,
-                updates: updatesList,
-                internalNotes: notesList,
-                attachments: Array.from(new Set([...t.attachments, ...attachmentsList])),
-              }
+              ...t,
+              updates: updatesList,
+              internalNotes: notesList,
+              attachments: Array.from(new Set([...t.attachments, ...attachmentsList])),
+            }
             : t
         )
       );
@@ -744,7 +744,7 @@ export default function App() {
           remetenteEmail: activeUser.email,
           mensagem: `Anexo enviado na abertura: ${file.name}`,
           imagemUrl: url,
-        }).catch(() => {});
+        }).catch(() => { });
       }
     }
 
@@ -861,13 +861,13 @@ export default function App() {
                   replyToId,
                   attachments: imagemUrl
                     ? [
-                        {
-                          name: imagemUrl.split('/').pop() || 'imagem',
-                          type: 'image/*',
-                          size: 0,
-                          url: imagemUrl,
-                        } as any,
-                      ]
+                      {
+                        name: imagemUrl.split('/').pop() || 'imagem',
+                        type: 'image/*',
+                        size: 0,
+                        url: imagemUrl,
+                      } as any,
+                    ]
                     : [],
                 },
               ],
@@ -963,7 +963,7 @@ export default function App() {
       await enviarMensagemChamado(id, {
         remetenteEmail: activeUser.email,
         mensagem: logMsg,
-      }).catch(() => {});
+      }).catch(() => { });
 
       setTickets((prev) =>
         prev.map((t) => {
@@ -1043,14 +1043,14 @@ export default function App() {
 
       const anexosFinais: MessageAttachment[] = imagemUrl
         ? [
-            ...attachments,
-            {
-              name: imagemUrl.split('/').pop() || 'imagem',
-              type: 'image/*',
-              size: 0,
-              url: imagemUrl,
-            } as any,
-          ]
+          ...attachments,
+          {
+            name: imagemUrl.split('/').pop() || 'imagem',
+            type: 'image/*',
+            size: 0,
+            url: imagemUrl,
+          } as any,
+        ]
         : attachments;
 
       setTickets((prev) =>
@@ -1238,7 +1238,7 @@ export default function App() {
       await enviarMensagemChamado(id, {
         remetenteEmail: activeUser.email,
         mensagem: msgSolucao,
-      }).catch(() => {});
+      }).catch(() => { });
 
       setTickets((prev) =>
         prev.map((t) =>
@@ -1299,7 +1299,7 @@ export default function App() {
       await enviarMensagemChamado(id, {
         remetenteEmail: activeUser.email,
         mensagem: msgAvaliacao,
-      }).catch(() => {});
+      }).catch(() => { });
 
       await criarFeedback({
         chamadoId: id,
@@ -1307,7 +1307,7 @@ export default function App() {
         tipo: 'AVALIACAO_CHAMADO',
         comentario: comment || `Avaliação do chamado #${id}: ${rating}/5`,
         nota: rating,
-      }).catch(() => {});
+      }).catch(() => { });
 
       setTickets((prev) =>
         prev.map((t) => {
@@ -1385,14 +1385,22 @@ export default function App() {
 
   if (!authed) {
     if (authScreen === 'register') {
-      return <Register onBackToLogin={() => setAuthScreen('login')} />;
+      return (
+        <>
+          <Register onBackToLogin={() => setAuthScreen('login')} />
+          <AccessibilityPanel />
+        </>
+      );
     }
 
     return (
-      <Login
-        onLogin={handleLogin}
-        onGoToRegister={() => setAuthScreen('register')}
-      />
+      <>
+        <Login
+          onLogin={handleLogin}
+          onGoToRegister={() => setAuthScreen('register')}
+        />
+        <AccessibilityPanel />
+      </>
     );
   }
 
@@ -1466,6 +1474,7 @@ export default function App() {
             />
           )}
         </PageContainer>
+        <AccessibilityPanel />
       </div>
     );
   }
@@ -1570,6 +1579,7 @@ export default function App() {
             />
           )}
         </TechPageContainer>
+        <AccessibilityPanel />
       </div>
     );
   }
@@ -1626,6 +1636,7 @@ export default function App() {
             />
           )}
         </GestorPageContainer>
+        <AccessibilityPanel />
       </div>
     );
   }
