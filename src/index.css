@@ -219,3 +219,627 @@ html.theme-switching aside::after {
     animation: none;
   }
 }
+
+
+/* =========================================
+   STI - PAINEL DE ACESSIBILIDADE
+========================================= */
+
+.sti-accessibility-widget {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 9999;
+  font-family: inherit;
+}
+
+.sti-accessibility-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  background: #087f8c;
+  color: #ffffff;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 25%);
+}
+
+.sti-accessibility-trigger:hover {
+  background: #066672;
+}
+
+.sti-accessibility-panel {
+  position: absolute;
+  right: 0;
+  bottom: 66px;
+  width: min(340px, calc(100vw - 32px));
+  max-height: min(560px, calc(100dvh - 110px));
+  overflow-y: auto;
+  padding: 18px;
+  border: 1px solid #cbd5e1;
+  border-radius: 16px;
+  background: #ffffff;
+  color: #172033;
+  box-shadow: 0 12px 36px rgb(0 0 0 / 22%);
+}
+
+.sti-accessibility-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.sti-accessibility-header h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.sti-accessibility-header p {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: #475569;
+}
+
+.sti-accessibility-header button,
+.sti-accessibility-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  min-height: 40px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #f8fafc;
+  color: #172033;
+  cursor: pointer;
+}
+
+.sti-accessibility-content {
+  display: grid;
+  gap: 18px;
+  padding: 18px 0;
+}
+
+.sti-accessibility-group h3 {
+  margin: 0 0 10px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.sti-accessibility-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sti-accessibility-actions span {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.sti-accessibility-actions button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.sti-accessibility-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 46px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.sti-accessibility-option span {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.sti-accessibility-option input {
+  width: 20px;
+  height: 20px;
+  accent-color: #087f8c;
+  cursor: pointer;
+}
+
+.sti-accessibility-footer {
+  padding-top: 14px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.sti-accessibility-footer button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  background: #f8fafc;
+  color: #172033;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Tema escuro do painel */
+
+html[data-theme='dark'] .sti-accessibility-panel {
+  border-color: #475569;
+  background: #101e30;
+  color: #f1f5f9;
+}
+
+html[data-theme='dark'] .sti-accessibility-header {
+  border-color: #475569;
+}
+
+html[data-theme='dark'] .sti-accessibility-header p {
+  color: #cbd5e1;
+}
+
+html[data-theme='dark'] .sti-accessibility-header button,
+html[data-theme='dark'] .sti-accessibility-actions button,
+html[data-theme='dark'] .sti-accessibility-footer button {
+  border-color: #475569;
+  background: #1e293b;
+  color: #f1f5f9;
+}
+
+html[data-theme='dark'] .sti-accessibility-footer {
+  border-color: #475569;
+}
+
+/* Ampliação do texto */
+
+html[data-font-scale='large'] {
+  font-size: 112.5%;
+}
+
+html[data-font-scale='extra-large'] {
+  font-size: 125%;
+}
+
+/* Alto contraste */
+
+
+/* =========================================
+   ALTO CONTRASTE — ACESSIBILIDADE
+========================================= */
+
+html[data-high-contrast='true'] {
+  color-scheme: dark;
+  background: #000000 !important;
+  color: #ffffff !important;
+}
+
+html[data-high-contrast='true'] body,
+html[data-high-contrast='true'] #root {
+  background: #000000 !important;
+  color: #ffffff !important;
+}
+
+/* Cartões e superfícies claras */
+html[data-high-contrast='true'] :is([class~='bg-white'],
+  [class~='bg-slate-50'],
+  [class~='bg-slate-100'],
+  [class~='bg-gray-50'],
+  [class~='bg-gray-100']) {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border-color: #ffffff !important;
+}
+
+/* Textos em alto contraste */
+html[data-high-contrast='true'] :is(
+  [class~='text-slate-100'],
+  [class~='text-slate-900'],
+  [class~='text-slate-800'],
+  [class~='text-slate-700'],
+  [class~='text-slate-600'],
+  [class~='text-slate-500'],
+  [class~='text-slate-400'],
+  [class~='text-gray-900'],
+  [class~='text-gray-800'],
+  [class~='text-gray-700'],
+  [class~='text-gray-600'],
+  [class~='text-gray-500'],
+  [class~='text-gray-400'],
+  [class~='text-sti-navy-800'],
+  [class~='text-sti-navy-700'],
+  [class~='text-sti-navy-600']
+) {
+  color: #ffffff !important;
+}
+
+/* Bordas */
+html[data-high-contrast='true'] :is([class~='border'],
+  [class~='border-gray-100'],
+  [class~='border-gray-200'],
+  [class~='border-slate-100'],
+  [class~='border-slate-200']) {
+  border-color: #ffffff !important;
+}
+
+/* Campos de formulário */
+html[data-high-contrast='true'] :is(input,
+  textarea,
+  select) {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border: 2px solid #ffffff !important;
+}
+
+html[data-high-contrast='true'] input::placeholder,
+html[data-high-contrast='true'] textarea::placeholder {
+  color: #cccccc !important;
+  opacity: 1;
+}
+
+/* Textos secundários em alto contraste */
+html[data-high-contrast='true'] :is([class~='text-slate-400'],
+  [class~='text-slate-500'],
+  [class~='text-gray-400'],
+  [class~='text-gray-500']) {
+  color: #ffffff !important;
+}
+
+/* Links */
+html[data-high-contrast='true'] a {
+  color: #00ffff !important;
+  text-decoration: underline;
+}
+
+/* Foco visível */
+html[data-high-contrast='true'] :focus-visible {
+  outline: 3px solid #ffff00 !important;
+  outline-offset: 4px !important;
+}
+
+/* Preserva imagens, logotipo e gráficos */
+html[data-high-contrast='true'] img,
+html[data-high-contrast='true'] canvas,
+html[data-high-contrast='true'] svg {
+  filter: none !important;
+}
+
+
+/* Equipe de plantão — alto contraste */
+html[data-high-contrast='true'] :is(
+  [class~='bg-cyan-50/80'],
+  [class~='bg-cyan-500/[0.08]'],
+  [class~='bg-slate-50'],
+  [class~='bg-slate-100']
+) {
+  background-color: #000000 !important;
+  border-color: #ffffff !important;
+}
+
+/* Feedbacks e demandas — etiquetas e ícones em alto contraste */
+html[data-high-contrast='true'] :is(
+  [class~='bg-red-50'],
+  [class~='bg-red-500/10'],
+  [class~='bg-amber-50'],
+  [class~='bg-amber-500/10'],
+  [class~='bg-violet-50'],
+  [class~='bg-violet-500/10']
+) {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border-color: #ffffff !important;
+}
+
+html[data-high-contrast='true'] :is(
+  [class~='text-red-700'],
+  [class~='text-red-300'],
+  [class~='text-amber-700'],
+  [class~='text-amber-300'],
+  [class~='text-violet-700'],
+  [class~='text-violet-300']
+) {
+  color: #ffffff !important;
+}
+
+html[data-high-contrast='true'] :is(
+  [class~='border-red-200'],
+  [class~='border-red-500/20'],
+  [class~='border-amber-200'],
+  [class~='border-amber-500/20'],
+  [class~='border-violet-200'],
+  [class~='border-violet-500/20']
+) {
+  border-color: #ffffff !important;
+}
+
+/* Nomes e disponibilidade dos técnicos */
+html[data-high-contrast='true'] :is(
+  [class~='text-cyan-300'],
+  [class~='text-cyan-800'],
+  [class~='text-emerald-400/80'],
+  [class~='text-emerald-600'],
+  [class~='text-slate-300'],
+  [class~='text-slate-200']
+) {
+  color: #ffffff !important;
+}
+
+/* Bordas dos técnicos selecionados */
+html[data-high-contrast='true'] :is(
+  [class~='border-cyan-500/25'],
+  [class~='border-cyan-200'],
+  [class~='border-transparent']
+) {
+  border-color: #ffffff !important;
+}
+
+
+/* =========================================
+   SIDEBAR DO GESTOR — ALTO CONTRASTE
+========================================= */
+
+html[data-high-contrast='true'] [data-accessibility='gestor-sidebar'] {
+  background: #000000 !important;
+  color: #ffffff !important;
+  border-color: #ffffff !important;
+}
+
+/* Textos da navegação e rodapé */
+html[data-high-contrast='true'] [data-accessibility='gestor-sidebar'] :is(
+  [class~='text-slate-200'],
+  [class~='text-slate-300'],
+  [class~='text-slate-400'],
+  [class~='text-slate-500'],
+  [class~='text-slate-600'],
+  [class~='text-slate-700'],
+  [class~='text-slate-800'],
+  [class~='text-cyan-300'],
+  [class~='text-cyan-500'],
+  [class~='text-amber-300'],
+  [class~='text-amber-500']
+) {
+  color: #ffffff !important;
+}
+
+/* Fundos dos controles e cartões */
+html[data-high-contrast='true'] [data-accessibility='gestor-sidebar'] :is(
+  [class~='bg-white'],
+  [class~='bg-slate-50'],
+  [class~='bg-slate-100'],
+  [class~='bg-cyan-50'],
+  [class~='bg-cyan-950/40'],
+  [class~='bg-slate-900/60'],
+  [class~='bg-black/20']
+) {
+  background: #000000 !important;
+  border-color: #ffffff !important;
+}
+
+/* Bordas e divisórias */
+html[data-high-contrast='true'] [data-accessibility='gestor-sidebar'] :is(
+  [class~='border'],
+  [class~='border-slate-200'],
+  [class~='border-white/5'],
+  [class~='border-white/10'],
+  [class~='border-cyan-200'],
+  [class~='border-cyan-500/30']
+) {
+  border-color: #ffffff !important;
+}
+
+/* Item selecionado — mantém destaque com contraste */
+html[data-high-contrast='true'] [data-accessibility='gestor-sidebar'] button[class*='bg-[#00A896]'] {
+  background: #005f56 !important;
+  color: #ffffff !important;
+  border: 2px solid #ffffff !important;
+}
+
+/* Foco visível */
+html[data-high-contrast='true'] [data-accessibility='gestor-sidebar'] :focus-visible {
+  outline: 3px solid #ffff00 !important;
+  outline-offset: 3px !important;
+}
+
+
+/* Alternância de perfil — sidebar do gestor */
+html[data-high-contrast='true']
+[data-accessibility='gestor-sidebar']
+button[class*='bg-gradient-to-r'] {
+  background-color: #000000 !important;
+  background-image: none !important;
+  border: 2px solid #ffffff !important;
+  color: #ffffff !important;
+}
+
+/* Ícones da alternância de perfil */
+html[data-high-contrast='true']
+[data-accessibility='gestor-sidebar']
+button[class*='bg-gradient-to-r'] svg {
+  color: #ffffff !important;
+}
+
+/* =========================================
+   EQUIPE DE PLANTÃO — ALTO CONTRASTE
+========================================= */
+
+html[data-high-contrast='true'] .group:has([class~='text-cyan-300']),
+html[data-high-contrast='true'] .group:has([class~='text-cyan-800']),
+html[data-high-contrast='true'] .group:has([class~='text-slate-300']) {
+  background-color: #000000 !important;
+  border-color: #ffffff !important;
+}
+
+/* Cartões da equipe */
+html[data-high-contrast='true'] [class~='bg-white/[0.025]'],
+html[data-high-contrast='true'] [class~='bg-white/[0.05]'],
+html[data-high-contrast='true'] [class~='bg-cyan-500/[0.08]'],
+html[data-high-contrast='true'] [class~='bg-cyan-50/80'] {
+  background-color: #000000 !important;
+  border-color: #ffffff !important;
+}
+
+/* Nomes, disponibilidade e contadores */
+html[data-high-contrast='true'] :is(
+  [class~='text-cyan-300'],
+  [class~='text-cyan-800'],
+  [class~='text-emerald-400/80'],
+  [class~='text-emerald-600'],
+  [class~='text-slate-300'],
+  [class~='text-slate-400'],
+  [class~='text-slate-500'],
+  [class~='text-slate-600']
+) {
+  color: #ffffff !important;
+}
+
+/* Avatar dos técnicos */
+html[data-high-contrast='true'] :is(
+  [class~='bg-slate-700/80'],
+  [class~='bg-slate-200']
+) {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border: 1px solid #ffffff !important;
+}
+
+/* Indicadores de disponibilidade */
+html[data-high-contrast='true'] [class~='bg-emerald-400'],
+html[data-high-contrast='true'] [class~='bg-slate-400'] {
+  outline: 1px solid #ffffff;
+}
+
+/* Redução de animações escolhida pelo usuário */
+
+html[data-reduced-motion='true'] *,
+html[data-reduced-motion='true'] *::before,
+html[data-reduced-motion='true'] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+/* Interface simplificada */
+
+html[data-simplified='true'] .dashboard-enter,
+html[data-simplified='true'] .dashboard-card-1,
+html[data-simplified='true'] .dashboard-card-2,
+html[data-simplified='true'] .dashboard-card-3,
+html[data-simplified='true'] .dashboard-card-4 {
+  animation: none !important;
+}
+
+html[data-simplified='true'] .sti-accessibility-panel {
+  box-shadow: none;
+}
+
+/* Foco visível para navegação por teclado */
+
+:where(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid #0f766e;
+  outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+  .sti-accessibility-widget {
+    right: 14px;
+    bottom: 14px;
+  }
+
+  .sti-accessibility-panel {
+    right: -2px;
+  }
+}
+
+/* Cartões da Sidebar em alto contraste */
+html[data-high-contrast='true'] :is(
+  [class~='bg-teal-50'],
+  [class~='bg-amber-50'],
+  [class~='bg-amber-100']
+) {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border-color: #ffffff !important;
+}
+
+/* Textos e ações dos cartões */
+html[data-high-contrast='true'] :is(
+  [class~='text-teal-700'],
+  [class~='text-teal-900'],
+  [class~='text-amber-700'],
+  [class~='text-amber-800'],
+  [class~='text-amber-400']
+) {
+  color: #ffffff !important;
+}
+
+/* Ícones dos cartões */
+html[data-high-contrast='true'] :is(
+  [class~='bg-amber-100'],
+  [class~='bg-white']
+) {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+}
+
+/* Acesso Executivo em alto contraste */
+html[data-high-contrast='true'] :is(
+  [class~='text-amber-200/70'],
+  [class~='text-amber-300'],
+  [class~='text-amber-400'],
+  [class~='text-amber-600'],
+  [class~='text-amber-700'],
+  [class~='text-amber-700/70']
+) {
+  color: #ffffff !important;
+}
+
+/* Corrige fundos claros ao passar o mouse no alto contraste */
+html[data-high-contrast='true'] [class~='hover:bg-slate-50']:hover,
+html[data-high-contrast='true'] [class~='hover:bg-slate-100']:hover {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+}
+
+/* Mantém os textos legíveis durante o hover */
+html[data-high-contrast='true'] [class~='hover:bg-slate-50']:hover *,
+html[data-high-contrast='true'] [class~='hover:bg-slate-100']:hover * {
+  color: #ffffff !important;
+}
+
+/* =========================================
+   LOGIN — ALTO CONTRASTE
+========================================= */
+
+html[data-high-contrast='true'] #root section[class*='md:w-[42%]'] {
+  background: #000000 !important;
+  color: #ffffff !important;
+}
+
+html[data-high-contrast='true'] #root section[class*='md:w-[42%]'] > div {
+  color: #ffffff !important;
+}
+
+html[data-high-contrast='true'] #root section[class*='md:w-[42%]'] > div:nth-child(2) {
+  background: rgba(0, 0, 0, 0.45) !important;
+  background-image: none !important;
+}
+
+html[data-high-contrast='true'] #root section[class*='md:w-[42%]'] p,
+html[data-high-contrast='true'] #root section[class*='md:w-[42%]'] span {
+  color: #ffffff !important;
+}
+
+/* Login — título legível em alto contraste */
+html[data-high-contrast='true'] #root h1 {
+  color: #ffffff !important;
+}

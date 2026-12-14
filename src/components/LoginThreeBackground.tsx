@@ -159,9 +159,14 @@ export default function LoginThreeBackground({
 
     scene.add(new THREE.Points(particleGeometry, particleMaterial));
 
-    const reducedMotion = window.matchMedia(
+
+    const motionQuery = window.matchMedia(
       '(prefers-reduced-motion: reduce)',
-    ).matches;
+    );
+
+    let reducedMotion =
+      motionQuery.matches ||
+      document.documentElement.dataset.reducedMotion === 'true';
 
     let frameId = 0;
     let progress = 0.05;
@@ -170,28 +175,59 @@ export default function LoginThreeBackground({
       renderer.render(scene, camera);
     };
 
+    const renderStatic = () => {
+      const point = curve.getPointAt(0.5);
+      core.position.copy(point);
+      halo.position.copy(point);
+      render();
+    };
+
     const animate = () => {
+      if (reducedMotion) return;
+
       frameId = requestAnimationFrame(animate);
 
-      if (!reducedMotion) {
-        // Movimento contínuo da esquerda para a direita.
-        progress += 0.0014;
-        if (progress >= 1) progress = 0;
+      progress += 0.0014;
+      if (progress >= 1) progress = 0;
 
-        const point = curve.getPointAt(progress);
-        core.position.copy(point);
-        halo.position.copy(point);
-      } else {
-        const point = curve.getPointAt(0.5);
-        core.position.copy(point);
-        halo.position.copy(point);
-      }
+      const point = curve.getPointAt(progress);
+      core.position.copy(point);
+      halo.position.copy(point);
 
       render();
     };
 
+    const updateMotionPreference = () => {
+      const shouldReduce =
+        motionQuery.matches ||
+        document.documentElement.dataset.reducedMotion === 'true';
+
+      if (shouldReduce === reducedMotion) return;
+
+      reducedMotion = shouldReduce;
+
+      if (reducedMotion) {
+        cancelAnimationFrame(frameId);
+        renderStatic();
+      } else {
+        animate();
+      }
+    };
+
+    const motionObserver = new MutationObserver(
+      updateMotionPreference,
+    );
+
+    motionObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-reduced-motion'],
+    });
+
+    motionQuery.addEventListener('change', updateMotionPreference);
+
     const applySize = (width: number, height: number) => {
       if (!width || !height) return;
+
       renderer.setPixelRatio(getPixelRatio(width));
       updateCameraFraming(width, height);
       renderer.setSize(width, height);
@@ -209,11 +245,18 @@ export default function LoginThreeBackground({
       container.clientHeight || 600,
     );
 
-    animate();
+    if (reducedMotion) {
+      renderStatic();
+    } else {
+      animate();
+    }
+
 
     return () => {
       cancelAnimationFrame(frameId);
       resizeObserver.disconnect();
+      motionObserver.disconnect();
+      motionQuery.removeEventListener('change', updateMotionPreference);
 
       geometries.forEach((geometry) => geometry.dispose());
       materials.forEach((material) => material.dispose());
