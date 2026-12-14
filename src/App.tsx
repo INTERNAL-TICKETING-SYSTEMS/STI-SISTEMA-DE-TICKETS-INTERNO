@@ -2,6 +2,7 @@ import { AuditCompliancePanel } from './components/tech/AuditCompliancePanel';
 
 import GestorAuditTable from '@/components/gestor/GestorAuditTable';
 import AccessibilityPanel from '@/components/AccessibilityPanel';
+import NotificationCenter from '@/components/NotificationCenter';
 import {
   assinarEventosChamados,
   atualizarChamado,
@@ -15,7 +16,7 @@ import {
 import { registrarAuditoria } from './services/auditService';
 import GestorSidebar, { GestorPage, GestorPageContainer } from '@/components/gestor/GestorSidebar';
 import GestorDashboard from '@/components/gestor/GestorDashboard';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import GestorEquipe from '@/components/gestor/GestorEquipe';
 import Sidebar, { Page, PageContainer } from '@/components/Sidebar';
 import Login from '@/components/Login';
@@ -490,16 +491,120 @@ export default function App() {
 
   const [tickets, setTickets] = useState<Ticket[]>(mockTickets);
 
-  const sincronizarChamados = useCallback(async () => {
-    const chamados = await listarChamados(role, activeUser?.email);
-    setTickets((prev) => {
-      const prevMap = new Map(prev.map((t) => [t.id, t]));
-      return chamados.map((chamado: any) =>
-        mapChamadoApiToTicket(chamado, prevMap.get(String(chamado.id)))
-      );
-    });
-  }, [role, activeUser?.email]);
+  const notificationSyncQueueRef = useRef<Promise<void>>(Promise.resolve());
 
+  const notificationSyncRef = useRef<{
+    scope: string;
+    initialized: boolean;
+    snapshots: Map<string, Ticket>;
+  }>({
+    scope: '',
+    initialized: false,
+    snapshots: new Map(),
+  });
+
+  const sincronizarChamados = useCallback(() => {
+    const syncTask = notificationSyncQueueRef.current.then(async () => {
+      const chamados = await listarChamados(role, activeUser?.email);
+    const scope = `${role}:${(activeUser?.email || '').trim().toLowerCase()}`;
+    const previousSync = notificationSyncRef.current;
+    const sameScope = previousSync.scope === scope;
+    const previousSnapshots = sameScope
+      ? previousSync.snapshots
+      : new Map<string, Ticket>();
+
+    const currentTickets = chamados.map((chamado: any) =>
+      mapChamadoApiToTicket(
+        chamado,
+        previousSnapshots.get(String(chamado.id))
+      )
+    );
+
+    if (sameScope && previousSync.initialized) {
+      const statusLabel = (status: TicketStatus) => ({
+        aberto: 'Aberto',
+        em_andamento: 'Em andamento',
+        aguardando: 'Aguardando',
+        resolvido: 'Resolvido',
+        fechado: 'Fechado',
+      })[status];
+
+      currentTickets.forEach((ticket) => {
+        const previous = previousSnapshots.get(ticket.id);
+
+        if (!previous) {
+          window.dispatchEvent(
+            new CustomEvent('sti:accessible-notification', {
+              detail: {
+                id: `novo-${scope}-${ticket.id}`,
+                title: role === 'tecnico'
+                  ? 'Novo chamado disponível'
+                  : role === 'gestor'
+                    ? 'Novo chamado registrado'
+                    : 'Chamado registrado',
+                message: `${ticket.protocol}: ${ticket.title}`,
+                recipientEmail: activeUser?.email,
+                createdAt: new Date().toISOString(),
+              },
+            })
+          );
+          return;
+        }
+
+        const changes: string[] = [];
+
+        if (previous.status !== ticket.status) {
+          changes.push(
+            `Status alterado de ${statusLabel(previous.status)} para ${statusLabel(ticket.status)}.`
+          );
+        }
+
+        const previousAssignee = String(previous.assignee || '').trim().toLowerCase();
+        const currentAssignee = String(ticket.assignee || '').trim().toLowerCase();
+
+        if (previousAssignee !== currentAssignee) {
+          changes.push('O responsável pelo chamado foi atualizado.');
+        }
+
+        if (changes.length > 0) {
+          window.dispatchEvent(
+            new CustomEvent('sti:accessible-notification', {
+              detail: {
+                id: `atualizacao-${scope}-${ticket.id}-${ticket.updatedAt}`,
+                title: 'Atualização de chamado',
+                message: `${ticket.protocol}: ${ticket.title}. ${changes.join(' ')}`,
+                recipientEmail: activeUser?.email,
+                createdAt: new Date().toISOString(),
+              },
+            })
+          );
+        }
+      });
+    }
+
+    notificationSyncRef.current = {
+      scope,
+      initialized: true,
+      snapshots: new Map(
+        currentTickets.map((ticket) => [ticket.id, ticket])
+      ),
+    };
+
+    setTickets((prev) => {
+      const prevMap = new Map(prev.map((ticket) => [ticket.id, ticket]));
+
+      return chamados.map((chamado: any) =>
+        mapChamadoApiToTicket(
+          chamado,
+          prevMap.get(String(chamado.id))
+        )
+      );
+      });
+    });
+
+    notificationSyncQueueRef.current = syncTask.catch(() => {});
+    return syncTask;
+  }, [role, activeUser?.email]);
   const carregarMensagensDoChamado = useCallback(async (chamadoId: string) => {
     try {
       const mensagens = await listarMensagensChamado(chamadoId);
@@ -1388,7 +1493,7 @@ export default function App() {
       return (
         <>
           <Register onBackToLogin={() => setAuthScreen('login')} />
-          <AccessibilityPanel />
+        <AccessibilityPanel />
         </>
       );
     }
@@ -1474,6 +1579,7 @@ export default function App() {
             />
           )}
         </PageContainer>
+        <NotificationCenter userEmail={activeUser.email} />
         <AccessibilityPanel />
       </div>
     );
@@ -1579,6 +1685,7 @@ export default function App() {
             />
           )}
         </TechPageContainer>
+        <NotificationCenter userEmail={activeUser.email} />
         <AccessibilityPanel />
       </div>
     );
@@ -1636,6 +1743,7 @@ export default function App() {
             />
           )}
         </GestorPageContainer>
+        <NotificationCenter userEmail={activeUser.email} />
         <AccessibilityPanel />
       </div>
     );
