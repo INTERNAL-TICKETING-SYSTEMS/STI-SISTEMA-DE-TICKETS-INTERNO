@@ -9,6 +9,8 @@ import {
   Search,
   ShieldAlert,
   User,
+  X,
+  CalendarDays,
 } from 'lucide-react';
 
 import { useTechTheme } from '@/components/tech/techTheme';
@@ -158,6 +160,24 @@ export default function FeedbackCenter({
     'todos',
   );
   const [search, setSearch] = useState('');
+  const [selectedRecord, setSelectedRecord] = useState<FeedbackRecord | null>(null);
+
+  useEffect(() => {
+    if (!selectedRecord) return;
+
+    const previousOverflow = document.body.style.overflow;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setSelectedRecord(null);
+    };
+
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [selectedRecord]);
 
   const failureCount = records.filter(
     (record) => record.type === 'falha',
@@ -195,6 +215,9 @@ export default function FeedbackCenter({
       current.map((record) =>
         record.id === id ? { ...record, status } : record,
       ),
+    );
+    setSelectedRecord((current) =>
+      current?.id === id ? { ...current, status } : current,
     );
   };
 
@@ -811,11 +834,7 @@ export default function FeedbackCenter({
 
                         <button
                           type="button"
-                          onClick={() => {
-                            window.alert(
-                              `Detalhes do registro ${record.id}\n\n${record.title}\n\n${record.description}`,
-                            );
-                          }}
+                          onClick={() => setSelectedRecord(record)}
                           className={[
                             'inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors sm:min-h-0 sm:w-auto sm:self-start sm:border-transparent sm:px-3',
                             isDark
@@ -835,6 +854,110 @@ export default function FeedbackCenter({
           )}
         </section>
       </div>
+
+
+      {selectedRecord && (
+        <div
+          className="fixed inset-0 z-[120] flex items-center justify-center overflow-y-auto bg-slate-950/70 p-3 backdrop-blur-sm sm:p-6"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) setSelectedRecord(null);
+          }}
+        >
+          <section
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="feedback-detail-title"
+            className={[
+              'my-auto w-full max-w-2xl overflow-hidden rounded-3xl border shadow-2xl',
+              'animate-in fade-in zoom-in-95 duration-200',
+              isDark
+                ? 'border-white/10 bg-[#0b1624] text-slate-100 shadow-black/50'
+                : 'border-white/70 bg-white text-slate-900 shadow-slate-900/20',
+            ].join(' ')}
+            onMouseDown={(event) => event.stopPropagation()}
+          >
+            <div className="relative overflow-hidden bg-gradient-to-br from-teal-700 via-teal-600 to-cyan-700 px-5 py-6 text-white sm:px-7 sm:py-7">
+              <div aria-hidden="true" className="pointer-events-none absolute -right-12 -top-20 h-56 w-56 rounded-full bg-white/10 blur-3xl" />
+              <div className="relative flex items-start justify-between gap-4">
+                <div className="flex min-w-0 items-start gap-3">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-white/20 bg-white/15 shadow-inner">
+                    {React.createElement(typeConfig[selectedRecord.type].icon, { className: 'h-6 w-6' })}
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-teal-50/80">Detalhes do registro</p>
+                    <h2 id="feedback-detail-title" className="mt-1 break-words text-xl font-extrabold tracking-tight sm:text-2xl">
+                      {selectedRecord.title}
+                    </h2>
+                    <p className="mt-2 font-mono text-xs font-semibold text-white/75">{selectedRecord.id}</p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setSelectedRecord(null)}
+                  aria-label="Fechar detalhes"
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/20 bg-white/10 text-white transition hover:bg-white/20 focus:outline-none focus:ring-2 focus:ring-white/70"
+                >
+                  <X className="h-5 w-5" />
+                </button>
+              </div>
+            </div>
+
+            <div className="max-h-[min(68vh,620px)] space-y-5 overflow-y-auto p-5 sm:p-7">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className={`rounded-full border px-3 py-1.5 text-xs font-bold ${getTypeClasses(selectedRecord.type)}`}>
+                  {typeConfig[selectedRecord.type].label}
+                </span>
+                <span className={`rounded-full border px-3 py-1.5 text-xs font-bold ${getStatusClasses(selectedRecord.status)}`}>
+                  {selectedRecord.status}
+                </span>
+                <span className={`rounded-full px-3 py-1.5 text-xs font-bold ${getPriorityClasses(selectedRecord.priority)} ${isDark ? 'bg-white/[0.05]' : 'bg-slate-100'}`}>
+                  Prioridade {priorityLabel(selectedRecord.priority)}
+                </span>
+              </div>
+
+              <div className={`rounded-2xl border p-4 sm:p-5 ${isDark ? 'border-white/10 bg-white/[0.03]' : 'border-slate-200 bg-slate-50'}`}>
+                <div className="flex items-center gap-2">
+                  <MessageSquareIcon />
+                  <h3 className={`text-sm font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>Descrição completa</h3>
+                </div>
+                <p className={`mt-3 whitespace-pre-wrap break-words text-sm leading-7 ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>
+                  {selectedRecord.description || 'Nenhuma descrição foi informada.'}
+                </p>
+              </div>
+
+              <div>
+                <h3 className={`mb-3 text-xs font-bold uppercase tracking-[0.14em] ${isDark ? 'text-slate-500' : 'text-slate-400'}`}>Informações do registro</h3>
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  {[
+                    { label: 'Solicitante', value: selectedRecord.requester, icon: User },
+                    { label: 'Setor', value: selectedRecord.department, icon: ClipboardList },
+                    { label: 'Perfil', value: selectedRecord.profile, icon: ShieldAlert },
+                    { label: 'Data de registro', value: selectedRecord.date, icon: CalendarDays },
+                  ].map((item) => (
+                    <div key={item.label} className={`flex min-w-0 items-start gap-3 rounded-xl border p-3.5 ${isDark ? 'border-white/10 bg-white/[0.02]' : 'border-slate-200 bg-white'}`}>
+                      <item.icon className={`mt-0.5 h-4 w-4 shrink-0 ${isDark ? 'text-teal-300' : 'text-teal-700'}`} />
+                      <div className="min-w-0">
+                        <p className={`text-[10px] font-bold uppercase tracking-wider ${isDark ? 'text-slate-500' : 'text-slate-400'}`}>{item.label}</p>
+                        <p className={`mt-1 break-words text-sm font-semibold ${isDark ? 'text-slate-200' : 'text-slate-700'}`}>{item.value}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div className={`flex justify-end border-t px-5 py-4 sm:px-7 ${isDark ? 'border-white/10 bg-white/[0.02]' : 'border-slate-100 bg-slate-50/80'}`}>
+              <button
+                type="button"
+                onClick={() => setSelectedRecord(null)}
+                className="inline-flex min-h-11 items-center justify-center rounded-xl bg-teal-600 px-6 py-2.5 text-sm font-bold text-white shadow-lg shadow-teal-900/15 transition hover:bg-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-offset-2"
+              >
+                Fechar detalhes
+              </button>
+            </div>
+          </section>
+        </div>
+      )}
     </div>
   );
 }
